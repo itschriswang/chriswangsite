@@ -621,15 +621,19 @@ export function TopCards({ d, voice }) {
   if (!cards.length) return null;
   const strip = fill(TOP_ST.strip, { fy: d.fy });
   const flip = () => setFront((f) => (f + 1) % cards.length);
+  // The card's name sizes to its longest word, so "Electricity" fits the same
+  // card "Gas" does and no name ever breaks mid-word.
+  const longest = (label) => Math.max(...label.split(/\s+/).map((w) => w.length));
   return (
-    <Moment id="st-top" tone="indigo" label={TOP_ST.headline[voice]} className="st-top">
+    <Moment id="st-top" tone="indigo" label={TOP_ST.headline[voice]} className="st-top" wide>
       <Headline i={0}>{TOP_ST.headline[voice]}</Headline>
+      <div className="st-top-stage">
       <motion.div className="st-pack-wrap" variants={rise} custom={1}>
         <div className="st-pack" aria-hidden="true">
           {cards.map((c, k) => {
             const pos = (k - front + cards.length) % cards.length;
             return (
-              <div className="st-card" key={c.id} data-pos={Math.min(pos, 3)} style={{ '--c': c.hex, zIndex: cards.length - pos }}>
+              <div className="st-card" key={c.id} data-pos={Math.min(pos, 3)} style={{ '--c': c.hex, '--len': Math.max(4, longest(c.label)), zIndex: cards.length - pos }}>
                 <div className="st-card-body">
                   <span className="st-card-rank">#{k + 1}</span>
                   <span className="st-card-name">{c.label}</span>
@@ -651,6 +655,7 @@ export function TopCards({ d, voice }) {
           <button type="button" className="st-pack-btn" onClick={flip} aria-label={TOP_ST.flip} />
         )}
       </motion.div>
+      <div className="st-top-side">
       {cards.length > 1 && <motion.p className="st-foot" variants={rise} custom={2}>{TOP_ST.hint}</motion.p>}
       <motion.ol className="st-toplist" variants={rise} custom={3} aria-label={TOP_ST.listLabel}>
         {cards.map((c, k) => (
@@ -661,6 +666,8 @@ export function TopCards({ d, voice }) {
           </li>
         ))}
       </motion.ol>
+      </div>
+      </div>
     </Moment>
   );
 }
