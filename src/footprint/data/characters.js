@@ -2,8 +2,10 @@
 // straight off the audit, place every year in exactly one cell.
 //
 //   Weight  (3): featherweight / middleweight / heavyweight, split at the
-//                6.6 t global average and 16 t (EDGAR-basis Australian
-//                inventory including the land sink, cited in benchmarks.js).
+//                6.6 t global average and 16 t (Australia's national
+//                inventory per person, net of the land sink; noted in
+//                benchmarks.js beside the 22.3 t EDGAR figure, which
+//                excludes land use).
 //   Shape   (2): specialist (top wedge >= 40% of the total) / generalist.
 //   Rhythm  (2): spiky (worst month >= 2x the average month) / steady.
 //
@@ -361,8 +363,10 @@ const S = {
 };
 
 // Axis thresholds. The benchmark lines are the published figures used
-// everywhere on this page; HEAVY_T sits on the EDGAR-basis Australian
-// inventory including the land sink (see benchmarks.js). The share and
+// everywhere on this page. HEAVY_T is an editorial cut-off: Australia's
+// national inventory per person net of the land sink (about 16 t), set
+// below the 22.3 t EDGAR average shown to visitors, which excludes land
+// use (see benchmarks.js). It is not that benchmark. The share and
 // spike cut-offs are stated editorial rules: they decide which label an
 // audit gets, never any number.
 export const BUDGET_T = BENCHMARKS.find((b) => b.id === 'budget2030').tco2e;
