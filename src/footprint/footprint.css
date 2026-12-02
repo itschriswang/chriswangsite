@@ -30,14 +30,37 @@
 .fp-h1, .fp-h2, .fp-method-block h2, .ob-pane h3, .st-h1, .st-h2, .st-hot-name, .st-char-name { text-wrap: balance; }
 .fp-sub, .fp-intro-p, .fp-method-block p, .fp-exclusions li, .fp-card-sub, .st-line { text-wrap: pretty; }
 
-/* ---- Intro ---- */
-#fp-intro{ background:var(--band); border-bottom:1px solid var(--rule-dk); padding:clamp(3.5rem,9vw,6rem) 0 clamp(2.5rem,6vw,4rem); overflow:hidden; position:relative; }
-.fp-h1{ font-size:clamp(2.4rem,8vw,5.6rem); line-height:0.9; letter-spacing:-0.045em; margin:1.2rem 0; }
-.fp-intro-p{ font-size:clamp(0.92rem,1.3vw,1.08rem); font-weight:300; color:var(--fp-ink-2); max-width:640px; line-height:1.75; margin-bottom:1rem; }
+/* ---- Intro ----
+   The same dark opening as the home hero: the --night ground, the contour
+   field behind, the headline in my own lettering, pill buttons in lime and
+   white. Where the home hero has its year tiles, this one has the worked
+   example's year as a field of carbon dots that pulses (CarbonField, one dot
+   to 10 kg). */
+#fp-intro{ --split-accent:var(--lime-bright); background:var(--night); color:#fff; border-bottom:1px solid rgba(255,255,255,0.14); padding:clamp(3.5rem,9vw,6rem) 0 clamp(3rem,7vw,5rem); overflow:hidden; position:relative; }
+#fp-intro #contour-field{ opacity:0.35; }
+.fp-intro-grid{ position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); align-items:center; gap:clamp(1.5rem,4vw,4rem); }
+.fp-intro-copy{ min-width:0; }
+.fp-h1{ font-size:clamp(2.4rem,6.4vw,5rem); margin:0 0 1.4rem; color:#fff; }
+.fp-intro-p{ font-size:clamp(1rem,1.5vw,1.2rem); font-weight:400; color:rgba(255,255,255,0.8); max-width:36rem; line-height:1.6; margin-bottom:1rem; }
 .fp-chips{ display:flex; gap:0.5rem; flex-wrap:wrap; margin:1.2rem 0 1.5rem; }
 .fp-chip{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; font-weight:600; color:#3F4A3C; background:rgba(181,196,43,0.14); border:1px solid rgba(181,196,43,0.4); padding:0.35rem 0.7rem; }
-.fp-ctas{ display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1.25rem; }
-.fp-disc{ font-family:var(--sans); font-size:0.8125rem; color:var(--fp-ink-2); line-height:1.6; display:block; }
+.fp-ctas{ display:flex; gap:0.75rem; flex-wrap:wrap; margin:1.5rem 0 1.25rem; }
+.fp-disc{ font-family:var(--sans); font-size:0.8125rem; color:rgba(255,255,255,0.64); line-height:1.6; display:block; }
+#fp-intro .btn{ border-radius:var(--r-pill); }
+#fp-intro .btn-primary{ background:var(--lime-bright); color:var(--forest); border-color:var(--lime-bright); }
+#fp-intro .btn-primary:hover{ background:#fff; border-color:#fff; }
+#fp-intro .btn-secondary{ color:#fff; border-color:rgba(255,255,255,0.35); }
+#fp-intro .btn-secondary:hover{ color:var(--lime-bright); border-color:var(--lime-bright); background:transparent; }
+#fp-intro .fp-replay{ color:rgba(255,255,255,0.86); border-color:rgba(255,255,255,0.28); }
+@media (hover:hover) and (pointer:fine){ #fp-intro .fp-replay:hover{ color:var(--lime-bright); border-color:var(--lime-bright); } }
+/* The dots take the right-hand column and keep it square, so the disc is
+   never stretched. Decorative, and the page works without them. */
+.fp-intro-dots{ position:relative; width:100%; max-width:520px; aspect-ratio:1; justify-self:end; }
+.fp-intro-field, .fp-intro-static{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+@media (max-width:860px){
+  .fp-intro-grid{ grid-template-columns:minmax(0,1fr); }
+  .fp-intro-dots{ justify-self:center; max-width:340px; aspect-ratio:1.15; }
+}
 
 /* ---- Mode bar ---- */
 .fp-modebar{ position:sticky; top:0; z-index:30; background:var(--slate); color:#E8EDE6; border-bottom:1px solid rgba(255,255,255,0.08); }

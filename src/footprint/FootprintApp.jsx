@@ -8,7 +8,7 @@ import { INTRO, MODE, PLAN, SHARE, FRIEND, DATA_CTRL, TOASTS, YEARS, METHOD_LINK
 import { DASH_EXTRA, fill } from './data/storyCopy';
 import { CATEGORIES, categoryById } from './data/factors';
 import { CHARACTERS, classifyCharacter } from './data/characters';
-import CarbonField, { EmblemDots } from './story/CarbonField';
+import CarbonField, { EmblemDots, SwarmDots } from './story/CarbonField';
 import { CountUp } from './story/CountUp';
 import { lighten } from './lib/emblem';
 import { aggregate, projectPathway, maccData, rolloverProfile } from './lib/engine';
@@ -88,6 +88,13 @@ function DataControls({ onExport, onImportFile, onReset, onShare }) {
 
 export default function FootprintApp() {
   const seed = useMemo(() => buildSeedProfile(), []);
+  // The hero's dots are always the worked example's year, so they do not change
+  // with a visitor's own audit: one dot is 10 kg, coloured by category.
+  const heroAgg = useMemo(() => aggregate(seed), [seed]);
+  const heroCats = useMemo(() => CATEGORIES
+    .map((c) => ({ id: c.id, hex: c.hex, share: heroAgg.byCategory[c.id] || 0 }))
+    .filter((c) => c.share > 0.005)
+    .sort((a, b) => b.share - a.share), [heroAgg]);
   const [own, setOwn] = useState(() => loadOwnProfile());
   const [mode, setMode] = useState(own ? 'mine' : 'example');
   const [seedPlanEnabled, setSeedPlanEnabled] = useState(seed.plan.enabled);
@@ -448,26 +455,40 @@ export default function FootprintApp() {
         })()}
 
         {!storyOpen && (
-          <section id="fp-intro">
-            <div className="bloom-wrap" aria-hidden="true"><div className="bloom bloom-a" /><div className="bloom bloom-b" /><div className="bloom bloom-c" /></div>
-            <ContourField still />
-            <div className="canvas" style={{ position: 'relative', zIndex: 1 }}>
-              <div className="sec-tag" data-idx="">{INTRO.tag}</div>
-              <h1 className="fp-h1 display">
-                <SplitText text={INTRO.h1a} /> <SplitText text={INTRO.h1b} accentIndex={1} />
-              </h1>
-              {INTRO.paras.map((p, i) => <p className="fp-intro-p" key={i}>{p}</p>)}
-              {INTRO.chips.length > 0 && (
-                <div className="fp-chips" role="list">
-                  {INTRO.chips.map((c) => <span className="fp-chip" role="listitem" key={c}>{c}</span>)}
+          <section id="fp-intro" aria-label="Introduction">
+            <ContourField tone="dark" still />
+            <div className="canvas fp-intro-grid">
+              <div className="fp-intro-copy">
+                <h1 className="fp-h1 display">
+                  <SplitText text={INTRO.h1a} /> <SplitText text={INTRO.h1b} accentIndex={1} />
+                </h1>
+                {INTRO.paras.map((p, i) => <p className="fp-intro-p" key={i}>{p}</p>)}
+                {INTRO.chips.length > 0 && (
+                  <div className="fp-chips" role="list">
+                    {INTRO.chips.map((c) => <span className="fp-chip" role="listitem" key={c}>{c}</span>)}
+                  </div>
+                )}
+                <div className="fp-ctas">
+                  <button type="button" className="btn btn-primary fp-btn" onClick={onStart}>{INTRO.ctaStart} →</button>
+                  <a className="btn btn-secondary" href="#fp-dash">{INTRO.ctaExample}</a>
+                  <button type="button" className="fp-replay" onClick={onReplay}>▶ {DASH_EXTRA.replayChip}</button>
                 </div>
-              )}
-              <div className="fp-ctas">
-                <button type="button" className="btn btn-primary fp-btn" onClick={onStart}>{INTRO.ctaStart} →</button>
-                <a className="btn btn-secondary" href="#fp-dash">{INTRO.ctaExample}</a>
-                <button type="button" className="fp-replay" onClick={onReplay}>▶ {DASH_EXTRA.replayChip}</button>
+                <span className="fp-disc">{INTRO.disc}</span>
               </div>
-              <span className="fp-disc">{INTRO.disc}</span>
+              {/* The worked example's year as matter, pulsing. Decorative: the
+                  numbers are all in the dashboard below. Under reduced motion,
+                  or without WebGL, it is the same disc, still. */}
+              <div className="fp-intro-dots" aria-hidden="true">
+                <CarbonField
+                  mode="swarm"
+                  pulse
+                  total={heroAgg.total}
+                  categories={heroCats}
+                  alpha={0.85}
+                  className="fp-intro-field"
+                  fallback={<SwarmDots categories={heroCats} className="fp-intro-static" />}
+                />
+              </div>
             </div>
           </section>
         )}
