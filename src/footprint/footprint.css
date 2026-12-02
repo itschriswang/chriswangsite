@@ -45,7 +45,7 @@
    text ghosted through the translucent nav. Static below 700px: the context
    line reads in place and the viewport gets its 90px back. */
 @media (max-width:700px){ .fp-modebar{ position:static; } }
-.fp-modebar-inner{ display:flex; align-items:center; justify-content:space-between; gap:0.75rem; padding-top:0.5rem; padding-bottom:0.5rem; font-family:var(--mono); font-size:11.5px; letter-spacing:0.04em; flex-wrap:wrap; }
+.fp-modebar-inner{ display:flex; align-items:center; justify-content:space-between; gap:0.75rem; padding-top:0.5rem; padding-bottom:0.5rem; font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; flex-wrap:wrap; }
 .fp-modebar-btns{ display:flex; gap:0.4rem; flex-wrap:wrap; }
 .fp-mode-btn{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; background:transparent; color:#B9C4B4; border:1px solid rgba(255,255,255,0.25); padding:0.3rem 0.7rem; cursor:pointer; transition:background 0.2s var(--ease),color 0.2s var(--ease),border-color 0.2s var(--ease); }
 .fp-mode-btn.on{ background:var(--matcha); color:var(--slate); border-color:var(--matcha); font-weight:700; }
@@ -109,7 +109,7 @@
 .fp-card-sub{ font-size:0.95rem; color:var(--fp-ink-2); line-height:1.65; margin-bottom:1rem; max-width:700px; }
 .fp-chart-wrap{ position:relative; }
 .fp-legend{ display:flex; gap:1rem; flex-wrap:wrap; margin-top:0.8rem; }
-.fp-leg-item{ display:inline-flex; align-items:center; gap:0.4rem; font-family:var(--mono); font-size:11.5px; color:var(--mid); font-weight:600; }
+.fp-leg-item{ display:inline-flex; align-items:center; gap:0.4rem; font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--mid); font-weight:600; }
 .fp-leg-dot{ width:9px; height:9px; display:inline-block; flex-shrink:0; border-radius:2px; }
 .fp-leg-line{ width:16px; height:0; border-top:2.5px solid currentColor; display:inline-block; }
 .fp-leg-line.dash{ border-top-style:dashed; }
@@ -220,7 +220,8 @@
 .fp-opt-name{ font-weight:700; font-size:0.85rem; color:var(--slate); display:flex; gap:0.5rem; align-items:center; line-height:1.35; text-wrap:balance; }
 .fp-opt-pct{ font-size:2.1rem; font-weight:700; color:var(--slate); line-height:1; font-variant-numeric:tabular-nums; }
 .fp-opt-pct span{ font-size:0.5em; color:var(--accent-ink); font-weight:600; }
-.fp-opt-meta{ font-family:var(--mono); font-size:11.5px; color:var(--accent-ink); font-weight:600; line-height:1.6; }
+.fp-opt-meta{ font-family:var(--sans); font-size:0.75rem; letter-spacing:0; color:var(--accent-ink); font-weight:600; line-height:1.6; }
+.fp-opt-meta .fp-fig{ font-family:var(--mono); font-size:0.95em; font-variant-numeric:tabular-nums; }
 .fp-opt-meta.na{ color:var(--fp-ink-2); }
 .fp-opt-detail{ font-size:0.8rem; color:var(--fp-ink-2); line-height:1.55; flex:1; }
 .fp-opt-src{ font-family:var(--sans); font-size:0.8125rem; color:var(--fp-ink-2); line-height:1.5; }
@@ -761,3 +762,51 @@
 /* The method page heading sits on the light canvas; the accent word takes the
    ink green, not the matcha fill, so it clears 3:1 as large text. */
 #fp-method{ --split-accent:var(--accent-ink); }
+
+/* ===================================================================
+   Phones (680px and under): the dashboard's small labels reach 13px, the
+   carousel and planner controls 44px, and the method page drops its boxed
+   grid so the text takes the full width.
+   =================================================================== */
+@media (pointer: coarse), (max-width: 680px) {
+  .fp-car-btn{ width:44px; height:44px; }
+  .fp-opt-toggle{ min-height:44px; }
+  /* The method page's way back. */
+  #fp-method .fp-note a{ display:inline-flex; align-items:center; min-height:44px; }
+}
+@media (max-width: 680px) {
+  .fp-car-count, .fp-opt-meta, .fp-opt-toggle{ font-size:0.8125rem; }
+  /* Headline figure across the top, the rest two by two. */
+  .fp-kpis{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fp-kpis > :first-child{ grid-column:1 / -1; }
+  /* An even count leaves the last tile alone on its row: it takes the row. */
+  .fp-kpis > :last-child:nth-child(even){ grid-column:1 / -1; }
+  .fp-kpi-l{ font-family:var(--sans); font-size:0.8125rem; }
+
+  .fp-method-grid{ display:block; background:none; border:none; margin-bottom:0; }
+  .fp-method-block, .fp-method-wide, .fp-method-grid .fp-method-wide{
+    background:none; border:none; border-top:1px solid var(--rule-dk);
+    padding:1.6rem 0 1.2rem; margin:0;
+  }
+  #fp-method .fp-table thead th{ white-space:normal; }
+  #fp-method .fp-table thead th, #fp-method .fp-table tbody td{ padding-left:0.5rem; padding-right:0.5rem; }
+  #fp-method .fp-table{ overflow-wrap:anywhere; }
+}
+/* Wide factor tables stack into labelled rows: the first cell heads the
+   row, every other cell carries its column name. */
+@media (max-width: 560px) {
+  .fp-table-stack thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
+  .fp-table-stack, .fp-table-stack tbody, .fp-table-stack tr, .fp-table-stack td{ display:block; width:100%; }
+  .fp-table-stack tbody tr{ padding:0.7rem 0.6rem; }
+  .fp-table-stack tbody td{ display:grid; grid-template-columns:7rem minmax(0,1fr); gap:0.75rem; padding:0.2rem 0; text-align:left; overflow-wrap:anywhere; }
+  .fp-table-stack tbody td.num{ text-align:left; }
+  .fp-table-stack tbody td::before{ content:attr(data-label); font-family:var(--sans); font-size:0.8125rem; font-weight:600; color:var(--mid); line-height:1.5; }
+  .fp-table-stack tbody td:first-child{ display:block; font-weight:700; color:var(--slate); padding-bottom:0.35rem; }
+  .fp-table-stack tbody td:first-child::before{ content:none; }
+}
+
+/* Phone pass: the last two links under the 44px target. */
+@media (pointer: coarse), (max-width:680px){
+  .fp-footer-back{ display:inline-flex; align-items:center; min-height:44px; }
+  .fp-table a{ display:inline-flex; align-items:center; min-height:44px; }
+}

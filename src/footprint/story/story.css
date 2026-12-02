@@ -242,7 +242,7 @@
   letter-spacing:0; color: var(--mid); font-weight: 600;
 }
 .st-tally-sub {
-  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em;
+  font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0;
   color: #66731A; font-weight: 700;
 }
 .st-ticker { position: relative; z-index: 1; margin-top: 2.4rem; display: flex; flex-direction: column; gap: 0.7rem; width: 100vw; max-width: 100vw; overflow: hidden; align-self: center; margin-left: calc(-1 * var(--gut)); margin-right: calc(-1 * var(--gut)); }
