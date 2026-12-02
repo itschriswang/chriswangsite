@@ -380,21 +380,22 @@ export async function renderShare(format, kind, data, linkedIn) {
 }
 
 // ---------------------------------------------------------------------------
-// The spread: a landscape post (1200 x 627, drawn at 2x) with up to four of
-// the visitor's cards fanned out beside a headline, for LinkedIn or anywhere
-// a single wide image works better than a story. The cards are the same 4:5
-// cards the share sheet draws, so a spread never says anything a card does
-// not.
+// The spread: a 4:3 post (1200 x 900, drawn at 2x) with up to three of the
+// visitor's cards dealt under a headline, the total on top, for LinkedIn or anywhere a
+// single image works better than a story. 4:3 rather than 1.91:1 because the
+// feed shows it larger on a phone, so the cards' numbers stay readable. The
+// cards are the same 4:5 cards the share sheet draws, so a spread never says
+// anything a card does not.
 // ---------------------------------------------------------------------------
 const PW = 2400;
-const PH = 1254;
-
+const PH = 1800;
+export const SPREAD_MAX = 3;
 
 export async function drawSpread(picks, meta) {
   await ensureFonts();
   try { if (document.fonts && document.fonts.load) await document.fonts.load(`400 80px ${WIDE}`); } catch { /* fallback face */ }
   const cards = [];
-  for (const p of picks.slice(0, 4)) {
+  for (const p of picks.slice(0, SPREAD_MAX)) {
     const d = { ...p.data, fy: meta.fy, fyNote: meta.fyNote };
     cards.push(await drawShareCard(p.kind, d));
   }
@@ -405,74 +406,106 @@ export async function drawSpread(picks, meta) {
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = BG;
   ctx.fillRect(0, 0, PW, PH);
-  // The colour wash the reveal stands on: lime low left, indigo high right,
+  // The colour wash the reveal stands on: indigo high right, lime low left,
   // berry low right.
-  band(ctx, 260, 1260, 1100, 300, -0.28, '#D0F055', 0.42);
-  band(ctx, 2300, 40, 1000, 280, 0.24, '#6F6CEA', 0.45);
-  band(ctx, 2200, 1300, 800, 240, -0.1, '#E85398', 0.3);
+  band(ctx, 2150, 60, 1000, 300, 0.2, '#6F6CEA', 0.5);
+  band(ctx, 160, 1800, 1100, 320, -0.28, '#D0F055', 0.4);
+  band(ctx, 2250, 1820, 800, 240, -0.1, '#E85398', 0.3);
 
-  // Left: the tag, the headline, one plain line, the address.
   const x = 128;
+  const xr = PW - 128;
   ctx.textBaseline = 'alphabetic';
-  ctx.font = `400 30px ${WIDE}`;
+
+  // The badge.
+  ctx.font = `400 32px ${WIDE}`;
   const tag = fill(S.tag, { fy: meta.fy }).toUpperCase();
   const tw = ctx.measureText(tag).width;
-  ctx.fillStyle = '#D0F055';
-  roundRectPath(ctx, x, 350, tw + 40, 58, 8);
+  ctx.fillStyle = LIME;
+  roundRectPath(ctx, x, 104, tw + 48, 72, 10);
   ctx.fill();
   ctx.fillStyle = BG;
-  ctx.fillText(tag, x + 20, 390);
+  ctx.fillText(tag, x + 24, 152);
 
   // The headline the visitor picked (lib/spreadCopy.js lists the ones true
-  // for their year). No line under it: the cards say the rest.
+  // for their year), on one line, its second half in lime. A long one (a
+  // name, a long status) shrinks to fit, and only breaks onto two lines when
+  // shrinking would make it smaller than the cards' own type.
   const head = meta.headline || ['My carbon footprint,', 'wrapped'];
-  ctx.fillStyle = INK;
-  fitText(ctx, head[0], x, 570, 900, 400, WIDE, 112);
-  ctx.fillStyle = '#D0F055';
-  fitText(ctx, head[1], x, 690, 900, 400, WIDE, 112);
-  const last = 690;
+  const maxW = xr - x;
+  let px = 116;
+  const widths = () => {
+    ctx.font = `400 ${px}px ${WIDE}`;
+    return [ctx.measureText(head[0] + ' ').width, ctx.measureText(head[1]).width];
+  };
+  let [w0, w1] = widths();
+  while (px > 84 && w0 + w1 > maxW) { px -= 4; [w0, w1] = widths(); }
+  let y = 214 + Math.round(px * 0.82);
+  if (w0 + w1 <= maxW) {
+    ctx.fillStyle = INK;
+    ctx.fillText(head[0], x, y);
+    ctx.fillStyle = LIME;
+    ctx.fillText(head[1], x + w0, y);
+  } else {
+    ctx.fillStyle = INK;
+    fitText(ctx, head[0], x, y, maxW, 400, WIDE, px, 60);
+    y += Math.round(px * 1.04);
+    ctx.fillStyle = LIME;
+    fitText(ctx, head[1], x, y, maxW, 400, WIDE, px, 60);
+  }
 
-  ctx.fillStyle = '#D0F055';
-  ctx.beginPath();
-  ctx.arc(x + 9, last + 118, 9, 0, Math.PI * 2);
-  ctx.fill();
+  // Under it: what the tool is on the left, where to find it on the right.
+  const rowY = y + 104;
+  ctx.font = `600 50px ${SANS}`;
+  const urlW = ctx.measureText(SHARE_ST.site).width;
+  ctx.textAlign = 'right';
+  ctx.fillStyle = LIME;
+  ctx.font = `600 46px ${SANS}`;
+  ctx.fillText(S.cta, xr, rowY);
   ctx.fillStyle = INK;
-  ctx.font = `600 36px ${SANS}`;
-  ctx.fillText(SHARE_ST.site, x + 34, last + 130);
+  ctx.font = `600 50px ${SANS}`;
+  ctx.fillText(SHARE_ST.site, xr, rowY + 64);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#C2CAB6';
+  ctx.font = `400 46px ${SANS}`;
+  const subEnd = wrapText(ctx, S.line, x, rowY, Math.min(1120, maxW - urlW - 80), 64);
+  const top = Math.max(subEnd, rowY + 64) + 70;
 
-  // Right: the cards, fanned like a dealt hand.
+  // The cards, dealt like a hand: the total in the middle, largest and on
+  // top, because it is the number that matters; the others tilt out from
+  // behind it.
   const n = cards.length;
   if (n) {
-    // Sized so every card keeps its headline figure in view: they touch and
-    // tilt, but never cover each other's number.
-    const cw = [600, 520, 410, 318][n - 1];
-    const ch = cw * (H / W);
-    const area = { x0: 1060, x1: PW - 50 };
-    const step = n > 1 ? Math.min(cw * 1.04, (area.x1 - area.x0 - cw) / (n - 1)) : 0;
-    const start = area.x0 + (area.x1 - area.x0 - (cw + step * (n - 1))) / 2;
-    const tilt = [[0], [-3, 3], [-4, 0, 4], [-5, -1.5, 1.5, 5]][n - 1];
-    const lift = [[0], [30, -10], [40, -20, 30], [50, -10, 20, -30]][n - 1];
-    cards.forEach((card, i) => {
-      const cx = start + i * step + cw / 2;
-      const cy = PH / 2 + lift[i];
+    const ti = picks.findIndex((p) => p.kind === 'total');
+    const front = ti >= 0 ? ti : 0;
+    const rest = cards.map((c, i) => i).filter((i) => i !== front);
+    const room = PH - top;
+    const bigW = Math.min(860, (room - 40) * (W / H));
+    const sideW = bigW * 0.84;
+    // The side cards tuck under the front one by a sliver only, so their own
+    // headline figures stay whole.
+    const dx = bigW / 2 + sideW / 2 - 30;
+    // Slots by position: centre front, then left, then right.
+    const slots = n === 1
+      ? [{ i: front, dx: 0, rot: 0, big: true }]
+      : n === 2
+        ? [{ i: rest[0], dx: -dx / 2 - 20, rot: -5, big: false }, { i: front, dx: dx / 2 + 20, rot: 0, big: true }]
+        : [{ i: rest[0], dx: -dx, rot: -5, big: false }, { i: rest[1], dx, rot: 5, big: false }, { i: front, dx: 0, rot: 0, big: true }];
+    slots.forEach(({ i, dx, rot, big }) => {
+      const cw = big ? bigW : sideW;
+      const ch = cw * (H / W);
+      const cx = PW / 2 + dx;
+      const cy = top + (big ? 20 : 90) + ch / 2;
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.rotate((tilt[i] * Math.PI) / 180);
-      roundRectPath(ctx, -cw / 2, -ch / 2, cw, ch, 28);
-      ctx.shadowColor = 'rgba(0,0,0,0.6)';
-      ctx.shadowBlur = 50;
-      ctx.shadowOffsetY = 24;
-      ctx.fillStyle = BG;
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
+      ctx.rotate((rot * Math.PI) / 180);
       ctx.save();
       roundRectPath(ctx, -cw / 2, -ch / 2, cw, ch, 28);
       ctx.clip();
-      ctx.drawImage(card, -cw / 2, -ch / 2, cw, ch);
+      ctx.drawImage(cards[i], -cw / 2, -ch / 2, cw, ch);
       ctx.restore();
       roundRectPath(ctx, -cw / 2, -ch / 2, cw, ch, 28);
-      ctx.strokeStyle = 'rgba(244,246,238,0.22)';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = big ? 'rgba(244,246,238,0.5)' : 'rgba(244,246,238,0.22)';
+      ctx.lineWidth = 3;
       ctx.stroke();
       ctx.restore();
     });
