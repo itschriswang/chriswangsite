@@ -1371,45 +1371,10 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
   #about[data-pace="one"] .instr-stack{ padding-top:3rem; }
 }
 
-/* ============================================================================
-   CAREER RINGS — the Track record as a tree cross-section: one ring per
-   calendar year from the first role to today, a band per employer in the
-   timeline's colours, a finer dashed line where a role changed. Geometry from
-   src/lib/careerRings.js. Beside the timeline on a wide screen, above it on a
-   narrow one. The bands are tones of the site's own green ramp, oldest palest
-   at the heart; each employer's brand colour appears only as the thin line
-   that closes its band (and on its legend swatch), which is enough to tie it
-   to the timeline's coloured nodes without a salmon-and-grey disc.
-   ============================================================================ */
-.exp-body{ display:grid; gap:2.2rem; margin-top:2.5rem; }
+/* The track record's timeline sits on its own: the tree-ring figure beside it
+   was removed in December 2026. */
+.exp-body{ margin-top:2.5rem; }
 .exp-body .exp-timeline{ margin-top:0; }
-@media (min-width:960px){
-  .exp-body{ grid-template-columns:minmax(0,1fr) minmax(260px,330px); gap:clamp(2rem,4vw,4rem); align-items:start; }
-  .exp-aside{ grid-column:2; grid-row:1; position:sticky; top:calc(var(--nav-h) + 2rem); }
-  .exp-body .exp-timeline{ grid-column:1; grid-row:1; }
-}
-.career-rings{ margin:0; }
-.career-rings svg{ display:block; width:100%; height:auto; overflow:visible; }
-/* The disc runs off the right edge of the page, like the hero's rings: it is
-   drawn wider than its column and pushed past the page gutter, and the band
-   clips it. */
-#experience{ overflow-x:clip; }
-.career-rings svg{ width:calc(100% + var(--gut) + 3.5rem); margin-left:0.5rem; }
-/* On a narrow screen the rings take no space of their own: they become a
-   faint backdrop behind the timeline's right edge. The aside is laid over the
-   whole timeline, and the disc inside it is sticky, so it rides alongside the
-   entries as they scroll past, cropped by the page edge, still growing with the
-   scroll. The timeline sits above it. */
-@media (max-width:959px){
-  .exp-body{ position:relative; }
-  .exp-aside{ position:absolute; inset:0; max-width:none; z-index:0; pointer-events:none; }
-  .exp-body .exp-timeline{ position:relative; z-index:1; }
-  .career-rings{ position:sticky; top:calc(var(--nav-h) + 18vh); display:flex; justify-content:flex-end; opacity:0.4; }
-  .career-rings svg{ width:min(78vw, 380px); margin-right:calc(-1 * (var(--gut) + 11rem)); }
-}
-.cr-band{ fill:var(--tone); stroke:var(--bc); stroke-width:0.9; }
-.cr-year{ fill:none; stroke:var(--forest); stroke-opacity:0.18; stroke-width:0.45; }
-.cr-change{ fill:none; stroke:var(--bc); stroke-width:0.7; stroke-dasharray:1.6 1.4; }
 .cr-pith{ fill:var(--forest-ink); }
 
 /* The bench line under the tools: work in progress, by role. */

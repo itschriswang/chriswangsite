@@ -44,7 +44,7 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
 | `src/progress/` | Australia's Climate Progress (`/progress/`): scroll-driven reveal of national numbers (grid mix, EV sales, capacity additions, emissions vs target), each with a reference point, ending on a progress-and-shortfall summary. Reviewed quarterly; the last-updated date renders from one field in `data.js`. Styles in `progress.css` (`pr-` prefix). |
 | `src/targets/` | Target Tracker (`/targets/`): ASX50 net zero commitments plotted against reported Scope 1 and 2 emissions. Each company card draws the claimed path (baseline through absolute interim targets to the net zero year) as an SVG chart with the reported series overlaid, and carries a verification status (`sourced`/`partial`/`unverified`), flags (offsets, intensity, weakened, alliance exits) and per-company sources. Trajectory maths in `lib.js`; all company data and copy in `data.js`; in-page basis of preparation; last-updated date from one field in `data.js`. Styles in `targets.css` (`tt-` prefix). |
 | `src/lab/` | The drafts index (`/lab/`): the six unpublished tools as the same `ToolCard` tiles the home page uses, behind `Gate`. Copy in `data.js`, page frame in `lab.css`; the tools themselves are `PRIVATE_TOOLS` in `src/data/content.js`. Unlisted, and nothing public links to it. |
-| `src/lib/` | `careerRings.js` — the Track record ring figure's geometry, from the dates in `EXPERIENCE`. `opennem.js` — the one shared OpenNEM/AEMO client both `/grid/` and `/progress/` read (live NEM data with honest `{ live: false }` failure; callers must label fallbacks as estimates). `gate.js` — the passphrase check behind `/lab/` and the drafts, and the written record of what that gate is and is not. |
+| `src/lib/` | `opennem.js` — the one shared OpenNEM/AEMO client both `/grid/` and `/progress/` read (live NEM data with honest `{ live: false }` failure; callers must label fallbacks as estimates). `gate.js` — the passphrase check behind `/lab/` and the drafts, and the written record of what that gate is and is not. |
 | `src/data/` | Content and model inputs: `content.js` (all editorial copy, including footer links, the public `TOOLS` index, the unlisted `PRIVATE_TOOLS` index and the gate's copy), `scenario.js` (decarbonisation model), `specimens.js` (the small slices of each tool's real data that the tool-card charts are drawn from). |
 | `src/hooks/` | `useMagnetic` — cursor-follow interaction. |
 | `src/utils/` | `media.js` — `prefersReducedMotion()` / `canHover()` guards. `clipboard.js` — the one `copyText()` helper, with the hidden-textarea fallback. |
@@ -141,16 +141,9 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   `DRAFT_PAGES` to `PUBLIC_PAGES` (and its static files out of `DRAFT_STATIC`)
   in `vite.config.js`, and its entry from `PRIVATE_TOOLS` to `TOOLS`.
 - **Two motifs, one meaning each.** Tree rings mean time: decoration in the
-  hero, and in the Track record (`CareerRings.jsx`) the record itself, one thin
-  ring per calendar year from the first role to today, a band per employer in
-  the green ramp closed by a line in its timeline colour, dashed rings for role
-  changes. It grows with the scroll through the timeline (a clip widening from
-  the pith, so each employer arrives in turn), runs off the right edge of the
-  page, and carries no labels, legend or caption. Beside the timeline on a wide
-  screen; on a narrow one it takes no space, riding faintly behind the
-  timeline's right edge as a sticky backdrop. The geometry is
-  `careerRings()` in `src/lib/careerRings.js`, read from the dates in
-  `EXPERIENCE` and tested in `tests/career-rings.test.js`. Dots mean carbon:
+  hero's corner only. The Track record's ring figure (`CareerRings.jsx`, with
+  its geometry and tests) was removed in December 2026, so the timeline stands
+  on its own. Dots mean carbon:
   the Life Footprint carbon field, and nowhere else (the ambient dot field
   behind the decarbonisation model was removed in December 2026). Do not scatter
   either motif onto pages where it would not carry its meaning.
