@@ -260,6 +260,17 @@ html.st-snap { scroll-snap-type: y proximity; }
 }
 .st-cover .st-h { color: var(--st-dark-ink); }
 .st-cover-est { margin: -0.9rem 0 1.2rem; }
+/* The front door's second way in: my year, for anyone who asks. Quiet on
+   purpose, a plain underlined line beside the pill. */
+.st-gate-actions { flex-direction: column; gap: 1rem; }
+.st-gate-example {
+  background: none; border: 0; padding: 0.4rem 0.2rem; cursor: pointer;
+  font-family: var(--sans); font-size: 0.9375rem; font-weight: 600; color: var(--st-dark-mid);
+  text-decoration: underline; text-decoration-color: rgba(244, 246, 238, 0.35); text-underline-offset: 0.25em;
+  transition: color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
+}
+@media (hover:hover) and (pointer:fine) { .st-gate-example:hover { color: #F4F6EE; text-decoration-color: currentColor; } }
+.st-gate-example:focus-visible { outline: 2px solid var(--st-lime); outline-offset: 3px; border-radius: 4px; }
 .st-cover-note { display: inline-flex; align-items: center; gap: 0.5rem; }
 .st-cover-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--st-lime); flex-shrink: 0; }
 

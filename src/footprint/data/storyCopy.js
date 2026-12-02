@@ -50,6 +50,14 @@ export const COVER = {
     own: 'Your year in carbon, from the answers you gave.',
   },
   start: 'Calculate your own',
+  // The front door for anyone without an audit yet: their own year first,
+  // mine only if they ask for it.
+  gate: {
+    h1: 'Your year in carbon',
+    sub: 'A three-minute guided audit of your year, from flights to food, played back wrapped. Nothing you enter leaves your browser.',
+    start: 'Start my audit',
+    example: 'Or see mine first',
+  },
   // The field behind the words, explained. {kg} is what one dot really
   // weighs on this screen: the field caps its dot count, so a heavy year on
   // a phone runs above the nominal 10 kg a dot.
@@ -306,6 +314,14 @@ export const OUTRO = {
   galleryLabel: 'Shareable cards',
   explore: 'See the detail',
   start: 'Calculate your own',
+  // The front door for anyone without an audit yet: their own year first,
+  // mine only if they ask for it.
+  gate: {
+    h1: 'Your year in carbon',
+    sub: 'A three-minute guided audit of your year, from flights to food, played back wrapped. Nothing you enter leaves your browser.',
+    start: 'Start my audit',
+    example: 'Or see mine first',
+  },
   again: 'Watch it again',
   // Worked example only: the bridge for the reader who came for the
   // professional work rather than their own number.

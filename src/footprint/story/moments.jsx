@@ -203,8 +203,35 @@ const kgPerDot = (total) => {
   return Math.max(1, Math.round((total * 1000) / particleCount(total, 'swarm', small)));
 };
 
-export function Cover({ d, voice, onStart, reduced }) {
+export function Cover({ d, voice, onStart, reduced, gated, onSeeExample }) {
   const name = voice === 'own' && d.name ? ', ' + d.name : '';
+  // The front door: a visitor without an audit starts their own, and my
+  // year plays only if they ask for it. The field behind is decoration here,
+  // so it carries no legend.
+  if (gated) {
+    const G = COVER.gate;
+    return (
+      <section className="st-moment st-cover st-cover-gate" id="st-cover" data-tone="mix" aria-label="Opening">
+        <div className="st-glow" aria-hidden="true"><i /><i /><i /></div>
+        <CarbonField
+          mode="swarm"
+          total={d.total}
+          categories={d.ranked.map((c) => ({ id: c.id, hex: c.hex, share: c.t }))}
+          alpha={0.5}
+          className="st-field st-cover-field"
+        />
+        <motion.div className="st-col" initial="hidden" animate="visible">
+          <motion.p className="st-brand" variants={rise}>{fill(COVER.brand, { fy: d.fy })}</motion.p>
+          <motion.h1 className="st-h st-h-xl" variants={rise} custom={1}>{G.h1}</motion.h1>
+          <motion.p className="st-p" variants={rise} custom={2}>{G.sub}</motion.p>
+          <motion.div className="st-actions st-gate-actions" variants={rise} custom={3}>
+            <button type="button" className="st-pill" onClick={onStart}>{G.start} →</button>
+            <button type="button" className="st-gate-example" onClick={onSeeExample}>{G.example}</button>
+          </motion.div>
+        </motion.div>
+      </section>
+    );
+  }
   return (
     <section className="st-moment st-cover" id="st-cover" data-tone="mix" aria-label="Opening">
       <div className="st-glow" aria-hidden="true"><i /><i /><i /></div>
