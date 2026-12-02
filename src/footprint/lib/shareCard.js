@@ -1,5 +1,5 @@
 // Canvas share cards, in the reveal's own look: the --night ground with a
-// colour wash, the "Wrapped in carbon" badge, the big figure in the wide
+// colour wash, the "Carbon Wrapped" badge, the big figure in the wide
 // face, sentence-case labels in Plex Sans, and one colour per card picked
 // from the site's companions. A 4:5 post card (1080 x 1350), a full-bleed
 // 9:16 story (1080 x 1920) and a landscape banner (1200 x 627). Drawn in the
@@ -7,7 +7,7 @@
 
 import { SHARE_ST, CARD_TEXT, NEEDLE, COVER, fill } from '../data/storyCopy';
 import { BADGE } from '../data/characters';
-import { drawEmblemDots, lighten, emblemPartner } from './emblem';
+import { drawEmblemDots, drawEmblemParticles, lighten, emblemPartner } from './emblem';
 
 const W = 1080;
 const H = 1350;
@@ -109,7 +109,7 @@ function wrapText(ctx, text, x, y, maxW, lineH) {
   return yy;
 }
 
-// The lime "2026 Wrapped in carbon" badge, and under it the estimate note
+// The lime "2026 Carbon Wrapped" badge, and under it the estimate note
 // when the year was not over.
 function badge(ctx, x, y, d, size = 30) {
   ctx.textBaseline = 'alphabetic';
@@ -179,7 +179,7 @@ function bars(ctx, rows, top, color, opts = {}) {
 const PAINTERS = {
   character(ctx, d, t) {
     kicker(ctx, d.title, d, 330);
-    drawEmblemDots(ctx, d.stencil, { x: 74, y: 380, size: 400, color: lighten(d.hex, 0.25), color2: lighten(emblemPartner(d.hex), 0.25) });
+    drawEmblemParticles(ctx, d.stencil, { x: 74, y: 380, size: 400, color: lighten(d.hex, 0.25), color2: lighten(emblemPartner(d.hex), 0.25) });
     ctx.fillStyle = INK;
     fitText(ctx, String(d.total), 540, 600, W - 540 - 84, 400, WIDE, 200, 100);
     ctx.fillStyle = MID;
@@ -299,7 +299,7 @@ export async function drawLinkedInCard(d) {
   wash(ctx, LW, LH, t);
   ctx.textBaseline = 'alphabetic';
   badge(ctx, 72, 56, d, 22);
-  drawEmblemDots(ctx, d.stencil, { x: 64, y: 160, size: 330, color: lighten(d.hex, 0.25), color2: lighten(emblemPartner(d.hex), 0.25) });
+  drawEmblemParticles(ctx, d.stencil, { x: 64, y: 160, size: 330, color: lighten(d.hex, 0.25), color2: lighten(emblemPartner(d.hex), 0.25) });
   ctx.fillStyle = INK;
   ctx.font = `600 28px ${SANS}`;
   ctx.fillText(fill(d.title || '', { fy: d.fy || '' }), 440, 220);
@@ -425,7 +425,7 @@ export async function drawSpread(picks, meta) {
 
   // The headline the visitor picked (lib/spreadCopy.js lists the ones true
   // for their year). No line under it: the cards say the rest.
-  const head = meta.headline || ['My year,', 'wrapped in carbon'];
+  const head = meta.headline || ['My carbon footprint,', 'wrapped'];
   ctx.fillStyle = INK;
   fitText(ctx, head[0], x, 570, 900, 400, WIDE, 112);
   ctx.fillStyle = '#D0F055';

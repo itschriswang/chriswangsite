@@ -98,10 +98,82 @@
     });
   }
 
+  // The Year in Carbon card ('wrapped') wears the reveal's look rather than
+  // the shared one, because the page it previews is a Wrapped parody: the
+  // --night ground with the story's colour wash, the lime "Carbon Wrapped"
+  // badge, the headline in the story's wide face, pill chips, and on the
+  // right a swarm of carbon dots in the category colours (dots mean carbon,
+  // as on the cover), where the other cards draw the mesh.
+  const WIDE = '"Special Gothic Expanded One", "IBM Plex Sans", sans-serif';
+  function wash(ctx) {
+    ctx.fillStyle = '#12120E';
+    ctx.fillRect(0, 0, W, H);
+    const band = (cx, cy, rx, ry, rot, col, a) => {
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(1, ry / rx);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+      g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = a; ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    };
+    band(140, 660, 700, 190, -0.28, '#D0F055', 0.42);
+    band(1160, 0, 640, 170, 0.24, '#6F6CEA', 0.45);
+    band(1120, 680, 520, 150, -0.1, '#E85398', 0.3);
+  }
+  function swarm(ctx, seed, cx, cy, radius) {
+    const rnd = mulberry32(seed);
+    const n = 900;
+    const GA = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < n; i++) {
+      const r = radius * Math.sqrt((i + 0.5) / n) * (0.92 + rnd() * 0.16);
+      const a = i * GA;
+      const x = cx + Math.cos(a) * r + (rnd() - 0.5) * 6;
+      const y = cy + Math.sin(a) * r + (rnd() - 0.5) * 6;
+      // Contiguous runs per category, so the disc forms arcs, as the field does.
+      const col = PAL[Math.min(PAL.length - 1, Math.floor((i / n) * PAL.length))];
+      const pr = 1.4 + rnd() * 2.4;
+      ctx.globalAlpha = 0.55 + rnd() * 0.45;
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(x, y, pr, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function drawWrapped(ctx, card) {
+    wash(ctx);
+    swarm(ctx, card.meshSeed, 1012, 315, 186);
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.letterSpacing = '0px';
+    // The badge.
+    ctx.font = `400 24px ${WIDE}`;
+    const tag = card.badge.toUpperCase();
+    const tw = ctx.measureText(tag).width;
+    ctx.fillStyle = '#D0F055';
+    ctx.beginPath(); ctx.roundRect(72, 118, tw + 32, 46, 8); ctx.fill();
+    ctx.fillStyle = '#12120E';
+    ctx.fillText(tag, 88, 150);
+    // The headline, the second line in lime naming the page.
+    ctx.font = `400 68px ${WIDE}`;
+    ctx.fillStyle = INK;
+    ctx.fillText(card.headline[0], 68, 268);
+    ctx.fillStyle = '#D0F055';
+    ctx.fillText(card.headline[1], 68, 350);
+    // Pill chips, as the reveal's chips are.
+    ctx.font = `600 22px ${SANS}`;
+    let x = 72;
+    card.chips.forEach((label, i) => {
+      const w = ctx.measureText(label).width + 50;
+      ctx.strokeStyle = 'rgba(244,246,238,0.3)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(x, 420, w, 44, 22); ctx.stroke();
+      ctx.fillStyle = PAL[i % PAL.length];
+      ctx.beginPath(); ctx.arc(x + 20, 442, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = INK; ctx.fillText(label, x + 33, 450);
+      x += w + 10;
+    });
+  }
+
   function draw() {
     const card = window.CARD;
     const c = document.getElementById('c');
     const ctx = c.getContext('2d');
+    if (card.kind === 'wrapped') { drawWrapped(ctx, card); window.__done = true; return; }
 
     // Surface + a warm lime bloom top-right, a faint indigo one bottom-left.
     ctx.fillStyle = BG;
@@ -160,6 +232,6 @@
 
   // A face only used on a canvas is never requested by the page, so load each
   // one by name before drawing rather than trusting document.fonts.ready.
-  Promise.all(['400 112px "CW Chisel"', '700 88px "IBM Plex Sans"', '600 40px "IBM Plex Sans"', '600 22px "IBM Plex Sans"'].map((f) => document.fonts.load(f)))
+  Promise.all(['400 68px "Special Gothic Expanded One"', '400 112px "CW Chisel"', '700 88px "IBM Plex Sans"', '600 40px "IBM Plex Sans"', '600 22px "IBM Plex Sans"'].map((f) => document.fonts.load(f)))
     .then(draw).catch(draw);
 })();

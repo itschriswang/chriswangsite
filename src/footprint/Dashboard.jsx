@@ -4,7 +4,7 @@ import SplitText from '../components/SplitText';
 import { CATEGORIES } from './data/factors';
 import { BENCHMARK_CAVEAT, BUDGET_2030, homeAverageFor } from './data/benchmarks';
 import { DASH, DASH_UI, fmtT, fmtRatio } from './data/copy';
-import { DASH_EXTRA, fill } from './data/storyCopy';
+import { DASH_EXTRA, FORECAST_NOTE, fill } from './data/storyCopy';
 import { forecastText } from './lib/survey';
 import { TrendChart, MONTH_NAMES } from './charts';
 
@@ -55,7 +55,7 @@ export default function Dashboard({ agg, period, compares = [], country }) {
   return (
     <section id="fp-dash">
       <div className="canvas">
-        <div className="sec-tag" data-idx="">The detail · {period.label}{forecast ? ' · ' + forecast + ' forecast' : ''}</div>
+        <div className="sec-tag" data-idx="">{DASH.tagLine} · {period.label}{forecast ? ' · ' + fill(FORECAST_NOTE, { months: forecastText(period, true) }) : ''}</div>
         <h2 className="display fp-h2"><SplitText text={DASH.title[0]} /> <SplitText text={DASH.title[1]} accentIndex={1} /></h2>
         <p className="fp-sub">{DASH.sub}</p>
 

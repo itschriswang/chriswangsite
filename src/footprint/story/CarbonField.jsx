@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Renderer, Program, Geometry, Mesh } from 'ogl';
 import { prefersReducedMotion } from '../../utils/media';
-import { stencilCells, stencilPoints, drawEmblemDots, lighten, emblemPartner } from '../lib/emblem';
+import { stencilCells, stencilPoints, drawEmblemDots, drawEmblemParticles, lighten, emblemPartner } from '../lib/emblem';
 
 // The carbon field: a WebGL particle system where one particle is 10 kg of
 // CO2-e, so the audited year is literally on screen as matter. Two modes:
@@ -421,7 +421,10 @@ export function EmblemDots({ stencil, hex, color2 = null, size = 120, className,
     const ctx = canvas.getContext('2d');
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, size, size);
-    drawEmblemDots(ctx, stencil, { x: 0, y: 0, size, color: hex, color2 });
+    // Large enough to read as matter: drawn as particles, like the live
+    // field. Small badges keep the tidy dot grid, which reads at 30px.
+    if (size >= 120) drawEmblemParticles(ctx, stencil, { x: 0, y: 0, size, color: hex, color2, n: Math.round(size * 7) });
+    else drawEmblemDots(ctx, stencil, { x: 0, y: 0, size, color: hex, color2 });
   }, [stencil, hex, color2, size]);
   return (
     <canvas

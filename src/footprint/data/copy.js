@@ -43,6 +43,9 @@ export const YEARS = {
 
 export const DASH = {
   tag: '01 / The detail',
+  // The line above the dashboard's title: what it is, the year, and the
+  // estimate note when the year was not over.
+  tagLine: 'The detail',
   title: ['The working', 'numbers'],
   sub: 'The reveal above is the short version. This is the detail behind it: the exact totals, the year month by month, and the split by category. The worked example is calendar 2026, built from the same survey you can take; your own audit runs on the calendar year or your last twelve complete months, whichever you pick.',
   kpis: {

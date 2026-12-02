@@ -43,10 +43,10 @@ export const CHAPTERS = [
 
 export const COVER = {
   // The tongue-in-cheek wrapper on the whole thing.
-  brand: '{fy} Wrapped in carbon',
+  brand: '{fy} Carbon Wrapped',
   h1: { example: 'Buckle up', own: 'Buckle up' },
   sub: {
-    example: 'I measure carbon for work. This year I measured mine.',
+    example: 'I help companies count their carbon. Here\'s mine.',
     own: 'Your year in carbon, from the answers you gave.',
   },
   start: 'Calculate your own',
@@ -164,7 +164,7 @@ export const TOP_ST = {
   headline: { example: 'My top sources', own: 'Your top sources' },
   pack: 'Trading card pack',
   // The edge strip on every card.
-  strip: '{fy} Wrapped in carbon',
+  strip: '{fy} Carbon Wrapped',
   rank: 'No. {n} source',
   stats: { t: 'Tonnes', pct: 'Of the year' },
   hint: 'Tap the card to flip',
@@ -353,7 +353,7 @@ export const SHARE_ST = {
     limit: 'Four at most. Take one out to add another.',
     previewAlt: 'Preview of the landscape post',
     note: '1200 × 627 · LinkedIn and X',
-    tag: '{fy} Wrapped in carbon',
+    tag: '{fy} Carbon Wrapped',
     pickLabelHead: 'Headline',
     // The headline on the image, picked by the visitor from the ones true
     // for their year (lib/spreadCopy.js); a new post opens on one at random.
@@ -361,7 +361,7 @@ export const SHARE_ST = {
     // {my} is "My" or "Sam's", so a named visitor's post carries their name.
     // Written in the sharer's voice: the post is theirs.
     headlines: [
-      { text: ['{my} year,', 'wrapped in carbon'] },
+      { text: ['{my} carbon footprint,', 'wrapped'] },
       { text: ['{my} {fy},', 'in tonnes'] },
       { text: ['{t} tonnes.', 'That was my year.'] },
       { text: ['The receipts', 'are in'] },
@@ -470,21 +470,21 @@ export const OB = {
       ),
     };
   })(),
-  // Each screen's colour and its one-line kicker above the question. The
-  // survey wears the reveal's look: a new colour for every step. Keys are the
-  // full audit's step numbers in the order they are asked (you, trips,
-  // getting around, home energy, food, detail), plus the path chooser, the
-  // quick estimate and the last screen.
+  // Each screen's colour wash: the survey wears the reveal's look, a new
+  // colour for every step. Keys are the full audit's step numbers in the
+  // order they are asked (you, trips, getting around, home energy, food,
+  // detail), plus the path chooser, the quick estimate and the last screen.
+  // No line above the question: the step's title is the heading.
   screens: {
-    chooser: { tone: 'mix', kicker: 'Before the reveal' },
-    express: { tone: 'lime', kicker: 'The quick version' },
-    0: { tone: 'lime', kicker: 'Warm-up' },
-    1: { tone: 'indigo', kicker: 'The big one' },
-    2: { tone: 'berry', kicker: 'Wheels and rails' },
-    3: { tone: 'amber', kicker: 'The meter box' },
-    4: { tone: 'lime', kicker: 'Dinner and deliveries' },
-    5: { tone: 'indigo', kicker: 'Bonus round' },
-    done: { tone: 'mix', kicker: 'Nice work' },
+    chooser: { tone: 'mix' },
+    express: { tone: 'lime' },
+    0: { tone: 'lime' },
+    1: { tone: 'indigo' },
+    2: { tone: 'berry' },
+    3: { tone: 'amber' },
+    4: { tone: 'lime' },
+    5: { tone: 'indigo' },
+    done: { tone: 'mix' },
   },
   // The corner swarm that thickens as answers land: felt mass, never a number.
   swarmLabel: 'Your year, gathering',

@@ -101,8 +101,12 @@ function cdp(wsUrl) {
 async function main() {
   // My own lettering for the headline, the same file the site serves.
   const hand = fs.readFileSync(path.join(ROOT, 'src', 'assets', 'fonts', 'CWChisel-Wordmark.woff2')).toString('base64');
+  // The Year in Carbon card wears the reveal's own wide face, read from the
+  // same @fontsource package the story imports.
+  const wide = fs.readFileSync(path.join(ROOT, 'node_modules', '@fontsource', 'special-gothic-expanded-one', 'files', 'special-gothic-expanded-one-latin-400-normal.woff2')).toString('base64');
   const fontsCss = ensureFonts() +
-    `\n@font-face{font-family:'CW Chisel';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,${hand}) format('woff2');}`;
+    `\n@font-face{font-family:'CW Chisel';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,${hand}) format('woff2');}` +
+    `\n@font-face{font-family:'Special Gothic Expanded One';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,${wide}) format('woff2');}`;
   const { CARDS } = await import(path.join(HERE, 'cards.mjs') + `?t=${fs.statSync(path.join(HERE, 'cards.mjs')).mtimeMs}`);
   const drawJs = fs.readFileSync(path.join(HERE, 'draw.js'), 'utf8');
   const cards = CARDS.filter((c) => wanted(c.out));

@@ -41,7 +41,7 @@ test('an option that needs a fact never appears without it', () => {
 test('one trip reads as one trip, and a name is used', () => {
   const t = spreadHeadlines({ ...FULL, trips: { count: 1, pct: 45 } }, { fy: '2026', name: 'Sam' }).map((h) => h.join(' ')).join(' | ');
   assert.ok(t.includes('One trip. 45% of my year.'), t);
-  assert.ok(t.includes('Sam’s year, wrapped in carbon'), t);
+  assert.ok(t.includes('Sam’s carbon footprint, wrapped'), t);
 });
 
 test('the copy keeps the writing rules', () => {

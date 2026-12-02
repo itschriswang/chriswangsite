@@ -1143,8 +1143,8 @@ export default function Onboarding({ onDone, onBuilt, onCancel }) {
       transition: { duration: 0.28, ease: [0.25, 1, 0.5, 1] },
     };
 
-  // Which screen is up, for the colour wash and the one-line kicker: the
-  // survey wears the reveal's look, a new colour for every step.
+  // Which screen is up, for the colour wash: the survey wears the reveal's
+  // look, a new colour for every step.
   const screen = mode === null ? 'chooser' : step === 6 ? 'done' : mode === 'express' ? 'express' : String(step);
   const look = OB.screens[screen] || OB.screens.chooser;
 
@@ -1179,7 +1179,6 @@ export default function Onboarding({ onDone, onBuilt, onCancel }) {
             {...stepMotion}
             className="ob-pane"
           >
-            <p className="ob-kick" aria-hidden="true">{look.kicker}</p>
             {mode === null ? chooserPane : mode === 'express' && step < 6 ? expressPane : steps[step]}
             {/* One sourced fact per step: about the world, never about the
                 visitor's own numbers, so the reveal keeps its punch. The
