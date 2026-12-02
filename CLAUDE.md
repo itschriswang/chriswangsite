@@ -8,9 +8,11 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
 - React 18 + Vite 5, `framer-motion` for motion, `chart.js` for the scenario
   model, `ogl` for the hero aurora (WebGL), plus a hand-written canvas renderer
   (contour field).
-- Fonts are self-hosted from `@fontsource` (Space Grotesk, IBM Plex Sans,
-  JetBrains Mono), imported once in `src/styles/fonts.css` with metric-matched Arial
-  fallbacks. No page requests Google Fonts except the out-of-build `404.html`.
+- Fonts are self-hosted from `@fontsource` (Space Grotesk and IBM Plex Sans),
+  imported once in `src/styles/fonts.css` with metric-matched Arial
+  fallbacks. There is no monospace face (removed in December 2026: three
+  typefaces and my lettering are enough); small figures and source lines are
+  set in IBM Plex Sans with tabular numerals. No page requests Google Fonts except the out-of-build `404.html`.
   Import only the weights already listed there: CSS asks for heavier weights
   that currently resolve to the nearest loaded face, and adding one changes
   how that text renders. The one face that is not from `@fontsource` is CW
@@ -256,8 +258,8 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   sight (December 2026), and the audit traced it to the shell, not the words.
   So: no numbered section labels (`00 / Profile`), no small capital-letter
   tracked labels, and no eyebrow above a section that already has a title.
-  Labels are sentence case in the sans face; mono is for figures and source
-  lines only. Numbers stay only where the order is real (the five pipeline
+  Labels are sentence case in the sans face, and so are figures and source
+  lines. Numbers stay only where the order is real (the five pipeline
   stages, the model's three steps). No film grain, scroll progress bar or
   ambient background effects, no big-number outcome tiles, and no rotating
   headline. Corners are small (the radius tokens top out at 14px, and
@@ -276,7 +278,7 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   The body face is IBM Plex Sans (`--sans`) for running text, labels and
   controls; headings (h1 to h3 marked `.display`, plus the wordmarks) are in CW
   Chisel, my own lettering, while sub-headings (the model's step titles) and
-  figures stay in Space Grotesk and the mono. Do not
+  big figures stay in Space Grotesk. Do not
   reintroduce any of these.
 - **Unslop runs in polish mode here.** `.claude/skills/unslop` (CC BY 4.0,
   Damir Sokolovsky; keep the credit) is for auditing a page against its slop

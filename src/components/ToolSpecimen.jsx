@@ -31,18 +31,18 @@ const RULE = 'rgba(216,221,202,0.16)';
 const LBL = 'rgba(216,221,202,0.82)';
 // Dark type on a lime bar: the --forest token (SVG attributes cannot read CSS variables).
 const FOREST = '#272E09';
-// The same stacks as --mono and --disp in global.css, fallbacks included.
-const MONO = "'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace";
+// The same stacks as --sans and --disp in global.css, fallbacks included.
+const SANS = "'IBM Plex Sans','IBM Plex Sans Fallback',system-ui,sans-serif";
 const DISP = "'Space Grotesk','Space Grotesk Fallback',system-ui,sans-serif";
 
 const VIEW = { once: true, margin: '-40px' };
 const EASE = [0.25, 1, 0.5, 1];
 
-// A label set in the site's mono. Sizes are real pixels, because the viewBox
+// A label set in the site's body face, with tabular numerals. Sizes are real pixels, because the viewBox
 // is the plate's own pixel box.
-function T({ x, y, children, size = 10, fill = LBL, anchor = 'start', weight = 500, font = MONO }) {
+function T({ x, y, children, size = 10, fill = LBL, anchor = 'start', weight = 500, font = SANS }) {
   return (
-    <text x={x} y={y} fontFamily={font} fontSize={size} fill={fill} textAnchor={anchor} fontWeight={weight}>
+    <text x={x} y={y} fontFamily={font} fontSize={size} fill={fill} textAnchor={anchor} fontWeight={weight} style={{ fontVariantNumeric: 'tabular-nums' }}>
       {children}
     </text>
   );
@@ -55,7 +55,7 @@ function Figure({ x, y, value, label, size = 19 }) {
   return (
     <text x={x} y={y} fontFamily={DISP} fontSize={size} fill="var(--tc)" fontWeight={700}>
       {value}
-      <tspan dx="7" fontFamily={MONO} fontSize="9" fill={LBL} fontWeight={500}>{label}</tspan>
+      <tspan dx="7" fontFamily={SANS} fontSize="9" fill={LBL} fontWeight={500}>{label}</tspan>
     </text>
   );
 }

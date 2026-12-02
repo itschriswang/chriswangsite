@@ -106,7 +106,7 @@
    never needs to scroll and its labels hold at 12px or more. */
 .sk-svg{ display:block; width:100%; height:auto; overflow:visible; }
 .sk-svg text{ font-family:var(--sans); }
-.sk-svg text.sk-num{ font-family:var(--mono); }
+.sk-svg text.sk-num{ font-family:var(--sans); font-variant-numeric:tabular-nums; }
 .sk-acc{ fill:var(--accent-ink); }
 .sk-ink{ fill:var(--slate); }
 .sk-t-acc{ fill:var(--forest-ink); }
@@ -177,7 +177,7 @@
 .lcm.active{ background:var(--lime-wash); border-bottom:2px solid var(--matcha); }
 .lcm.noted{ background:var(--band); border-bottom:2px solid rgba(181,196,43,0.45); }
 .lcm.out{ background:repeating-linear-gradient(135deg,var(--band) 0 5px,var(--bg) 5px 10px); }
-.lcm-ref{ font-family:var(--mono); font-size:0.8rem; font-weight:700; color:var(--slate); display:block; margin-bottom:0.2rem; }
+.lcm-ref{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:0.8rem; font-weight:700; color:var(--slate); display:block; margin-bottom:0.2rem; }
 .lcm.active .lcm-ref{ color:var(--accent-ink); }
 .lcm.noted .lcm-ref, .lcm.out .lcm-ref{ color:var(--w-ink2); }
 .lcm-label{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--w-ink2); line-height:1.3; font-weight:600; overflow-wrap:break-word; }
@@ -199,7 +199,7 @@
 .s3-row:last-child{ border-bottom:none; }
 .s3-name{ font-size:0.82rem; font-weight:600; color:var(--slate); }
 .s3-sub{ font-family:var(--sans); font-size:13px; color:var(--w-ink2); display:block; font-weight:400; }
-.s3-pct{ font-family:var(--mono); font-size:0.8rem; font-weight:600; color:var(--accent-ink); text-align:right; }
+.s3-pct{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:0.8rem; font-weight:600; color:var(--accent-ink); text-align:right; }
 .s3-bar-wrap{ height:4px; background:var(--rule-lt); overflow:hidden; }
 /* One series: the hotspot line carries the accent, the rest share one quiet
    tone, so length alone tells the lines apart. */
@@ -220,13 +220,13 @@
 .bench-mark.target-b, .bench-leg-line.target-b{ background:var(--forest-ink); }
 .bench-mark.this-b{ left:65%; }
 .bench-mark.target-b{ left:47.5%; }
-.bench-mark-label{ position:absolute; font-family:var(--mono); font-size:12px; white-space:nowrap; transform:translateX(-50%); font-weight:600; }
+.bench-mark-label{ position:absolute; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:12px; white-space:nowrap; transform:translateX(-50%); font-weight:600; }
 .bench-mark.this-b .bench-mark-label{ color:var(--accent-ink); top:-19px; }
 .bench-mark.target-b .bench-mark-label{ color:var(--w-ink2); top:25px; }
 /* Ticks sit at their values (left set inline): the ends align to the
    scale's edges and the rest centre on their point. */
 .bench-ticks{ position:relative; height:1.25rem; }
-.bench-tick{ position:absolute; top:0; transform:translateX(-50%); font-family:var(--mono); font-size:12px; color:var(--w-ink2); }
+.bench-tick{ position:absolute; top:0; transform:translateX(-50%); font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:12px; color:var(--w-ink2); }
 .bench-tick:first-child{ transform:none; }
 .bench-tick:last-child{ transform:translateX(-100%); }
 .bench-note{ font-family:var(--sans); font-size:14px; letter-spacing:0; color:var(--w-ink2); line-height:1.6; margin-top:0.75rem; }
@@ -267,13 +267,13 @@
 /* The fill grows by transform, not width, so the reveal never runs layout. */
 .sfig-bar i{ display:block; height:100%; background:var(--matcha); width:var(--w); }
 .sfig-bar.muted i{ background:var(--rule-dk); }
-.sfig-bar-val{ font-family:var(--mono); font-size:12px; color:var(--slate); text-align:right; }
+.sfig-bar-val{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:12px; color:var(--slate); text-align:right; }
 .sfig-chart{ width:100%; max-width:380px; }
 .sfig-cap-end{ margin-top:1rem; margin-bottom:0; }
 .sfig-path{ fill:none; stroke:var(--matcha); stroke-width:2; }
 .sfig-bau{ fill:none; stroke:var(--subtle); stroke-width:1; stroke-dasharray:4 4; }
 .sfig-grid{ stroke:var(--rule-lt); stroke-width:1; }
-.sfig-t{ font-family:var(--mono); fill:var(--w-ink2); }
+.sfig-t{ font-family:var(--sans); font-variant-numeric:tabular-nums; fill:var(--w-ink2); }
 .sfig-t-lbl{ font-family:var(--sans); }
 .sfig-t-acc{ fill:var(--accent-ink); font-weight:600; }
 .sfig-checks{ list-style:none; display:flex; flex-direction:column; gap:0.5rem; }
@@ -286,7 +286,7 @@
 .sstep-num{ font-family:var(--disp); font-weight:500; font-size:2rem; line-height:1; color:var(--mid); margin-bottom:0.8rem; letter-spacing:-0.03em; font-variant-numeric:tabular-nums; }
 .sstep-title{ font-family:var(--disp); font-size:clamp(1.15rem,2.5vw,1.5rem); font-weight:700; color:var(--slate); margin-bottom:0.75rem; line-height:1.2; }
 .sstep-body{ font-size:0.88rem; font-weight:400; color:var(--w-ink2); line-height:1.8; max-width:480px; }
-.sstep-src{ font-family:var(--mono); font-size:12px; line-height:1.5; color:var(--accent-ink); letter-spacing:0; margin-top:0.9rem; font-weight:600; }
+.sstep-src{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:12px; line-height:1.5; color:var(--accent-ink); letter-spacing:0; margin-top:0.9rem; font-weight:600; }
 
 /* Reduced motion: the page's few hover transitions go too. The Sankey and
    the case-study figures carry no motion at all. */

@@ -17,7 +17,6 @@ const BG = '#12120E'; // --night
 const RULE = 'rgba(244,246,238,0.16)';
 
 const DISP = '"Space Grotesk", sans-serif';
-const MONO = '"JetBrains Mono", monospace';
 const SANS = '"IBM Plex Sans", sans-serif';
 
 async function ensureFonts() {
@@ -25,7 +24,7 @@ async function ensureFonts() {
   try {
     await Promise.all([
       document.fonts.load(`700 300px ${DISP}`),
-      document.fonts.load(`500 30px ${MONO}`),
+      document.fonts.load(`500 30px ${SANS}`),
       document.fonts.load(`400 34px ${SANS}`),
     ]);
   } catch { /* draw with fallbacks */ }
@@ -66,12 +65,12 @@ function frame(ctx, title, fy) {
 
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = MID;
-  ctx.font = `500 27px ${MONO}`;
+  ctx.font = `500 27px ${SANS}`;
   ctx.textAlign = 'left';
   ctx.fillText(fy.toUpperCase(), 84, 112);
   ctx.letterSpacing = '6px';
   ctx.fillStyle = INK;
-  ctx.font = `500 30px ${MONO}`;
+  ctx.font = `500 30px ${SANS}`;
   ctx.fillText(title, 84, 208);
   ctx.letterSpacing = '0px';
   ctx.strokeStyle = RULE;
@@ -93,7 +92,7 @@ function footer(ctx) {
   ctx.font = `400 26px ${SANS}`;
   ctx.fillText(SHARE_ST.method, 84, H - 108);
   ctx.fillStyle = MATCHA;
-  ctx.font = `500 24px ${MONO}`;
+  ctx.font = `500 24px ${SANS}`;
   ctx.fillText(SHARE_ST.site, 84, H - 62);
 }
 
@@ -120,7 +119,7 @@ function bars(ctx, rows, top, opts = {}) {
     ctx.fillStyle = r.dim ? 'rgba(181,196,43,0.38)' : MATCHA;
     roundedBar(ctx, 84, y + 16, Math.max(10, (r.t / max) * maxW), barH, 5);
     ctx.fillStyle = MID;
-    ctx.font = `500 28px ${MONO}`;
+    ctx.font = `500 28px ${SANS}`;
     ctx.textAlign = 'right';
     ctx.fillText(r.value ?? r.t.toFixed(1) + ' t', W - 84, y + 44);
     ctx.textAlign = 'left';
@@ -160,12 +159,12 @@ const PAINTERS = {
     ctx.font = `700 230px ${DISP}`;
     ctx.fillText(d.total, 520, 450);
     ctx.fillStyle = MID;
-    ctx.font = `500 28px ${MONO}`;
+    ctx.font = `500 28px ${SANS}`;
     ctx.fillText(CARD_TEXT.tonnes + d.fy.toUpperCase(), 524, 510);
     if (d.badge) {
       drawEmblemDots(ctx, BADGE.stencil, { x: 524, y: 556, size: 64, color: lighten(BADGE.hex, 0.3) });
       ctx.fillStyle = MID;
-      ctx.font = `500 26px ${MONO}`;
+      ctx.font = `500 26px ${SANS}`;
       ctx.fillText(BADGE.name.toUpperCase(), 608, 598);
     }
     ctx.fillStyle = INK;
@@ -177,7 +176,7 @@ const PAINTERS = {
     (d.axes || []).forEach((a, i) => {
       const y = 966 + i * 84;
       ctx.fillStyle = MID;
-      ctx.font = `500 26px ${MONO}`;
+      ctx.font = `500 26px ${SANS}`;
       ctx.fillText(a.label.toUpperCase(), 84, y);
       ctx.fillStyle = 'rgba(244,246,238,0.12)';
       roundedBar(ctx, 300, y - 24, 440, 30, 5);
@@ -191,20 +190,20 @@ const PAINTERS = {
   total(ctx, d) {
     bigNumber(ctx, d.total, 't', 560);
     ctx.fillStyle = MID;
-    ctx.font = `500 30px ${MONO}`;
+    ctx.font = `500 30px ${SANS}`;
     ctx.fillText(CARD_TEXT.tonnes + d.fy.toUpperCase(), 84, 622);
     bars(ctx, d.cats.slice(0, 5), 760);
   },
   hotspot(ctx, d) {
     ctx.fillStyle = MID;
-    ctx.font = `500 34px ${MONO}`;
+    ctx.font = `500 34px ${SANS}`;
     ctx.fillText('№' + d.rank, 84, 360);
     ctx.fillStyle = INK;
     ctx.font = `700 120px ${DISP}`;
     ctx.fillText(d.label, 78, 480);
     bigNumber(ctx, d.t, 't', 850, 300);
     ctx.fillStyle = MATCHA;
-    ctx.font = `500 32px ${MONO}`;
+    ctx.font = `500 32px ${SANS}`;
     ctx.fillText(d.pct + CARD_TEXT.ofYear, 84, 920);
     ctx.fillStyle = MID;
     ctx.font = `400 34px ${SANS}`;
@@ -226,7 +225,7 @@ const PAINTERS = {
       ctx.font = `600 36px ${SANS}`;
       ctx.fillText(a.action, 84, y + 56);
       ctx.fillStyle = MID;
-      ctx.font = `500 28px ${MONO}`;
+      ctx.font = `500 28px ${SANS}`;
       ctx.fillText(a.t + ' t/yr · ' + a.cost, 84, y + 104);
     });
     ctx.fillStyle = INK;
@@ -304,12 +303,12 @@ export async function drawStoryCard(kind, data) {
 
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = MID;
-  ctx.font = `500 26px ${MONO}`;
+  ctx.font = `500 26px ${SANS}`;
   ctx.textAlign = 'right';
   ctx.fillText(corner(data).toUpperCase(), SW - margin, top - 44);
   ctx.textAlign = 'center';
   ctx.fillStyle = MID;
-  ctx.font = `500 24px ${MONO}`;
+  ctx.font = `500 24px ${SANS}`;
   ctx.fillText(SHARE_ST.site, SW / 2, top + ch + 76);
   ctx.textAlign = 'left';
   return canvas;
@@ -337,11 +336,11 @@ export async function drawLinkedInCard(d) {
   ctx.textBaseline = 'alphabetic';
   ctx.letterSpacing = '5px';
   ctx.fillStyle = INK;
-  ctx.font = `500 22px ${MONO}`;
+  ctx.font = `500 22px ${SANS}`;
   ctx.fillText(d.title, 72, 64);
   ctx.letterSpacing = '0px';
   ctx.fillStyle = MID;
-  ctx.font = `500 22px ${MONO}`;
+  ctx.font = `500 22px ${SANS}`;
   ctx.textAlign = 'right';
   ctx.fillText(corner(d).toUpperCase(), LW - 72, 64);
   ctx.textAlign = 'left';
@@ -361,17 +360,17 @@ export async function drawLinkedInCard(d) {
   ctx.font = `700 108px ${DISP}`;
   ctx.fillText(d.total + ' t', 428, 448);
   ctx.fillStyle = MID;
-  ctx.font = `500 24px ${MONO}`;
+  ctx.font = `500 24px ${SANS}`;
   ctx.fillText(CARD_TEXT.tonnes.replace(' · ', '') + ', ' + CARD_TEXT.counted, 434, 490);
   if (d.mix) {
     ctx.fillStyle = MID;
-    ctx.font = `500 24px ${MONO}`;
+    ctx.font = `500 24px ${SANS}`;
     ctx.fillText(d.mix, 434, 528);
   }
   if (d.badge) {
     drawEmblemDots(ctx, BADGE.stencil, { x: LW - 72 - 64, y: 420, size: 64, color: lighten(BADGE.hex, 0.3) });
     ctx.fillStyle = MID;
-    ctx.font = `500 20px ${MONO}`;
+    ctx.font = `500 20px ${SANS}`;
     ctx.textAlign = 'right';
     ctx.fillText(BADGE.name.toUpperCase(), LW - 72, 516);
     ctx.textAlign = 'left';
@@ -383,7 +382,7 @@ export async function drawLinkedInCard(d) {
   ctx.font = `400 18px ${SANS}`;
   ctx.fillText(SHARE_ST.method, 72, 596);
   ctx.fillStyle = MATCHA;
-  ctx.font = `500 18px ${MONO}`;
+  ctx.font = `500 18px ${SANS}`;
   ctx.textAlign = 'right';
   ctx.fillText(SHARE_ST.site, LW - 72, 596);
   ctx.textAlign = 'left';

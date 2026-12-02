@@ -11,13 +11,13 @@ import { prefersReducedMotion } from '../utils/media';
 // Register only what these charts use; chart.js/auto doubles the bundle.
 Chart.register(BarController, BarElement, LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip);
 
-const MONO = "'JetBrains Mono',monospace";
+const SANS = "'IBM Plex Sans',system-ui,sans-serif";
 const TOOLTIP_STYLE = {
   backgroundColor: 'rgba(18,18,14,0.96)', titleColor: '#F4F6EE', bodyColor: 'rgba(244,246,238,0.85)',
-  titleFont: { family: MONO, size: 11 }, bodyFont: { family: MONO, size: 11 },
+  titleFont: { family: SANS, size: 11 }, bodyFont: { family: SANS, size: 11 },
   borderColor: 'rgba(181,196,43,0.5)', borderWidth: 1,
 };
-const AXIS_TICKS = { font: { family: MONO, size: 11 }, color: '#65695B' };
+const AXIS_TICKS = { font: { family: SANS, size: 11 }, color: '#65695B' };
 const GRID = { color: 'rgba(39,46,9,0.06)' };
 
 // The one month list the footprint charts and dashboard both read from.
@@ -57,7 +57,7 @@ export function TrendChart({ agg }) {
               label: (c) => ' ' + c.dataset.label + ': ' + (Math.round(c.raw * 100) / 100).toFixed(2) + ' t',
               footer: (items) => fill(CHART_UI.monthTotal, { t: (Math.round(items.reduce((s, i) => s + i.raw, 0) * 100) / 100).toFixed(2) }),
             },
-            footerFont: { family: MONO, size: 11 },
+            footerFont: { family: SANS, size: 11 },
           },
         },
         scales: {
@@ -241,7 +241,7 @@ export function MaccChart({ rows }) {
         {yTicks.map((v) => (
           <g key={v}>
             <line x1={padL} x2={W - padR} y1={yFor(v)} y2={yFor(v)} stroke="rgba(39,46,9,0.08)" strokeWidth="1" />
-            <text x={padL - 6} y={yFor(v) + 4} textAnchor="end" fontSize={fsTick} fontFamily="JetBrains Mono, monospace" fill="#65695B">{'$' + v.toLocaleString()}</text>
+            <text x={padL - 6} y={yFor(v) + 4} textAnchor="end" fontSize={fsTick} fontFamily="IBM Plex Sans, system-ui, sans-serif" fill="#65695B">{'$' + v.toLocaleString()}</text>
           </g>
         ))}
         <line x1={padL} x2={W - padR} y1={y0} y2={y0} stroke="#4A4F42" strokeWidth="1.5" />
@@ -263,10 +263,10 @@ export function MaccChart({ rows }) {
             )}
           </g>
         ))}
-        <text x={W - padR} y={H - 8} textAnchor="end" fontSize={fsLabel} fontFamily="JetBrains Mono, monospace" fill="#65695B">
+        <text x={W - padR} y={H - 8} textAnchor="end" fontSize={fsLabel} fontFamily="IBM Plex Sans, system-ui, sans-serif" fill="#65695B">
           {'cumulative abatement → ' + totalRed.toFixed(1) + ' t/yr'}
         </text>
-        <text x={14} y={padT + 2} fontSize={fsLabel} fontFamily="JetBrains Mono, monospace" fill="#65695B" transform={'rotate(-90 14 ' + (padT + 2) + ')'} textAnchor="end">$ per tonne</text>
+        <text x={14} y={padT + 2} fontSize={fsLabel} fontFamily="IBM Plex Sans, system-ui, sans-serif" fill="#65695B" transform={'rotate(-90 14 ' + (padT + 2) + ')'} textAnchor="end">$ per tonne</text>
       </svg>
       <div className="fp-macc-tip" aria-live="polite">
         {tip ? (

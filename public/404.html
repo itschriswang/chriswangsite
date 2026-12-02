@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#12120E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <!--
     GitHub Pages serves this file for any unresolved path, at any depth, so it
     cannot rely on the relative asset paths the built pages use. It is
@@ -52,7 +52,6 @@
       --rule-dk:oklch(0.853 0.013 118);
       --rule-lt:oklch(0.917 0.008 118);
       --sans:'IBM Plex Sans','IBM Plex Sans Fallback',system-ui,sans-serif;
-      --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
       --disp:'Space Grotesk','Space Grotesk Fallback',system-ui,sans-serif;
       --ease:cubic-bezier(0.25,1,0.5,1);
       --gut:6vw;
@@ -86,7 +85,7 @@
     main{ flex:1; padding:clamp(3rem,9vw,6.5rem) 0 clamp(2.5rem,6vw,4rem); position:relative; }
 
     .tag{
-      font-family:var(--mono); font-size:11px; letter-spacing:0.16em; text-transform:uppercase;
+      font-family:var(--sans); font-size:11px; letter-spacing:0.16em; text-transform:uppercase;
       color:rgba(255,255,255,0.66); font-weight:500; display:flex; align-items:center; gap:0.6rem;
     }
     .tag b{ color:var(--lime-bright); font-weight:500; }
@@ -118,7 +117,7 @@
     }
     @media (min-width:720px){ .cols{ grid-template-columns:repeat(2,1fr); max-width:640px; } }
     .col-head{
-      font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+      font-family:var(--sans); font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
       color:rgba(255,255,255,0.66); font-weight:600; margin-bottom:0.9rem;
     }
     .col ul{ list-style:none; display:flex; flex-direction:column; gap:0.55rem; }
@@ -133,10 +132,10 @@
 
     footer{ border-top:1px solid rgba(255,255,255,0.14); padding:1.6rem 0; }
     .foot-inner{ display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
-    .foot-name{ font-family:var(--mono); font-size:11px; letter-spacing:0.06em; color:rgba(255,255,255,0.62); }
+    .foot-name{ font-family:var(--sans); font-size:11px; letter-spacing:0.06em; color:rgba(255,255,255,0.62); }
     .foot-links{ display:flex; align-items:center; gap:0.4rem 1.4rem; flex-wrap:wrap; }
     .foot-back{
-      font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+      font-family:var(--sans); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
       color:rgba(255,255,255,0.66); text-decoration:none; font-weight:600;
       display:inline-flex; align-items:center; min-height:24px;
     }

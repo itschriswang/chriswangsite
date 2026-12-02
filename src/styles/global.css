@@ -126,13 +126,12 @@ html { scroll-behavior: smooth; overflow-x: clip; color-scheme: light; }
   --indigo-light:#8184F1;
   --comms-light:#A77FBD;
   /* Each web font is followed by its metric-matched Arial fallback (fonts.css),
-     then the platform's own face. The mono stack falls back to the system
-     monospace rather than Courier New, whose thin typewriter strokes made
-     every label look broken when the web font was missing. */
-  /* Body face: IBM Plex Sans, for running text, labels and controls alike.
-     Headings stay in Space Grotesk, figures in the mono. */
+     then the platform's own face. */
+  /* Body face: IBM Plex Sans, for running text, labels, source lines and small
+     figures alike (figures take tabular numerals where they must line up).
+     Big figures stay in Space Grotesk; headlines are in CW Chisel. There is no
+     monospace face: three typefaces and my lettering are enough. */
   --sans:'IBM Plex Sans','IBM Plex Sans Fallback',system-ui,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
   --disp:'Space Grotesk','Space Grotesk Fallback',system-ui,sans-serif;
   --hand:'CW Chisel','Space Grotesk','Space Grotesk Fallback',system-ui,sans-serif;
   --ease:cubic-bezier(0.25,1,0.5,1);
@@ -317,7 +316,7 @@ section { position:relative; }
    ============================================================================ */
 .nav{ position:sticky; top:0; z-index:var(--z-nav); background:rgba(249,250,246,0.82); backdrop-filter:blur(10px); border-bottom:1px solid var(--rule-dk); }
 .nav-inner{ display:flex; justify-content:space-between; align-items:center; min-height:52px; gap:0.5rem; padding-top:0.3rem; padding-bottom:0.3rem; flex-wrap:wrap; }
-.nav-logo{ font-family:var(--mono); font-size:1rem; font-weight:500; color:var(--accent-ink); text-decoration:none; letter-spacing:-0.02em; flex-shrink:0; transition:opacity 0.25s; order:1; display:inline-flex; align-items:center; padding:2px; margin:-2px; }
+.nav-logo{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:1rem; font-weight:500; color:var(--accent-ink); text-decoration:none; letter-spacing:-0.02em; flex-shrink:0; transition:opacity 0.25s; order:1; display:inline-flex; align-items:center; padding:2px; margin:-2px; }
 .nav-logo:hover{ opacity:0.55; }
 .nav-wordmark{ font-family:var(--disp); font-weight:700; font-size:1.05rem; letter-spacing:-0.02em; color:var(--slate); white-space:nowrap; }
 /* The site mark ("The Segmented Split"): a square ring cut into two hemispheres.
@@ -535,7 +534,7 @@ section { position:relative; }
 .pipe-step{ display:flex; flex-wrap:wrap; row-gap:0.25rem; align-items:center; gap:0.9rem; padding:0.95rem 1rem; background:var(--white); cursor:pointer; user-select:none; transition:background 0.25s var(--ease); }
 @media(hover:hover) and (pointer:fine){ .pipe-step:hover{ background:var(--lime-wash); } }
 .pipe-step:focus-visible{ outline:2px solid var(--matcha); outline-offset:-2px; }
-.pipe-n{ font-family:var(--mono); font-size:11px; letter-spacing:0.06em; font-weight:700; color:color-mix(in srgb, var(--pc,var(--matcha)) 50%, var(--slate)); background:color-mix(in srgb, var(--pc,var(--matcha)) 14%, var(--white)); border-radius:var(--r-pill); padding:0.3rem 0.6rem; flex-shrink:0; }
+.pipe-n{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0.06em; font-weight:700; color:color-mix(in srgb, var(--pc,var(--matcha)) 50%, var(--slate)); background:color-mix(in srgb, var(--pc,var(--matcha)) 14%, var(--white)); border-radius:var(--r-pill); padding:0.3rem 0.6rem; flex-shrink:0; }
 /* The step hue lives on the numeral chip only. The labels used to take it
    too, mixed half with --slate, which put five tinted uppercase words in a
    column with nothing to say by their colour that the chip beside them had
@@ -543,7 +542,7 @@ section { position:relative; }
 .pipe-label{ font-family:var(--sans); font-size:0.95rem; letter-spacing:0; font-weight:600; color:var(--slate); }
 .pipe-step-right{ display:flex; align-items:center; gap:0.6rem; margin-left:auto; flex-shrink:0; }
 /* The count is quiet meta, so it is plain mono text rather than a pill. */
-.pipe-badge{ font-family:var(--mono); font-size:11px; letter-spacing:0; color:var(--mid); white-space:nowrap; transition:color 0.18s; }
+.pipe-badge{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0; color:var(--mid); white-space:nowrap; transition:color 0.18s; }
 /* On a phone the row holds chip, label, count and chevron on one line, as it
    does on desktop: the glyph steps aside (the chip already numbers and colours
    the stage) and the spacing tightens, so "Calculation" and "Communication"
@@ -564,7 +563,7 @@ section { position:relative; }
 .pipe-example:last-child{ border-bottom:0; padding-bottom:0.2rem; }
 .pipe-ex-title{ font-weight:700; font-size:0.86rem; color:var(--slate); margin-bottom:0.3rem; line-height:1.3; }
 .pipe-ex-body{ font-size:0.88rem; color:var(--ink-2); line-height:1.65; margin-bottom:0.35rem; }
-.pipe-ex-outcome{ font-family:var(--mono); font-size:11px; color:var(--accent-ink); letter-spacing:0.02em; line-height:1.5; }
+.pipe-ex-outcome{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; color:var(--accent-ink); letter-spacing:0.02em; line-height:1.5; }
 .pipe-cta{ display:inline-flex; align-items:center; gap:0.35rem; margin-top:1.25rem; font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--accent-ink); text-decoration:none; font-weight:600; transition:opacity 0.2s; }
 .pipe-cta:hover{ opacity:0.7; }
 
@@ -590,9 +589,9 @@ section { position:relative; }
 /* The basis strip stands on the site's night ground with a lime badge, the
    same black-and-lime as the hero and the tools band. */
 .basis-strip{ display:flex; flex-wrap:wrap; align-items:baseline; gap:0.5rem 1.15rem; margin-top:1.35rem; padding:0.95rem 1.2rem; background:var(--night); border:1px solid var(--night); border-radius:var(--r-lg); }
-.basis-badge{ display:inline-flex; align-items:center; gap:0.4rem; flex:0 0 auto; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0; color:var(--lime-bright); }
+.basis-badge{ display:inline-flex; align-items:center; gap:0.4rem; flex:0 0 auto; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; font-weight:700; letter-spacing:0; color:var(--lime-bright); }
 .basis-text{ flex:1 1 24rem; font-size:0.85rem; font-weight:400; line-height:1.65; color:rgba(255,255,255,0.82); max-width:74ch; }
-.basis-meta{ flex:0 1 auto; font-family:var(--mono); font-size:11px; letter-spacing:0.05em; color:rgba(208,240,85,0.8); }
+.basis-meta{ flex:0 1 auto; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0.05em; color:rgba(208,240,85,0.8); }
 .sector-desc{ font-size:0.86rem; color:var(--ink-2); margin-top:1.1rem; line-height:1.65; max-width:62ch; }
 
 .scn-step{ margin-top:clamp(2.5rem,6vw,3.5rem); padding-top:2rem; border-top:1px solid var(--rule-dk); }
@@ -644,7 +643,7 @@ section { position:relative; }
 .lever-top{ display:flex; align-items:center; gap:0.55rem; margin-bottom:0.25rem; }
 .lever-dot{ width:9px; height:9px; border-radius:50%; background:var(--lc,var(--matcha)); flex-shrink:0; }
 .lever-name{ font-size:0.9rem; font-weight:700; color:var(--slate); line-height:1.35; }
-.lever-src{ font-family:var(--mono); font-size:11px; color:var(--mid); margin-bottom:0.8rem; letter-spacing:0.02em; line-height:1.5; }
+.lever-src{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; color:var(--mid); margin-bottom:0.8rem; letter-spacing:0.02em; line-height:1.5; }
 /* Pin the button row to the card's bottom edge — titles/sources wrap to a
    different number of lines per card, and without this the buttons in
    neighbouring cards land at different heights instead of sharing a row. */
@@ -660,7 +659,7 @@ section { position:relative; }
 /* RUN SUMMARY — the settings the panel's figures came out of, so a screenshot
    of the result still says what it is a result of. */
 .scn-frame{ display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem; margin-bottom:0.9rem; }
-.scn-frame-lead{ font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0; color:var(--mid); margin-right:0.15rem; }
+.scn-frame-lead{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; font-weight:700; letter-spacing:0; color:var(--mid); margin-right:0.15rem; }
 .scn-frame-chip{ display:inline-flex; align-items:baseline; gap:0.3rem; padding:0.2rem 0.6rem; font-size:11.5px; line-height:1.45; color:var(--mid); background:var(--white); border:1px solid var(--rule-dk); border-radius:var(--r-pill); }
 .scn-frame-chip b{ font-weight:700; color:var(--slate); }
 .scn-frame-profile{ font-weight:700; color:var(--accent-ink); background:var(--lime-wash); border-color:var(--lime); }
@@ -672,7 +671,7 @@ section { position:relative; }
    static baselines on white. The tint alone carries it: a 2px rule across
    their top edge said the same thing twice. */
 .kpi.live{ background:var(--lime-wash); }
-.kpi-l{ font-family:var(--mono); font-size:11px; letter-spacing:0; color:var(--mid); margin-bottom:0.35rem; font-weight:600; }
+.kpi-l{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0; color:var(--mid); margin-bottom:0.35rem; font-weight:600; }
 /* Four across, a label that wraps would drop its value below its neighbours',
    so every label holds two lines and the values share one baseline. */
 @media(min-width:580px){ .kpi-l{ min-height:2.8em; } }
@@ -685,7 +684,7 @@ section { position:relative; }
    without the colour and the colour is reinforcement rather than the cue. */
 .kpi-base{ font-size:11.5px; color:var(--mid); line-height:1.45; margin-top:0.5rem; }
 .kpi-note{ font-size:11.5px; color:var(--mid); line-height:1.45; margin-top:0.5rem; }
-.kpi-chg{ display:flex; flex-wrap:wrap; gap:0.3rem 0.45rem; margin-top:0.35rem; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.01em; }
+.kpi-chg{ display:flex; flex-wrap:wrap; gap:0.3rem 0.45rem; margin-top:0.35rem; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; font-weight:700; letter-spacing:0.01em; }
 .kpi-chg-down{ color:var(--accent-ink); }
 .kpi-chg-up{ color:var(--berry-ink); }
 .kpi-chg-flat{ color:var(--mid); }
@@ -716,7 +715,7 @@ section { position:relative; }
 .cbar-name.grid{ color:var(--indigo-ink); } .cbar-name.lv{ color:var(--accent-ink); } .cbar-name.hv{ color:var(--amber-ink); } .cbar-name.plant{ color:var(--berry-ink); }
 .cbar-track{ height:6px; background:var(--rule-lt); overflow:hidden; border-radius:var(--r-pill); }
 .cbar-fill{ height:100%; width:100%; transform-origin:left; transition:transform 0.35s var(--ease); }
-.cbar-val{ font-family:var(--mono); font-size:0.7rem; font-variant-numeric:tabular-nums; color:var(--ink-2); text-align:right; }
+.cbar-val{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:0.7rem; font-variant-numeric:tabular-nums; color:var(--ink-2); text-align:right; }
 
 /* Desktop: controls + results side by side so the whole model fits one viewport. */
 @media(min-width:1024px){
@@ -931,7 +930,7 @@ section { position:relative; }
    whose cards carry different amounts of copy. */
 .tool-scope{
   margin-top:auto; padding-top:1.1rem;
-  font-family:var(--mono); font-size:11px; letter-spacing:0.02em; line-height:1.6;
+  font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0.02em; line-height:1.6;
   color:var(--sage-2);
 }
 
@@ -940,7 +939,7 @@ section { position:relative; }
 .tools-note{
   margin-top:clamp(1.6rem,3.5vw,2.4rem); padding-top:1.2rem;
   border-top:1px solid rgba(216,221,202,0.16);
-  font-family:var(--mono); font-size:12px; letter-spacing:0.01em; line-height:1.7;
+  font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:12px; letter-spacing:0.01em; line-height:1.7;
   color:var(--sage-2);
 }
 
@@ -957,7 +956,7 @@ section { position:relative; }
 /* Painted by Experience.jsx in hard bands, one employer colour from each node
    to the next. The flat fill here only shows before that first paint. */
 .exp-rail-fill{ position:absolute; left:17px; top:4px; bottom:4px; width:2px; background:var(--subtle); transform-origin:top; }
-.exp-node{ position:absolute; left:18px; transform:translateX(-50%); width:38px; height:38px; border-radius:50%; background:var(--bg); border:2px solid var(--rule-dk); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:8px; font-weight:700; letter-spacing:0.05em; color:var(--subtle); transition:border-color 0.45s var(--ease),color 0.45s var(--ease),transform 0.45s var(--ease); z-index:1; }
+.exp-node{ position:absolute; left:18px; transform:translateX(-50%); width:38px; height:38px; border-radius:50%; background:var(--bg); border:2px solid var(--rule-dk); display:flex; align-items:center; justify-content:center; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:8px; font-weight:700; letter-spacing:0.05em; color:var(--subtle); transition:border-color 0.45s var(--ease),color 0.45s var(--ease),transform 0.45s var(--ease); z-index:1; }
 .exp-node.lit{ border-color:var(--nclr); color:var(--nclr); }
 @media(max-width:699px){
   .exp-timeline{ padding-left:1.6rem; }
@@ -977,11 +976,11 @@ section { position:relative; }
 .exp-org-name{ font-family:var(--disp); font-size:1.35rem; font-weight:700; color:var(--slate); line-height:1.1; margin-bottom:0.1rem; }
 .exp-dept{ font-size:0.8rem; color:var(--mid); font-weight:400; margin-bottom:0.6rem; }
 /* A credential held in the role (e.g. Green Star AP at WSP): a quiet mono line under the team. */
-.exp-note{ font-family:var(--mono); font-size:11px; letter-spacing:0.04em; color:var(--accent-ink); margin:-0.25rem 0 0.6rem; }
+.exp-note{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0.04em; color:var(--accent-ink); margin:-0.25rem 0 0.6rem; }
 .exp-meta{ display:flex; flex-direction:column; gap:0.2rem; }
 .exp-meta-row{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; }
 .exp-role-title{ font-weight:700; font-size:0.85rem; color:var(--slate); }
-.exp-date{ font-family:var(--mono); font-size:11px; color:var(--mid); white-space:nowrap; }
+.exp-date{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; color:var(--mid); white-space:nowrap; }
 
 /* Education entry: same layout as the roles above. An eyebrow label stands in
    for the employer logo so the header aligns. */
@@ -1079,7 +1078,7 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
 .footer-cta-btn .li-icon{ width:18px; height:18px; }
 .li-icon{ display:block; flex-shrink:0; }
 
-.footer-legal{ font-family:var(--mono); font-size:11px; letter-spacing:0.05em; color:var(--forest-2); }
+.footer-legal{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0.05em; color:var(--forest-2); }
 
 /* Two columns on narrow screens whatever the data holds; above 620px one
    column per entry in FOOTER.columns, published as --footer-col-n by
@@ -1106,7 +1105,7 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
   display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;
   margin-top:clamp(2rem,4.5vw,3rem); padding-top:1.2rem; border-top:1px solid rgba(39,46,9,0.18);
 }
-.footer-mark{ font-family:var(--mono); font-size:1.1rem; font-weight:600; color:var(--forest); text-decoration:none; transition:opacity 0.2s; margin-right:auto; display:inline-flex; align-items:center; min-width:24px; min-height:24px; }
+.footer-mark{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:1.1rem; font-weight:600; color:var(--forest); text-decoration:none; transition:opacity 0.2s; margin-right:auto; display:inline-flex; align-items:center; min-width:24px; min-height:24px; }
 .footer-mark:hover{ opacity:0.6; }
 .footer-tagline{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--forest-2); }
 @media(max-width:559px){ .footer-tagline{ display:none; } }
@@ -1119,8 +1118,8 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
    ============================================================================ */
 .fp-footer{ border-top:1px solid var(--rule-dk); background:var(--bg); padding:1.6rem 0; }
 .fp-footer-inner{ display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
-.fp-footer-home{ color:var(--matcha); font-family:var(--mono); font-size:0.9rem; text-decoration:none; opacity:0.85; display:inline-flex; align-items:center; min-width:24px; min-height:24px; }
-.fp-footer-name{ font-family:var(--mono); font-size:11px; letter-spacing:0.06em; color:var(--mid); }
+.fp-footer-home{ color:var(--matcha); font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:0.9rem; text-decoration:none; opacity:0.85; display:inline-flex; align-items:center; min-width:24px; min-height:24px; }
+.fp-footer-name{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0.06em; color:var(--mid); }
 .fp-footer-back{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--mid); text-decoration:none; font-weight:600; display:inline-flex; align-items:center; min-height:24px; }
 .fp-footer-back:hover{ color:var(--matcha); }
 
@@ -1291,7 +1290,7 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
 }
 .gate-row{ display:flex; gap:0.5rem; flex-wrap:wrap; }
 .gate-input{
-  flex:1 1 12ch; min-width:0; font-family:var(--mono); font-size:13px; color:var(--sage);
+  flex:1 1 12ch; min-width:0; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:13px; color:var(--sage);
   background:rgba(0,0,0,0.25); border:1px solid rgba(216,221,202,0.28);
   border-radius:var(--r-lg); padding:0.7rem 0.85rem; min-height:44px;
   transition:border-color 0.2s var(--ease);
@@ -1301,9 +1300,9 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
 .gate-btn:disabled{ opacity:0.5; cursor:not-allowed; }
 /* Reserved whether or not it has anything to say, so submitting a wrong
    passphrase does not shift the button out from under the cursor. */
-.gate-error{ min-height:1.4em; margin-top:0.6rem; font-family:var(--mono); font-size:11px; line-height:1.4; color:#FFB3C2; }
+.gate-error{ min-height:1.4em; margin-top:0.6rem; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; line-height:1.4; color:#FFB3C2; }
 .gate-back{
-  display:inline-block; margin-top:1.4rem; font-family:var(--mono); font-size:11px;
+  display:inline-block; margin-top:1.4rem; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px;
   letter-spacing:0.06em; color:var(--sage-2); text-decoration:none;
 }
 .gate-back:hover{ color:var(--lime-bright); }
@@ -1448,8 +1447,8 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
   }
   .scn-readout-item{ display:flex; flex-direction:column; gap:0.1rem; min-width:0; }
   .scn-readout-l{ font-size:0.8125rem; color:var(--mid); }
-  .scn-readout-v{ font-family:var(--mono); font-size:1.15rem; font-weight:700; color:var(--slate); }
-  .scn-readout-c{ font-family:var(--mono); font-size:0.8125rem; }
+  .scn-readout-v{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:1.15rem; font-weight:700; color:var(--slate); }
+  .scn-readout-c{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:0.8125rem; }
 }
 @media (max-width:680px){
   /* One rhythm for the light sections. */

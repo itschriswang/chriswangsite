@@ -10,10 +10,7 @@
    site's own origin.
 
    The weights are exactly the ones the Google request asked for: Space
-   Grotesk 300 to 700, JetBrains Mono 400 and 500 plus 400
-   italic. CSS elsewhere asks for heavier weights (mono 600 and
-   700), which the browser already resolves to the nearest face here, so
-   adding a heavier file would change how that text renders. Each import
+   Grotesk 300 to 700. Each import
    carries every unicode subset with its unicode-range, the same split Google
    serves, so a visitor still downloads only the subsets a page uses (the
    "No." sign, for one, comes from a Cyrillic subset).
@@ -25,9 +22,6 @@
 @import '@fontsource/space-grotesk/500.css';
 @import '@fontsource/space-grotesk/600.css';
 @import '@fontsource/space-grotesk/700.css';
-@import '@fontsource/jetbrains-mono/400.css';
-@import '@fontsource/jetbrains-mono/500.css';
-@import '@fontsource/jetbrains-mono/400-italic.css';
 @import '@fontsource/ibm-plex-sans/300.css';
 @import '@fontsource/ibm-plex-sans/400.css';
 @import '@fontsource/ibm-plex-sans/500.css';
