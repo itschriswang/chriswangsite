@@ -12,9 +12,9 @@
   const LIME = '#C9E04A';
   const MATCHA = '#B5C42B';
 
-  const DISP = '"Space Grotesk", sans-serif';
-  const HAND = '"CW Chisel", "Space Grotesk", sans-serif';   // the headline, in my own lettering
-  const SANS = '"Inter", sans-serif';
+  // Two faces, as on the site: the headline in my own lettering, the rest in IBM Plex Sans.
+  const HAND = '"CW Chisel", "IBM Plex Sans", sans-serif';
+  const SANS = '"IBM Plex Sans", sans-serif';
 
   // Category accents, cycled for the chips and the mesh highlight nodes.
   const PAL = ['#635BFF', '#FF9500', '#B5C42B', '#FF3B60', '#22B8CF', '#A46BD8'];
@@ -126,7 +126,7 @@
     const lines = profile ? [card.name] : card.headline;
     let textW = Math.max(...lines.map((t) => ctx.measureText(t).width));
     if (profile) {
-      ctx.font = `600 40px ${DISP}`;
+      ctx.font = `600 40px ${SANS}`;
       textW = Math.max(textW, ctx.measureText(card.role).width);
     }
     textW = Math.max(textW, chipsWidth(ctx, card.chips));
@@ -139,7 +139,7 @@
     if (profile) {
       ctx.fillStyle = INK;
       ctx.fillText(card.name, 66, 268);
-      ctx.font = `600 40px ${DISP}`;
+      ctx.font = `600 40px ${SANS}`;
       ctx.fillStyle = DIM;
       ctx.fillText(card.role, 72, 338);
       drawChips(ctx, card.chips, 74, 432);
@@ -155,6 +155,6 @@
 
   // A face only used on a canvas is never requested by the page, so load each
   // one by name before drawing rather than trusting document.fonts.ready.
-  Promise.all(['400 96px "CW Chisel"', '600 40px "Space Grotesk"', '600 22px "Inter"'].map((f) => document.fonts.load(f)))
+  Promise.all(['400 96px "CW Chisel"', '600 40px "IBM Plex Sans"', '600 22px "IBM Plex Sans"'].map((f) => document.fonts.load(f)))
     .then(draw).catch(draw);
 })();

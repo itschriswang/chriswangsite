@@ -8,18 +8,19 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
 - React 18 + Vite 5, `framer-motion` for motion, `chart.js` for the scenario
   model, `ogl` for the hero aurora (WebGL), plus a hand-written canvas renderer
   (contour field).
-- Fonts are self-hosted from `@fontsource` (Space Grotesk and IBM Plex Sans),
-  imported once in `src/styles/fonts.css` with metric-matched Arial
-  fallbacks. There is no monospace face (removed in December 2026: three
-  typefaces and my lettering are enough); small figures and source lines are
-  set in IBM Plex Sans with tabular numerals. No page requests Google Fonts except the out-of-build `404.html`.
-  Import only the weights already listed there: CSS asks for heavier weights
-  that currently resolve to the nearest loaded face, and adding one changes
-  how that text renders. The one face that is not from `@fontsource` is CW
-  Chisel, my own lettering (`src/assets/fonts/CWChisel-Regular.woff2`), set
-  through `--hand` on the name and the large headlines only; body copy and
-  every figure stay in the faces above. Its sources (the lettering sheets, the
-  OTF and TTF files and the build script) stay out of this public repository.
+- Two typefaces. IBM Plex Sans, self-hosted from `@fontsource` and imported once
+  in `src/styles/fonts.css` with a metric-matched Arial fallback, is everything:
+  running text, labels, controls, sub-headings, source lines and every figure
+  (with tabular numerals where figures must line up). CW Chisel, my own
+  lettering (`src/assets/fonts/CWChisel-Regular.woff2`), set through `--hand`, is
+  the display face only: page and section titles and the wordmark. Space
+  Grotesk and the monospace face were removed in December 2026, because they
+  read as inconsistency rather than contrast beside Plex. No page requests
+  Google Fonts except the out-of-build `404.html`. Import only the weights
+  already listed in `fonts.css`: CSS asks for weights that resolve to the
+  nearest loaded face, and adding one changes how that text renders. The font's
+  sources (the lettering sheets, the OTF and TTF files and the build script)
+  stay out of this public repository.
 - Public pages: the main profile (`index.html` → `src/main.jsx` → `App.jsx`), a
   standalone work-samples page (`work/index.html` → `src/work/main.jsx`) at
   `/work/`, the Life Footprint dashboard (`footprint/index.html` →
@@ -55,7 +56,7 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
 | `src/hooks/` | `useMagnetic` — cursor-follow interaction. |
 | `src/utils/` | `media.js` — `prefersReducedMotion()` / `canHover()` guards. `clipboard.js` — the one `copyText()` helper, with the hidden-textarea fallback. |
 | `src/styles/global.css` | Design tokens + all main-page styles. Imports `fonts.css` (the self-hosted faces and their fallbacks) first. |
-| `public/` | Shared static assets (logos, favicon, `robots.txt`, `sitemap.xml`, and the Open Graph share cards: the profile card `og-image.png` plus one generated per-page card, `og-<page>.png`), plus `404.html` — hand-written, self-contained and outside the build, because GitHub Pages serves it for any unresolved path at any depth so it cannot use the relative asset paths the built pages rely on. Its tokens are a deliberate copy of the `:root` block in `global.css`, and its font fallbacks a copy of those in `fonts.css`. |
+| `public/` | Shared static assets (logos, favicon, `robots.txt`, `sitemap.xml`, and the Open Graph share cards: the profile card `og-image.png` plus one generated per-page card, `og-<page>.png`), plus `404.html` — hand-written, self-contained and outside the build, because GitHub Pages serves it for any unresolved path at any depth so it cannot use the relative asset paths the built pages rely on. Its tokens are a deliberate copy of the `:root` block in `global.css`, and its font fallbacks a copy of those in `fonts.css`. CW Chisel is embedded in it as a data URI (it cannot use file paths), so re-embed the font there if it changes. |
 | `scripts/og/` | Share-thumbnail generator. `cards.mjs` (per-page copy and motifs), `draw.js` (the shared canvas renderer), `generate.mjs` (headless-Chromium harness). `npm run og:cards` writes the `og-*.png` cards into `public/`. Not part of the site build. |
 | `tests/` | The engine's test suite, on Node's built-in runner with no test dependency added. `support/resolve-hook.mjs` lets Node read the app's extensionless imports as they are, so nothing in `src/` is shaped to suit the runner. Covers the pure layer only (`src/footprint/lib/` and `data/`), because Node cannot parse JSX. See `tests/README.md`. Not built or deployed. |
 | `docs/` | Non-app material: `skill-reference/` and research source data. Not built or deployed. No personal or career material; see Personal material below. |
@@ -174,8 +175,8 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   Graph card (`public/og-<page>.png`) is rendered by `scripts/og`
   (`npm run og:cards`) as one dark card in a shared visual family, carrying
   three things and nothing else: a headline in CW Chisel whose lime second
-  line names the page, a colour-chip row of what the tool covers, and the
-  dotted carbon mesh on the right. No eyebrow, support line, monogram or
+  line names the page, a colour-chip row of what the tool covers (set, like the role line on
+  the profile card, in IBM Plex Sans), and the dotted carbon mesh on the right. No eyebrow, support line, monogram or
   footer (removed in December 2026: they repeated the chips and read as
   generated). **Whenever a page
   gets a major function or UI pass, regenerate its card in the same change** so
@@ -279,10 +280,11 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   icons beside labels or headings (the `Icons` set is kept for controls such
   as copy), no drop shadows (the shadow tokens are `none` and a final rule
   removes any other), and the five stages are plain rows between hairlines.
-  The body face is IBM Plex Sans (`--sans`) for running text, labels and
-  controls; headings (h1 to h3 marked `.display`, plus the wordmarks) are in CW
-  Chisel, my own lettering, while sub-headings (the model's step titles) and
-  big figures stay in Space Grotesk. Do not
+  The body face is IBM Plex Sans (`--sans`) for running text, labels, controls,
+  sub-headings and figures. Page and section titles (h1 to h3 marked
+  `.display`, plus the wordmarks) are the only text in CW Chisel, my own
+  lettering: a heading that is not a title (a step title, a card or employer
+  name, a chart title) is Plex Sans bold, and so is a big figure. Do not
   reintroduce any of these.
 - **Unslop runs in polish mode here.** `.claude/skills/unslop` (CC BY 4.0,
   Damir Sokolovsky; keep the credit) is for auditing a page against its slop

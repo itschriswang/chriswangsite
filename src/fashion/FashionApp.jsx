@@ -284,7 +284,7 @@ function SectionRail() {
 }
 
 // Section head in the site's shared editorial language: a mono sec-tag with
-// the numbered index in matcha, then a Space Grotesk display title.
+// the numbered index in matcha, then a bold display title.
 function SecHead({ c }) {
   return (
     <div className="ow-sechead">
