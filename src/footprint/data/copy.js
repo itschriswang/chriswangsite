@@ -96,17 +96,12 @@ export const PLAN = {
   },
   tag: '02 / What if',
   title: ['Replay the year', 'differently'],
-  sub: 'A sandbox. Every change here is priced against your own audited numbers above: flip one on and see the year you could have had, and the decade that follows. Offsets and green-power products are left out of the options: they retire certificates; the activity still happens.',
+  sub: 'A sandbox. Every change here is priced against your own audited numbers above: flip one on and see the year you could have had. Offsets and green-power products are left out of the options: they retire certificates; the activity still happens.',
   // Worked-example voice: the sandbox opens on the changes I have committed
   // to, so say so rather than let "3 changes on" contradict the needle above.
-  subExample: 'A sandbox, priced against my own audited numbers above. It opens with the three changes I have committed to already on; the flight ones are still off. Flip any of them and see the year I could have had, and the decade that follows. Offsets and green-power products are left out of the options: they retire certificates; the activity still happens.',
-  scenarioTitle: 'Where it goes from here',
-  scenarioSub: 'Two lines. The lower one is the version of the year you just built, carried forward; the upper dashed one is where things stay if nothing changes. They sit together until you switch a change on. The grid keeps getting cleaner in the background either way, and bigger changes take longer to phase in.',
-  budgetLabel: '1.5°C lifestyle benchmark · 2.5 t a person',
-  bauLabel: 'If nothing changes',
-  planLabel: 'With your changes',
+  subExample: 'A sandbox, priced against my own audited numbers above. It opens with the three changes I have committed to already on; the flight ones are still off. Flip any of them and see the year I could have had. Offsets and green-power products are left out of the options: they retire certificates; the activity still happens.',
   tableTitle: 'Flip the switches',
-  tableSub: 'Turn a change on and the chart beside it rebuilds. Each card shows what changes, roughly how much it would save in a year, and how hard it would be.',
+  tableSub: 'Turn a change on and the total above updates. Each card shows what changes, roughly how much it would save in a year, and how hard it would be.',
   toggleOn: 'On',
   toggleOff: 'Try it',
   na: 'Not relevant here',
@@ -141,32 +136,16 @@ export const PLAN = {
     label: 'Switched on so far',
     labelExample: 'My committed changes, on to start',
     // Worked-example voice: my year, my pocket.
-    lineExample: '{n} change{s} on. By 2030 this version of my year lands at {at2030} t, down {pct}% from the {bau2030} t on the do-nothing line',
+    lineExample: '{n} change{s} on. My year would have come to {t} t instead of {base} t, down {pct}%',
     savesExample: 'about ${n} a year back in my pocket',
-    none: 'Nothing switched on yet. Flip a change and watch the line pull away from "if nothing changes".',
-    line: '{n} change{s} on. By 2030 this version of you lands at {at2030} t, down {pct}% from the {bau2030} t on the do-nothing line',
+    none: 'Nothing switched on yet. Flip a change and watch the year come down.',
+    line: '{n} change{s} on. Your year would have come to {t} t instead of {base} t, down {pct}%',
     over: '{gap} t over the 2.5 t benchmark',
     within: 'inside the 2.5 t benchmark',
     saves: 'about ${n} a year back in your pocket',
     costs: 'about ${n} a year net, upfront costs spread out',
     evens: 'roughly cost-neutral over the year',
   },
-  // The takeaway line under the pathway chart. The verdict clauses reuse
-  // impact.over / impact.within so the two readouts can never disagree.
-  takeaway: {
-    lead: 'By {year} your choices land you at',
-    leadExample: 'By {year} these choices land me at',
-    mid: 'next to {bau} t if nothing changes. At 2030 that reads {at2030} t,',
-    over: 'still',
-    within: 'which is',
-  },
-  // The cost curve view: each change alone, cheapest abatement first.
-  chartViewLabel: 'Chart view',
-  costTab: 'Best value first',
-  pathTab: 'Pathway',
-  costTitle: 'What each change costs',
-  costSub: 'Every change on its own, best value first: anything below the line pays for itself. Bar width is the tonnes a change saves in a year; bar height is its dollars per tonne. The pathway view sequences them; this ranks them by value.',
-  costMoneyNote: 'Indicative net annual figure across your chosen changes, savings and outlays combined. Upfront costs (an EV, solar, a heat pump) are spread over their life; the basis for each is on its card.',
 };
 
 export const ONBOARD = {
@@ -487,7 +466,7 @@ export const METHOD = {
     paras: [
       'The worked example is calendar 2026, January to December. It is built from survey answers, through the same guided audit a visitor takes, so every line in it is a survey estimate and nothing in it is beyond what the survey can ask. Your own audit runs on your last twelve complete months, or on the calendar year when the survey offers it (October to March), whichever country is home, and rolls over a year at a time from there.',
       'A calendar year audited before it ends is part forecast. The months from the current one onward have not finished, so they are flagged as forecast and carry the same weekly and quarterly rates as the months before them; a trip given a month that is still to come is counted as planned. The worked example was taken as at 1 December 2026, so its December is forecast. The year\'s label says so wherever it appears, share cards included, and the monthly chart draws those months paler.',
-      'A move between states during the year is priced where each month was lived. The survey asks which state you moved from, when, and for that home\'s household and typical bills; each home\'s electricity and gas is then counted for its own months, on its own state\'s factors, and split across the adults who lived there. The worked example moved from New South Wales to Victoria at the end of July, so January to July sits on the NSW grid and August to December on the Victorian one. The pathway model carries the year forward on that same blend of grids, so its first year equals the audited total.',
+      'A move between states during the year is priced where each month was lived. The survey asks which state you moved from, when, and for that home\'s household and typical bills; each home\'s electricity and gas is then counted for its own months, on its own state\'s factors, and split across the adults who lived there. The worked example moved from New South Wales to Victoria at the end of July, so January to July sits on the NSW grid and August to December on the Victorian one. The reductions are priced on that same blend of grids.',
       'Timing follows what is known. Dated trips land in the month they happened, bills spread across the months they cover, and rough typical-year estimates spread evenly across the year. A bill that reaches back past the start of the reporting window keeps its early share in the window\'s first month, so the monthly chart always sums to the annual total. The month-by-month chart and the worst-month reveal only appear once real dates give them something to show.',
     ],
   },
@@ -525,9 +504,9 @@ export const METHOD = {
   plan: {
     title: 'How the reductions are modelled',
     paras: [
-      'Each reduction is worked out against your own numbers, so the estimate fits your year. When you choose several, the calculator applies them in order (behaviour first, then switching to electric, then rooftop solar on the load that remains) so they add up without double-counting. Bigger changes take a year or two to fully phase in. Indicative costs sit on the same boundary as the reductions: a whole-household outlay like solar or electrifying the gas is split across the adults at home, the same way the bills are, and running-cost savings scale with your own audited use.',
+      'Each reduction is worked out against your own numbers, so the estimate fits your year. When you choose several, the calculator applies them in order (behaviour first, then switching to electric, then rooftop solar on the load that remains) so they add up without double-counting. Indicative costs sit on the same boundary as the reductions: a whole-household outlay like solar or electrifying the gas is split across the adults at home, the same way the bills are, and running-cost savings scale with your own audited use.',
       'The flight changes work on trips, not on individual flight records. Flights logged as one trip (a return, or a multi-leg circuit) count together, a rough count of several returns counts as that many separate trips, and hotel nights recorded on a trip go with it. Dropping the biggest overseas trip removes all of its flights and its hotel nights. Taking it somewhere closer keeps the hotel nights and re-prices the flights as one economy return at the representative 2,400 km short overseas sector, with the altitude effect. Both act on the same trip, so switching both on counts the larger cut once; combining two trips then draws from the trips that are left.',
-      'The background grid keeps getting cleaner in both lines, because that happens whether or not you act. Offsets and green-power products are left out of the reductions on purpose: they retire certificates; the activity still happens.',
+      'The figure in the bar above the changes is this year replayed with them in place, at this year\'s factors and fully phased in. Offsets and green-power products are left out of the reductions on purpose: they retire certificates; the activity still happens.',
       'The plan can save a reminder to your calendar for the day after next year\'s audit window closes, listing the changes you switched on. The file is built in your browser and saved by it. So is your guess: it stays with the audit in this browser, and when the year closes it is kept with that year so the next reveal can show how it went.',
     ],
   },
@@ -583,6 +562,7 @@ export const METHOD = {
   changes: {
     title: 'Changes in this edition',
     items: [
+      'The plan no longer draws a ten-year pathway or a cost curve. The changes you switch on are now read as this year replayed with them in place, which is the part the audit can stand behind; a decade of assumed grid decline and phase-in added little to it.',
       'The Australian average is now the government\'s own figure, 16.3 t a person for the year to June 2026 from DCCEEW\'s quarterly inventory update, in place of the EDGAR / JRC figure of 22.3 t for 2024. The government\'s figure nets off the land sector, which EDGAR leaves out, so it reads lower; the American, New Zealand and world averages stay on EDGAR.',
       'The method now says which lines count upstream fuel supply and which do not, and how much the UK-sourced lines would add with it. A note on the freight factors had claimed they matched the rest of the table on this; they did not.',
       'The altitude effect on flights is now stated as about 1.7 times the figure without it, where it used to say "a little higher".',
@@ -621,10 +601,6 @@ export const EFFORT_LABELS = { low: 'Easy', med: 'Moderate', high: 'Harder' };
 
 // Chart furniture previously inline in charts.jsx.
 export const CHART_UI = {
-  maccEmpty: 'Nothing applicable to plot yet. Add some entries first.',
-  maccHint: 'Tap, hover or tab across the bars. Width is tonnes; below the line pays you.',
-  maccCapNote: 'Axis capped at -${cap}/t, MACC convention; marked bars run further and carry their true figure.',
-  maccEffortSuffix: 'difficulty',
   monthTotal: 'Month total: {t} t',
 };
 

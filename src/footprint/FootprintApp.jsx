@@ -568,7 +568,7 @@ export default function FootprintApp() {
         <Dashboard agg={agg} period={profile.period} compares={compares} country={profile.settings.country} />
         {!archived && (
           <Plan
-            macc={macc} pathway={pathway} plan={profile.plan} onToggle={onToggle} voice={voice}
+            profile={profile} agg={agg} macc={macc} plan={profile.plan} onToggle={onToggle} voice={voice}
             dwellingNudge={dwellingNudge} onDwellingAnswer={onDwellingAnswer}
             periodEnd={isExample ? null : profile.period.end} total={agg.total}
           />

@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import SplitText from '../components/SplitText';
 import { categoryById } from './data/factors';
 import { BUDGET_2030 } from './data/benchmarks';
 import { PLAN, EFFORT_LABELS, fmtT, listOf } from './data/copy';
 import { fill } from './data/storyCopy';
 import { prefersReducedMotion } from '../utils/media';
-import { PathwayChart, MaccChart, PATHWAY_COLORS } from './charts';
+import { sequencedCut } from './lib/decisions';
 import { buildReminderIcs, icsStamp, reminderDate } from './lib/reminder';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -94,7 +94,7 @@ function OptionCard({ r, on, baseline, onToggle }) {
   );
 }
 
-export default function Plan({ macc, pathway, plan, onToggle, voice = 'own', dwellingNudge, onDwellingAnswer, periodEnd, total }) {
+export default function Plan({ profile, agg, macc, plan, onToggle, voice = 'own', dwellingNudge, onDwellingAnswer, periodEnd, total }) {
   const trackRef = useRef(null);
   const plannerRef = useRef(null);
   const impactRef = useRef(null);
@@ -105,17 +105,15 @@ export default function Plan({ macc, pathway, plan, onToggle, voice = 'own', dwe
     onDwellingAnswer(ownsRoof);
     requestAnimationFrame(() => { if (cardsHeadRef.current) cardsHeadRef.current.focus({ preventScroll: true }); });
   };
-  const [view, setView] = useState('pathway');
-  const horizonYear = pathway.years[pathway.years.length - 1];
-  const landing = pathway.plan[pathway.plan.length - 1];
-  const bauLanding = pathway.bau[pathway.bau.length - 1];
-  const y2030i = pathway.years.indexOf(2030) !== -1 ? pathway.years.indexOf(2030) : 4;
-  const at2030 = pathway.plan[y2030i];
-  const bau2030 = pathway.bau[y2030i];
-  const gap = at2030 - BUDGET_2030.tco2e;
-  const baseline = pathway.bau[0] || 0;
-  const enabledCount = pathway.enabled.length;
-  const cut2030 = bau2030 > 0 ? Math.max(0, Math.round((1 - at2030 / bau2030) * 100)) : 0;
+  // The bar reads this year replayed with the chosen changes in place, at
+  // this year's factors and fully phased in, sequenced so overlapping
+  // changes do not double count (the same sum the reveal's needle uses).
+  const enabledCount = macc.filter((r) => r.applicable && plan.enabled.includes(r.id)).length;
+  const cut = useMemo(() => sequencedCut(profile, agg, plan.enabled), [profile, agg, plan.enabled]);
+  const baseline = agg.total;
+  const replayed = Math.max(0, baseline - cut);
+  const pct = baseline > 0 ? Math.round((cut / baseline) * 100) : 0;
+  const gap = replayed - BUDGET_2030.tco2e;
   // Indicative net annual dollars across the chosen changes (negative = a
   // saving). Each option states its own basis; this sums what is switched on.
   const chosenCost = macc
@@ -186,9 +184,9 @@ export default function Plan({ macc, pathway, plan, onToggle, voice = 'own', dwe
         <h2 className="display fp-h2"><SplitText text={PLAN.title[0]} /> <SplitText text={PLAN.title[1]} accentIndex={1} /></h2>
         <p className="fp-sub">{voice === 'example' ? PLAN.subExample : PLAN.sub}</p>
 
-        {/* Options as a carousel with the chart alongside, so a choice changes
-            the chart in view. The readout heads the planner and pins there, so
-            it keeps the effect visible without ever sitting over a card. */}
+        {/* Options as a carousel under the readout, which heads the planner
+            and pins there, so a choice shows its effect without the readout
+            ever sitting over a card. */}
         <div className="fp-planner" ref={plannerRef}>
           <div className="fp-impact" role="status" ref={impactRef}>
             <span className="fp-impact-l">{voice === 'example' ? PLAN.impact.labelExample : PLAN.impact.label}</span>
@@ -198,7 +196,7 @@ export default function Plan({ macc, pathway, plan, onToggle, voice = 'own', dwe
               <span className="fp-impact-line">
                 {fill(voice === 'example' ? PLAN.impact.lineExample : PLAN.impact.line, {
                   n: enabledCount, s: enabledCount > 1 ? 's' : '',
-                  at2030: fmtT(at2030), bau2030: fmtT(bau2030), pct: cut2030,
+                  t: fmtT(replayed), base: fmtT(baseline), pct,
                 })}{' · '}
                 <em className={gap > 0 ? 'over' : 'within'}>
                   {gap > 0 ? fill(PLAN.impact.over, { gap: fmtT(gap) }) : PLAN.impact.within}
@@ -256,40 +254,6 @@ export default function Plan({ macc, pathway, plan, onToggle, voice = 'own', dwe
             </div>
           </div>
 
-          <div className="fp-card fp-scenario">
-            <div className="fp-card-toprow">
-              <div className="fp-card-head">{view === 'cost' ? PLAN.costTitle : PLAN.scenarioTitle}</div>
-              <div className="fp-viewtabs" role="group" aria-label={PLAN.chartViewLabel}>
-                <button type="button" aria-pressed={view === 'pathway'} className={'fp-viewtab' + (view === 'pathway' ? ' on' : '')} onClick={() => setView('pathway')}>{PLAN.pathTab}</button>
-                <button type="button" aria-pressed={view === 'cost'} className={'fp-viewtab' + (view === 'cost' ? ' on' : '')} onClick={() => setView('cost')}>{PLAN.costTab}</button>
-              </div>
-            </div>
-            <div className="fp-card-sub">{view === 'cost' ? PLAN.costSub : PLAN.scenarioSub}</div>
-            {view === 'cost' ? (
-              <>
-                <MaccChart rows={macc} />
-                <p className="fp-note">{PLAN.costMoneyNote}</p>
-              </>
-            ) : (
-              <>
-                <PathwayChart
-                  pathway={pathway}
-                  budget={BUDGET_2030.tco2e}
-                  labels={{ bau: PLAN.bauLabel, plan: PLAN.planLabel, budget: PLAN.budgetLabel }}
-                />
-                <div className="fp-legend" aria-hidden="true">
-                  <span className="fp-leg-item"><span className="fp-leg-line dash" style={{ color: PATHWAY_COLORS.bau }} />{PLAN.bauLabel}</span>
-                  <span className="fp-leg-item"><span className="fp-leg-line" style={{ color: PATHWAY_COLORS.plan }} />{PLAN.planLabel}</span>
-                  <span className="fp-leg-item"><span className="fp-leg-line dash" style={{ color: PATHWAY_COLORS.budget }} />{PLAN.budgetLabel}</span>
-                </div>
-                <p className="fp-takeaway">
-                  {fill(voice === 'example' ? PLAN.takeaway.leadExample : PLAN.takeaway.lead, { year: (pathway.yearPrefix || '') + horizonYear })} <em>{fmtT(landing)} t</em>, {fill(PLAN.takeaway.mid, { bau: fmtT(bauLanding), at2030: fmtT(at2030) })} {gap > 0
-                    ? <>{PLAN.takeaway.over} <em>{fill(PLAN.impact.over, { gap: fmtT(gap) })}</em>.</>
-                    : <>{PLAN.takeaway.within} <em>{PLAN.impact.within}</em>.</>}
-                </p>
-              </>
-            )}
-          </div>
           {voice === 'own' && periodEnd && (
             <Reminder
               periodEnd={periodEnd}
