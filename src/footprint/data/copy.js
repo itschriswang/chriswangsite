@@ -530,7 +530,7 @@ export const METHOD = {
   character: {
     title: 'How the "result" label is worked out',
     paras: [
-      'The playful result at the end is read from three things: how big the year is (small, medium or large, split at the 6.6 t world average and 16 t, roughly Australia\'s per-person emissions once the land sink is counted), how much sits in one category (40% or more in one is "focused"), and whether it came in spikes (a worst month at least twice an average month). That gives twelve labels. A year at or under the 2.5 t benchmark also earns a rare bonus label.',
+      'The playful result at the end is read from three things: how big the year is (small, medium or large, split at the 6.6 t world average and 16 t, about Australia\'s national inventory emissions per capita), how much sits in one category (40% or more in one is "focused"), and whether it came in spikes (a worst month at least twice an average month). That gives twelve labels. A year at or under the 2.5 t benchmark also earns a rare bonus label.',
       'The 40% and 2× cut-offs are editorial choices for the labels only. They never change any number.',
     ],
   },
