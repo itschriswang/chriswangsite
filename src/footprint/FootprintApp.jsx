@@ -583,7 +583,7 @@ export default function FootprintApp() {
 
       {/* One footer, one contentinfo landmark: the site footer carries the
           way home that the compact strip used to duplicate. */}
-      <SiteFooter base="../" />
+      <SiteFooter base="../" night={gated} />
       </div>
 
       {onboarding && <Onboarding onDone={onOnboardDone} onBuilt={onOnboardBuilt} onCancel={() => setOnboarding(false)} />}

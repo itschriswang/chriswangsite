@@ -63,6 +63,9 @@ html.st-snap { scroll-snap-type: y proximity; }
    decoration, and transform-only, so it costs the compositor and nothing
    else. */
 .st-glow { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+/* The front door runs straight into the footer on the same dark ground, so
+   its wash fades out at the foot rather than stopping on a hard line. */
+.st-gated .st-glow { -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
 .st-glow i {
   position: absolute; width: 90vmax; height: 26vmax; border-radius: 50%;
   opacity: 0.38; will-change: transform;

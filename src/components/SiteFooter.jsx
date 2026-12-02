@@ -45,13 +45,16 @@ function resolve(href, base) {
   return base + href;
 }
 
-export default function SiteFooter({ base = '' }) {
+// night: the footer stands on the dark --night ground, for a page that ends
+// on a dark screen (Year in Carbon's front door), so the notch is not a white
+// strip cut out of the dark.
+export default function SiteFooter({ base = '', night = false }) {
   const cardRef = useRef(null);
   const wordmarkRef = useRef(null);
   useEquidistantNotch(cardRef, wordmarkRef);
 
   return (
-    <footer className="site-footer" id="contact">
+    <footer className={'site-footer' + (night ? ' on-night' : '')} id="contact">
       <div className="footer-card" ref={cardRef}>
         <div className="footer-wordmark" ref={wordmarkRef}>{FOOTER.wordmark}</div>
 
