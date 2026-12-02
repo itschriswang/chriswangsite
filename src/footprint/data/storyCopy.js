@@ -372,7 +372,7 @@ export const SHARE_ST = {
     note: '1200 × 900 · LinkedIn and X',
     // Under the headline: what the tool is, and where to find it, in the
     // sharer's voice like the headline.
-    line: 'A three-minute audit of my flights, driving, power and food.',
+    line: 'My flights, driving, power and food, added up in tonnes.',
     cta: 'I worked out mine at',
     tag: '{fy} Carbon Wrapped',
     pickLabelHead: 'Headline',
