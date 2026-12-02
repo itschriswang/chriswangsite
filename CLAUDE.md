@@ -269,7 +269,10 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   Labels are sentence case in the sans face, and so are figures and source
   lines. Numbers stay only where the order is real (the five pipeline
   stages, the model's three steps). No film grain, scroll progress bar or
-  ambient background effects, no big-number outcome tiles, and no rotating
+  ambient background effects (one exception, asked for in December 2026: on a
+  phone the home hero lays the Year in Carbon aurora's four stops as still CSS
+  gradients on its band, under PHONE HERO GRADIENT in `global.css`; no canvas,
+  no motion), no big-number outcome tiles, and no rotating
   headline. Corners are small (the radius tokens top out at 14px, and
   `--r-pill` is 8px, so buttons and chips are rounded rectangles, not pills).
   My name as a wordmark is the only logo: the ring mark is gone from the nav,
