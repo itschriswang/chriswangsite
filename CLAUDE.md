@@ -195,7 +195,7 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   `drawWrapped()` in `draw.js`), which wears the reveal's look because the page
   is a Wrapped parody: the `--night` ground with the story's colour wash, the
   lime "2026 Carbon Wrapped" badge, the headline in Special Gothic Expanded
-  One, pill chips, and a swarm of carbon dots where the others draw the mesh.
+  One and pill chips, with the same carbon mesh on the right.
   **Whenever a page
   gets a major function or UI pass, regenerate its card in the same change** so
   the link preview reflects the page, then commit the updated PNG and keep the

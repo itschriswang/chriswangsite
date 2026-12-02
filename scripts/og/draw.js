@@ -102,8 +102,7 @@
   // the shared one, because the page it previews is a Wrapped parody: the
   // --night ground with the story's colour wash, the lime "Carbon Wrapped"
   // badge, the headline in the story's wide face, pill chips, and on the
-  // right a swarm of carbon dots in the category colours (dots mean carbon,
-  // as on the cover), where the other cards draw the mesh.
+  // right the same carbon mesh the other cards carry.
   const WIDE = '"Special Gothic Expanded One", "IBM Plex Sans", sans-serif';
   function wash(ctx) {
     ctx.fillStyle = '#12120E';
@@ -119,27 +118,11 @@
     band(1160, 0, 640, 170, 0.24, '#6F6CEA', 0.45);
     band(1120, 680, 520, 150, -0.1, '#E85398', 0.3);
   }
-  function swarm(ctx, seed, cx, cy, radius) {
-    const rnd = mulberry32(seed);
-    const n = 900;
-    const GA = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < n; i++) {
-      const r = radius * Math.sqrt((i + 0.5) / n) * (0.92 + rnd() * 0.16);
-      const a = i * GA;
-      const x = cx + Math.cos(a) * r + (rnd() - 0.5) * 6;
-      const y = cy + Math.sin(a) * r + (rnd() - 0.5) * 6;
-      // Contiguous runs per category, so the disc forms arcs, as the field does.
-      const col = PAL[Math.min(PAL.length - 1, Math.floor((i / n) * PAL.length))];
-      const pr = 1.4 + rnd() * 2.4;
-      ctx.globalAlpha = 0.55 + rnd() * 0.45;
-      ctx.fillStyle = col;
-      ctx.beginPath(); ctx.arc(x, y, pr, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
   function drawWrapped(ctx, card) {
     wash(ctx);
-    swarm(ctx, card.meshSeed, 1012, 315, 186);
+    // The shared carbon mesh on the right, as on the other cards: a swarm of
+    // dots read as noise at link-preview size.
+    drawMesh(ctx, card.meshSeed, 820, H);
     ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.letterSpacing = '0px';
     // The badge.
     ctx.font = `400 24px ${WIDE}`;
