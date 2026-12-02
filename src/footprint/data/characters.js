@@ -2,8 +2,10 @@
 // straight off the audit, place every year in exactly one cell.
 //
 //   Weight  (3): featherweight / middleweight / heavyweight, split at the
-//                6.6 t global average and 16 t (EDGAR-basis Australian
-//                inventory including the land sink, cited in benchmarks.js).
+//                6.6 t global average and 16 t (about Australia's
+//                national inventory emissions per capita, net of the land
+//                sink: 16.3 t in DCCEEW's June 2026 inventory, the
+//                Australian average in benchmarks.js).
 //   Shape   (2): specialist (top wedge >= 40% of the total) / generalist.
 //   Rhythm  (2): spiky (worst month >= 2x the average month) / steady.
 //
@@ -361,8 +363,11 @@ const S = {
 };
 
 // Axis thresholds. The benchmark lines are the published figures used
-// everywhere on this page; HEAVY_T sits on the EDGAR-basis Australian
-// inventory including the land sink (see benchmarks.js). The share and
+// everywhere on this page. HEAVY_T is an editorial round number at about
+// Australia's national inventory emissions per capita, net of the land
+// sink (16.3 t in DCCEEW's June 2026 inventory, the Australian average in
+// benchmarks.js). It is not read from that benchmark, so a refresh of the
+// average does not move a label. The share and
 // spike cut-offs are stated editorial rules: they decide which label an
 // audit gets, never any number.
 export const BUDGET_T = BENCHMARKS.find((b) => b.id === 'budget2030').tco2e;
