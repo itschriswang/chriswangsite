@@ -3,7 +3,7 @@ import SplitText from './SplitText';
 import ToolCard from './ToolCard';
 
 // The one dark band on the home page. It sits between the scenario model and
-// the track record on purpose: a hiring manager meets the evidence of built
+// the experience section on purpose: a hiring manager meets the evidence of built
 // work immediately after the live model and immediately before the CV.
 //
 // The tiles themselves are ToolCard, shared with the drafts index at /lab/.

@@ -1374,7 +1374,7 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
 .hero-years{ display:none; }
 @media (max-width:680px){ #about .hero-years{ display:block; color:rgba(255,255,255,0.86); } }
 
-/* The track record's timeline sits on its own: the tree-ring figure beside it
+/* The experience timeline sits on its own: the tree-ring figure beside it
    was removed in December 2026. */
 .exp-body{ margin-top:2.5rem; }
 .exp-body .exp-timeline{ margin-top:0; }

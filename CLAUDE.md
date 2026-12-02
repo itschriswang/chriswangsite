@@ -147,7 +147,7 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   `DRAFT_PAGES` to `PUBLIC_PAGES` (and its static files out of `DRAFT_STATIC`)
   in `vite.config.js`, and its entry from `PRIVATE_TOOLS` to `TOOLS`.
 - **Two motifs, one meaning each.** Tree rings mean time: decoration in the
-  hero's corner only. The Track record's ring figure (`CareerRings.jsx`, with
+  hero's corner only. The experience timeline's ring figure (`CareerRings.jsx`, with
   its geometry and tests) was removed in December 2026, so the timeline stands
   on its own. Dots mean carbon:
   the Life Footprint carbon field, and nowhere else (the ambient dot field
@@ -320,7 +320,7 @@ images or anything personal to the root: every commit here is public for good.
 ## Content rules
 
 - Every figure and claim on the site must trace to Chris's own record, and must match his current CV. When a claim changes in one, check the other: the stage examples (`PIPELINE`) and the bio in `src/data/content.js`.
-- The track record (`EXPERIENCE`, `EDUCATION`) lists employer, team, titles and dates only, plus a credential held in a role as its `note` (Green Star AP while at WSP; not current, so never shown as held now). Per-job outcomes are left off on purpose, so each CV can be tailored without the site contradicting it. Do not add bullets back.
+- The experience section, headed Work experience (`EXPERIENCE`, `EDUCATION`), lists employer, team, titles and dates only, plus a credential held in a role as its `note` (Green Star AP while at WSP; not current, so never shown as held now). Per-job outcomes are left off on purpose, so each CV can be tailored without the site contradicting it. Do not add bullets back.
 - Describe work in progress by role, not by result. Do not write "lodged", "launched" or "resolved" before it is true.
 - Past consulting clients stay anonymised.
 - No side-stripe borders: no coloured `border-left` accents on cards, callouts or lead paragraphs (see `.claude/skills/impeccable`). Use a full hairline border, a tint, or nothing.
