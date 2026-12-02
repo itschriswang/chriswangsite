@@ -8,9 +8,9 @@ Live at https://itschriswang.com
 
 - `/`: profile, how the work fits together, and an interactive decarbonisation scenario model on illustrative data
 - `/work/`: four work samples (emissions baseline, decarbonisation roadmap, multi-criteria analysis, lifecycle carbon), each on illustrative data
-- `/footprint/`: Life Footprint, a carbon calculator that prices a year of bills, tickets and receipts on published emission factors, with its method at `/footprint/method/`
+- `/footprint/`: Year in Carbon, a carbon calculator that prices a year of bills, tickets and receipts on published emission factors, with its method at `/footprint/method/`
 
-Other tools in `src/` are drafts. They are built and deployed but unlinked, left out of the sitemap, marked `noindex` and behind a passphrase screen (`src/components/Gate.jsx`). CLAUDE.md records how to publish one.
+Other tools in `src/` are drafts. They run under `npm run dev` but are left out of the production build. CLAUDE.md records how to publish one.
 
 ## Built with
 
