@@ -69,7 +69,7 @@ export const PIPELINE = [
     desc: 'Collection templates and automated uploads that replace manual sorting each quarter, and checks that catch bad data before it reaches the inventory.',
     examples: [
       { title: 'Monthly data review controls', body: 'Wrote the controls agreed at the monthly emissions data review into a governed control set, with business units signing off proposed data changes before they are loaded, and updated the Group emissions reporting procedure.', outcome: 'Sign-off gate before data moves, Downer Group' },
-      { title: 'Subcontractor diesel reporting templates', body: 'Replaced the manual supplier sorting and survey matching behind three business units\' quarterly reporting with Excel templates that generate the Envizi upload.', outcome: 'Manual quarterly process retired for three business units, Downer Group' },
+      { title: 'Subcontractor diesel reporting templates', body: 'Replaced the manual supplier sorting and survey matching behind three business units\' quarterly reporting with automated templates that generate the Envizi upload.', outcome: 'Manual quarterly process retired for three business units, Downer Group' },
       { title: 'Subcontractor diesel estimate', body: 'Found the subcontractor diesel method wrong in four ways and issued corrected files with each change documented, before the figures were published and with supplier totals unchanged. Then specified the estimate\'s rebuild in Databricks and handed it to our data team in writing.', outcome: 'Double counting removed before publication, Downer Group' },
     ],
   },
