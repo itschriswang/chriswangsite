@@ -349,7 +349,7 @@ export const SHARE_ST = {
   spread: {
     open: 'Make a landscape post',
     title: 'Make a landscape post',
-    sub: 'Pick up to three cards. Your total goes on top. Sized for LinkedIn.',
+    sub: 'Pick up to three cards. Each goes on a phone, your total on top. Sized for LinkedIn.',
     pickLabel: 'Cards to include',
     limit: 'Three at most. Take one out to add another.',
     previewAlt: 'Preview of the landscape post',

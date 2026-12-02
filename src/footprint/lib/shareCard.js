@@ -269,16 +269,18 @@ export async function drawShareCard(kind, data) {
 const SW = 1080;
 const SH = 1920;
 
-export async function drawStoryCard(kind, data) {
+// `h` lets the landscape post draw the same frame at a phone screen's
+// proportions; the card sits centred on the taller wash either way.
+export async function drawStoryCard(kind, data, h = SH) {
   await ensureFonts();
   const canvas = document.createElement('canvas');
   canvas.width = SW;
-  canvas.height = SH;
+  canvas.height = h;
   const ctx = canvas.getContext('2d');
   const t = toneFor(kind, data);
-  wash(ctx, SW, SH, t);
+  wash(ctx, SW, h, t);
   ctx.save();
-  ctx.translate(0, (SH - H) / 2);
+  ctx.translate(0, (h - H) / 2);
   cardContent(ctx, kind, data, t);
   ctx.restore();
   return canvas;
@@ -391,13 +393,53 @@ const PW = 2400;
 const PH = 1800;
 export const SPREAD_MAX = 3;
 
+// A phone at the post's scale: a dark body, the screen inset, and a rim
+// light that catches the top left corner rather than a flat outline.
+const PHONE_W = 600;
+const PHONE_H = 1298;
+const PHONE_PAD = 18;
+const PHONE_SCREEN_H = Math.round(SW * (PHONE_H - PHONE_PAD * 2) / (PHONE_W - PHONE_PAD * 2));
+
+function drawPhone(ctx, screen, x, y, rot) {
+  const w = PHONE_W, h = PHONE_H, pad = PHONE_PAD;
+  ctx.save();
+  ctx.translate(x + w / 2, y + h / 2);
+  ctx.rotate((rot * Math.PI) / 180);
+  ctx.translate(-w / 2, -h / 2);
+  const body = ctx.createLinearGradient(0, 0, w * 0.5, h);
+  body.addColorStop(0, '#1c1d18');
+  body.addColorStop(0.4, '#070706');
+  body.addColorStop(1, '#050504');
+  roundRectPath(ctx, 0, 0, w, h, 88);
+  ctx.fillStyle = body;
+  ctx.fill();
+  ctx.save();
+  roundRectPath(ctx, pad, pad, w - pad * 2, h - pad * 2, 72);
+  ctx.clip();
+  ctx.drawImage(screen, pad, pad, w - pad * 2, h - pad * 2);
+  ctx.restore();
+  const rim = ctx.createLinearGradient(0, 0, w, h * 0.55);
+  rim.addColorStop(0, 'rgba(255,255,255,0.4)');
+  rim.addColorStop(0.09, 'rgba(255,255,255,0.08)');
+  rim.addColorStop(0.22, 'rgba(255,255,255,0)');
+  rim.addColorStop(0.72, 'rgba(255,255,255,0)');
+  rim.addColorStop(0.88, 'rgba(255,255,255,0.04)');
+  rim.addColorStop(1, 'rgba(255,255,255,0.16)');
+  roundRectPath(ctx, 1.25, 1.25, w - 2.5, h - 2.5, 87);
+  ctx.strokeStyle = rim;
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  ctx.restore();
+}
+
 export async function drawSpread(picks, meta) {
   await ensureFonts();
   try { if (document.fonts && document.fonts.load) await document.fonts.load(`400 80px ${WIDE}`); } catch { /* fallback face */ }
   const cards = [];
+  // Each card as its full-screen story, at a phone screen's proportions.
   for (const p of picks.slice(0, SPREAD_MAX)) {
     const d = { ...p.data, fy: meta.fy, fyNote: meta.fyNote };
-    cards.push(await drawShareCard(p.kind, d));
+    cards.push(await drawStoryCard(p.kind, d, PHONE_SCREEN_H));
   }
   const S = SHARE_ST.spread;
   const canvas = document.createElement('canvas');
@@ -489,49 +531,21 @@ export async function drawSpread(picks, meta) {
   ctx.font = `600 50px ${SANS}`;
   ctx.fillText(SHARE_ST.site, x, y + 194);
 
-  // Right: the cards, dealt like a hand. The total leads on the left, on
-  // top of the others, because it is the number that matters; the last card
-  // runs off the edge.
+  // Right: the cards, each on a phone, dealt like a hand. The total leads on
+  // the left, on top of the others, because it is the number that matters;
+  // the middle phone sits over the last, and the last runs off the edge.
   const n = cards.length;
   if (n) {
     const ti = picks.findIndex((p) => p.kind === 'total');
     const front = ti >= 0 ? ti : 0;
     const rest = cards.map((c, i) => i).filter((i) => i !== front);
-    const cw = 600;
-    const ch = cw * (H / W);
-    // Painted back to front: the last card, then the middle one over it,
-    // then the total over both, so each only loses a sliver of its edge.
+    // Painted back to front.
     const slots = n === 1
-      ? [{ i: front, cx: 1640, cy: PH / 2, rot: -3 }]
+      ? [{ i: front, x: 1360, y: 250, rot: -4 }]
       : n === 2
-        ? [{ i: rest[0], cx: 1850, cy: PH / 2 - 60, rot: 2 }, { i: front, cx: 1340, cy: PH / 2, rot: -5 }]
-        : [{ i: rest[1], cx: 2250, cy: PH / 2 + 10, rot: 5 }, { i: rest[0], cx: 1760, cy: PH / 2 - 90, rot: -1 }, { i: front, cx: 1270, cy: PH / 2 + 10, rot: -5 }];
-    slots.forEach(({ i, cx, cy, rot }) => {
-      const lead = i === front;
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate((rot * Math.PI) / 180);
-      ctx.save();
-      roundRectPath(ctx, -cw / 2, -ch / 2, cw, ch, 28);
-      ctx.clip();
-      ctx.drawImage(cards[i], -cw / 2, -ch / 2, cw, ch);
-      ctx.restore();
-      // Rim light rather than an outline: bright where it catches the top
-      // left corner, gone down the long sides, a faint return bottom right.
-      const rim = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2);
-      const a = lead ? 1 : 0.7;
-      rim.addColorStop(0, `rgba(255,255,255,${0.4 * a})`);
-      rim.addColorStop(0.09, `rgba(255,255,255,${0.08 * a})`);
-      rim.addColorStop(0.22, 'rgba(255,255,255,0)');
-      rim.addColorStop(0.72, 'rgba(255,255,255,0)');
-      rim.addColorStop(0.88, `rgba(255,255,255,${0.04 * a})`);
-      rim.addColorStop(1, `rgba(255,255,255,${0.16 * a})`);
-      roundRectPath(ctx, -cw / 2, -ch / 2, cw, ch, 28);
-      ctx.strokeStyle = rim;
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-      ctx.restore();
-    });
+        ? [{ i: rest[0], x: 1620, y: 200, rot: 3 }, { i: front, x: 1100, y: 290, rot: -5 }]
+        : [{ i: rest[1], x: 1460, y: 200, rot: -1 }, { i: rest[0], x: 1850, y: 280, rot: 5 }, { i: front, x: 1020, y: 300, rot: -5 }];
+    slots.forEach(({ i, x: px0, y: py0, rot }) => drawPhone(ctx, cards[i], px0, py0, rot));
   }
   return canvas;
 }
