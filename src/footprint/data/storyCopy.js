@@ -113,8 +113,9 @@ export const TOTAL = {
   kicker: { example: 'My {fy} in carbon', own: 'Your {fy} in carbon' },
   unit: 'tonnes CO₂-e',
   // One instant everyday anchor beside the number, so the unit means
-  // something in the same breath it is read.
-  anchor: 'About {n} {unit}.',
+  // something in the same breath it is read. "Equivalent to", so it never
+  // reads as trips actually taken.
+  anchor: 'Equivalent to about {n} {unit}.',
   // The "-e", explained once, in a line.
   eNote: 'CO₂-e rolls every greenhouse gas into one number.',
   // The guess, settled. Shown only when a guess was locked in; "close" is
@@ -343,16 +344,19 @@ export const SHARE_ST = {
       linkedin: 'Landscape banner sized for the LinkedIn feed',
     },
   },
-  // The spread: up to four cards fanned out beside a headline, as one
-  // landscape image for LinkedIn or anywhere a wide post works better.
+  // The spread: up to three cards dealt beside a headline, the total on top, as one
+  // 4:3 image for LinkedIn or anywhere a single post works better.
   spread: {
     open: 'Make a landscape post',
     title: 'Make a landscape post',
-    sub: 'Pick up to four cards. They go side by side in one wide image, sized for LinkedIn.',
+    sub: 'Pick up to three cards. Each goes on a phone, your total on top. Sized for LinkedIn.',
     pickLabel: 'Cards to include',
-    limit: 'Four at most. Take one out to add another.',
+    limit: 'Three at most. Take one out to add another.',
     previewAlt: 'Preview of the landscape post',
-    note: '1200 × 627 · LinkedIn and X',
+    note: '1200 × 900 · LinkedIn and X',
+    // Under the headline: what the tool is, and where to find it.
+    line: 'A three-minute guided audit of your carbon emissions, from flights to food.',
+    cta: 'Work out yours at',
     tag: '{fy} Carbon Wrapped',
     pickLabelHead: 'Headline',
     // The headline on the image, picked by the visitor from the ones true
@@ -399,8 +403,8 @@ export const CHARACTER_ST = {
   },
   // The verdict's bridge to action. {label} is the biggest category.
   hook: {
-    example: 'The {label} line is the biggest lever.',
-    own: 'Your biggest lever is the {label} line.',
+    example: 'Want it lower? Start with {label}.',
+    own: 'Want it lower? Start with {label}.',
   },
 };
 

@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SHARE_ST } from '../data/storyCopy';
-import { drawSpread, shareCanvas, downloadCanvas, canShareImage } from '../lib/shareCard';
+import { drawSpread, SPREAD_MAX, shareCanvas, downloadCanvas, canShareImage } from '../lib/shareCard';
 import { spreadHeadlines, randomIndex } from '../lib/spreadCopy';
 
-const MAX = 4;
+const MAX = SPREAD_MAX;
 const slug = (s) => String(s || '').replace(/[^a-z0-9-]+/gi, '-').toLowerCase();
 
-// The landscape post builder: pick up to four of the reveal's cards and get
-// them fanned out beside a headline in one wide image. Same modal shape as
+// The landscape post builder: pick up to three of the reveal's cards and get
+// them dealt beside a headline in one 4:3 image, the total on top. Same modal shape as
 // the share sheet (focus trapped, Escape closes, focus returns), and like it
 // the image is only ever drawn in this browser.
 export default function SpreadSheet({ cards, meta, onClose }) {

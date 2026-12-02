@@ -269,16 +269,18 @@ export async function drawShareCard(kind, data) {
 const SW = 1080;
 const SH = 1920;
 
-export async function drawStoryCard(kind, data) {
+// `h` lets the landscape post draw the same frame at a phone screen's
+// proportions; the card sits centred on the taller wash either way.
+export async function drawStoryCard(kind, data, h = SH) {
   await ensureFonts();
   const canvas = document.createElement('canvas');
   canvas.width = SW;
-  canvas.height = SH;
+  canvas.height = h;
   const ctx = canvas.getContext('2d');
   const t = toneFor(kind, data);
-  wash(ctx, SW, SH, t);
+  wash(ctx, SW, h, t);
   ctx.save();
-  ctx.translate(0, (SH - H) / 2);
+  ctx.translate(0, (h - H) / 2);
   cardContent(ctx, kind, data, t);
   ctx.restore();
   return canvas;
@@ -380,23 +382,64 @@ export async function renderShare(format, kind, data, linkedIn) {
 }
 
 // ---------------------------------------------------------------------------
-// The spread: a landscape post (1200 x 627, drawn at 2x) with up to four of
-// the visitor's cards fanned out beside a headline, for LinkedIn or anywhere
-// a single wide image works better than a story. The cards are the same 4:5
-// cards the share sheet draws, so a spread never says anything a card does
-// not.
+// The spread: a 4:3 post (1200 x 900, drawn at 2x) with up to three of the
+// visitor's cards dealt beside a headline, the total on top, for LinkedIn or anywhere a
+// single image works better than a story. 4:3 rather than 1.91:1 because the
+// feed shows it larger on a phone, so the cards' numbers stay readable. The
+// cards are the same 4:5 cards the share sheet draws, so a spread never says
+// anything a card does not.
 // ---------------------------------------------------------------------------
 const PW = 2400;
-const PH = 1254;
+const PH = 1800;
+export const SPREAD_MAX = 3;
 
+// A phone at the post's scale: a dark body, the screen inset, and a rim
+// light that catches the top left corner rather than a flat outline.
+const PHONE_W = 600;
+const PHONE_H = 1298;
+const PHONE_PAD = 18;
+const PHONE_SCREEN_H = Math.round(SW * (PHONE_H - PHONE_PAD * 2) / (PHONE_W - PHONE_PAD * 2));
+
+function drawPhone(ctx, screen, x, y, rot) {
+  const w = PHONE_W, h = PHONE_H, pad = PHONE_PAD;
+  ctx.save();
+  ctx.translate(x + w / 2, y + h / 2);
+  ctx.rotate((rot * Math.PI) / 180);
+  ctx.translate(-w / 2, -h / 2);
+  const body = ctx.createLinearGradient(0, 0, w * 0.5, h);
+  body.addColorStop(0, '#1c1d18');
+  body.addColorStop(0.4, '#070706');
+  body.addColorStop(1, '#050504');
+  roundRectPath(ctx, 0, 0, w, h, 88);
+  ctx.fillStyle = body;
+  ctx.fill();
+  ctx.save();
+  roundRectPath(ctx, pad, pad, w - pad * 2, h - pad * 2, 72);
+  ctx.clip();
+  ctx.drawImage(screen, pad, pad, w - pad * 2, h - pad * 2);
+  ctx.restore();
+  const rim = ctx.createLinearGradient(0, 0, w, h * 0.55);
+  rim.addColorStop(0, 'rgba(255,255,255,0.4)');
+  rim.addColorStop(0.09, 'rgba(255,255,255,0.08)');
+  rim.addColorStop(0.22, 'rgba(255,255,255,0)');
+  rim.addColorStop(0.72, 'rgba(255,255,255,0)');
+  rim.addColorStop(0.88, 'rgba(255,255,255,0.04)');
+  rim.addColorStop(1, 'rgba(255,255,255,0.16)');
+  roundRectPath(ctx, 1.25, 1.25, w - 2.5, h - 2.5, 87);
+  ctx.strokeStyle = rim;
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  ctx.restore();
+}
 
 export async function drawSpread(picks, meta) {
   await ensureFonts();
   try { if (document.fonts && document.fonts.load) await document.fonts.load(`400 80px ${WIDE}`); } catch { /* fallback face */ }
   const cards = [];
-  for (const p of picks.slice(0, 4)) {
+  // Each card as its full-screen story, at a phone screen's proportions.
+  for (const p of picks.slice(0, SPREAD_MAX)) {
     const d = { ...p.data, fy: meta.fy, fyNote: meta.fyNote };
-    cards.push(await drawShareCard(p.kind, d));
+    cards.push(await drawStoryCard(p.kind, d, PHONE_SCREEN_H));
   }
   const S = SHARE_ST.spread;
   const canvas = document.createElement('canvas');
@@ -405,77 +448,104 @@ export async function drawSpread(picks, meta) {
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = BG;
   ctx.fillRect(0, 0, PW, PH);
-  // The colour wash the reveal stands on: lime low left, indigo high right,
+  // The colour wash the reveal stands on: indigo high right, lime low left,
   // berry low right.
-  band(ctx, 260, 1260, 1100, 300, -0.28, '#D0F055', 0.42);
-  band(ctx, 2300, 40, 1000, 280, 0.24, '#6F6CEA', 0.45);
-  band(ctx, 2200, 1300, 800, 240, -0.1, '#E85398', 0.3);
+  band(ctx, 2150, 60, 1000, 300, 0.2, '#6F6CEA', 0.5);
+  band(ctx, 160, 1800, 1100, 320, -0.28, '#D0F055', 0.4);
+  band(ctx, 2250, 1820, 800, 240, -0.1, '#E85398', 0.3);
 
-  // Left: the tag, the headline, one plain line, the address.
-  const x = 128;
+  // Left: the badge, the headline, what the tool is, where to find it.
+  const x = 120;
+  const colW = 860;
   ctx.textBaseline = 'alphabetic';
-  ctx.font = `400 30px ${WIDE}`;
-  const tag = fill(S.tag, { fy: meta.fy }).toUpperCase();
-  const tw = ctx.measureText(tag).width;
-  ctx.fillStyle = '#D0F055';
-  roundRectPath(ctx, x, 350, tw + 40, 58, 8);
-  ctx.fill();
-  ctx.fillStyle = BG;
-  ctx.fillText(tag, x + 20, 390);
 
   // The headline the visitor picked (lib/spreadCopy.js lists the ones true
-  // for their year). No line under it: the cards say the rest.
+  // for their year), wrapped word by word, its second half in lime. A long
+  // one shrinks until it fits in four lines.
   const head = meta.headline || ['My carbon footprint,', 'wrapped'];
-  ctx.fillStyle = INK;
-  fitText(ctx, head[0], x, 570, 900, 400, WIDE, 112);
-  ctx.fillStyle = '#D0F055';
-  fitText(ctx, head[1], x, 690, 900, 400, WIDE, 112);
-  const last = 690;
+  const words = [
+    ...String(head[0]).split(' ').filter(Boolean).map((t) => ({ t, c: INK })),
+    ...String(head[1]).split(' ').filter(Boolean).map((t) => ({ t, c: LIME })),
+  ];
+  let px = 128;
+  let lines;
+  for (;;) {
+    ctx.font = `400 ${px}px ${WIDE}`;
+    const space = ctx.measureText(' ').width;
+    lines = [[]];
+    let lw = 0;
+    for (const w of words) {
+      const ww = ctx.measureText(w.t).width;
+      const cur = lines[lines.length - 1];
+      if (cur.length && lw + space + ww > colW) { lines.push([w]); lw = ww; }
+      else { cur.push(w); lw += (cur.length > 1 ? space : 0) + ww; }
+    }
+    const widest = Math.max(...lines.map((l) => l.reduce((n, w, i) => n + ctx.measureText(w.t).width + (i ? space : 0), 0)));
+    if ((lines.length <= 4 && widest <= colW) || px <= 72) break;
+    px -= 6;
+  }
+  const lineH = Math.round(px * 1.0);
+  ctx.font = `400 46px ${SANS}`;
+  const subLines = (() => {
+    const out = [''];
+    for (const w of S.line.split(' ')) {
+      const probe = out[out.length - 1] ? out[out.length - 1] + ' ' + w : w;
+      if (ctx.measureText(probe).width > colW - 20 && out[out.length - 1]) out.push(w);
+      else out[out.length - 1] = probe;
+    }
+    return out.length;
+  })();
+  // The block's height, so it sits centred down the left side.
+  const blockH = 72 + 56 + lines.length * lineH + 60 + subLines * 70 + 84 + 74;
+  let y = Math.round((PH - blockH) / 2);
 
-  ctx.fillStyle = '#D0F055';
-  ctx.beginPath();
-  ctx.arc(x + 9, last + 118, 9, 0, Math.PI * 2);
+  ctx.font = `400 32px ${WIDE}`;
+  const tag = fill(S.tag, { fy: meta.fy }).toUpperCase();
+  const tw = ctx.measureText(tag).width;
+  ctx.fillStyle = LIME;
+  roundRectPath(ctx, x, y, tw + 48, 72, 10);
   ctx.fill();
-  ctx.fillStyle = INK;
-  ctx.font = `600 36px ${SANS}`;
-  ctx.fillText(SHARE_ST.site, x + 34, last + 130);
+  ctx.fillStyle = BG;
+  ctx.fillText(tag, x + 24, y + 48);
+  y += 72 + 56;
 
-  // Right: the cards, fanned like a dealt hand.
+  ctx.font = `400 ${px}px ${WIDE}`;
+  const space = ctx.measureText(' ').width;
+  lines.forEach((l) => {
+    y += lineH;
+    let lx = x;
+    l.forEach((w) => {
+      ctx.fillStyle = w.c;
+      ctx.fillText(w.t, lx, y - Math.round(px * 0.16));
+      lx += ctx.measureText(w.t).width + space;
+    });
+  });
+
+  ctx.fillStyle = '#C2CAB6';
+  ctx.font = `400 46px ${SANS}`;
+  y = wrapText(ctx, S.line, x, y + 60 + 46, colW - 20, 70);
+  ctx.fillStyle = LIME;
+  ctx.font = `600 46px ${SANS}`;
+  ctx.fillText(S.cta, x, y + 120);
+  ctx.fillStyle = INK;
+  ctx.font = `600 50px ${SANS}`;
+  ctx.fillText(SHARE_ST.site, x, y + 194);
+
+  // Right: the cards, each on a phone, dealt like a hand. The total leads on
+  // the left, on top of the others, because it is the number that matters;
+  // the middle phone sits over the last, and the last runs off the edge.
   const n = cards.length;
   if (n) {
-    // Sized so every card keeps its headline figure in view: they touch and
-    // tilt, but never cover each other's number.
-    const cw = [600, 520, 410, 318][n - 1];
-    const ch = cw * (H / W);
-    const area = { x0: 1060, x1: PW - 50 };
-    const step = n > 1 ? Math.min(cw * 1.04, (area.x1 - area.x0 - cw) / (n - 1)) : 0;
-    const start = area.x0 + (area.x1 - area.x0 - (cw + step * (n - 1))) / 2;
-    const tilt = [[0], [-3, 3], [-4, 0, 4], [-5, -1.5, 1.5, 5]][n - 1];
-    const lift = [[0], [30, -10], [40, -20, 30], [50, -10, 20, -30]][n - 1];
-    cards.forEach((card, i) => {
-      const cx = start + i * step + cw / 2;
-      const cy = PH / 2 + lift[i];
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate((tilt[i] * Math.PI) / 180);
-      roundRectPath(ctx, -cw / 2, -ch / 2, cw, ch, 28);
-      ctx.shadowColor = 'rgba(0,0,0,0.6)';
-      ctx.shadowBlur = 50;
-      ctx.shadowOffsetY = 24;
-      ctx.fillStyle = BG;
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
-      ctx.save();
-      roundRectPath(ctx, -cw / 2, -ch / 2, cw, ch, 28);
-      ctx.clip();
-      ctx.drawImage(card, -cw / 2, -ch / 2, cw, ch);
-      ctx.restore();
-      roundRectPath(ctx, -cw / 2, -ch / 2, cw, ch, 28);
-      ctx.strokeStyle = 'rgba(244,246,238,0.22)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.restore();
-    });
+    const ti = picks.findIndex((p) => p.kind === 'total');
+    const front = ti >= 0 ? ti : 0;
+    const rest = cards.map((c, i) => i).filter((i) => i !== front);
+    // Painted back to front.
+    const slots = n === 1
+      ? [{ i: front, x: 1360, y: 250, rot: -4 }]
+      : n === 2
+        ? [{ i: rest[0], x: 1620, y: 200, rot: 3 }, { i: front, x: 1100, y: 290, rot: -5 }]
+        : [{ i: rest[1], x: 1460, y: 200, rot: -1 }, { i: rest[0], x: 1850, y: 280, rot: 5 }, { i: front, x: 1020, y: 300, rot: -5 }];
+    slots.forEach(({ i, x: px0, y: py0, rot }) => drawPhone(ctx, cards[i], px0, py0, rot));
   }
   return canvas;
 }
