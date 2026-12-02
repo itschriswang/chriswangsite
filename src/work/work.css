@@ -345,8 +345,8 @@
 
   /* Scope cells: the figure on the left across two rows, tag and body on
      the right, so each cell is about half its stacked height. */
-  .scope-cell:has(.scope-pct){ display:grid; grid-template-columns:5.25rem minmax(0,1fr); column-gap:1rem; align-items:start; padding:1rem 1.25rem; }
-  .scope-cell:has(.scope-pct) .scope-pct{ grid-column:1; grid-row:1 / span 2; font-size:1.75rem; margin:0; }
+  .scope-cell:has(.scope-pct){ display:grid; grid-template-columns:4.6rem minmax(0,1fr); column-gap:0.75rem; align-items:start; padding:0.9rem 1.25rem; }
+  .scope-cell:has(.scope-pct) .scope-pct{ grid-column:1; grid-row:1 / span 2; font-size:1.6rem; margin:0; }
   .scope-cell:has(.scope-pct) .scope-tag{ grid-column:2; grid-row:1; }
   .scope-cell:has(.scope-pct) .scope-body{ grid-column:2; grid-row:2; }
 
