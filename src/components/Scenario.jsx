@@ -210,6 +210,18 @@ export default function Scenario() {
               <span className="scn-step-num">{SCENARIO_UI.steps[1].num}</span>
               <h3 className="scn-step-title">{SCENARIO_UI.steps[1].title}</h3>
               <p className="scn-step-sub">{SCENARIO_UI.steps[1].sub}</p>
+              {/* On a phone the result sits below every lever, so a sticky line
+                  pinned under the nav shows what each tap changed. Hidden from
+                  1024px, where the results column sits beside the levers. */}
+              <div className="scn-readout" aria-hidden="true">
+                {result.kpis.filter((k) => k.live).map((k) => (
+                  <span className="scn-readout-item" key={k.key}>
+                    <span className="scn-readout-l">{k.label}</span>
+                    <span className="scn-readout-v">{k.value}</span>
+                    {k.change && <span className={'scn-readout-c kpi-chg-' + k.dir}>{k.change[k.change.length - 1]}</span>}
+                  </span>
+                ))}
+              </div>
               <div className="lever-deck">
                 {LEVERS.map((lv) => (
                   <div className="lever-card" key={lv.key} style={{ '--lc': lv.lc }}>
@@ -224,18 +236,6 @@ export default function Scenario() {
                   <Seg value={scn.rev} options={REV_OPTS} onChange={(v) => set('rev', v)} sc="var(--comms-light)" small label={SCENARIO_UI.growth.name} />
                 </div>
               </div>
-            </div>
-            {/* On a phone the result sits below every lever, so a sticky line at
-                the foot of the controls shows what each tap changed. Hidden from
-                1024px, where the results column sits beside the levers. */}
-            <div className="scn-readout" aria-hidden="true">
-              {result.kpis.filter((k) => k.live).map((k) => (
-                <span className="scn-readout-item" key={k.key}>
-                  <span className="scn-readout-l">{k.label}</span>
-                  <span className="scn-readout-v">{k.value}</span>
-                  {k.change && <span className={'scn-readout-c kpi-chg-' + k.dir}>{k.change[k.change.length - 1]}</span>}
-                </span>
-              ))}
             </div>
           </div>
 
