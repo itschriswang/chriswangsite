@@ -13,6 +13,14 @@ import {
 import { CONVERSIONS } from '../data/vendorMap';
 import { priceEntry, monthsBetween, periodLabel } from './engine';
 
+// An overseas order that arrives by air: the mass and distance the survey
+// prices each one at, on the long-haul air-freight factor with RF. Stated on
+// the method page, which derives its per-order figure from these two, and
+// likely on the high side, since many small overseas parcels weigh well under
+// 3 kg. No source in this repository fixes a typical parcel mass, so the
+// assumption is kept and stated rather than swapped for an unsourced one.
+export const INTL_ORDER = { kg: 3, km: 8000 };
+
 // Local-date formatter. toISOString converts to UTC, which in Australian
 // timezones lands on the previous calendar day and stretched the reporting
 // window to thirteen months; format from local components instead.
@@ -468,8 +476,9 @@ export function buildProfileFromOnboarding(a, opts = {}) {
   if (a.intlOrdersMonth > 0) {
     entries.push(E({
       category: 'freight', date: period.end, period_months: 12, label: 'Overseas orders, air express (onboarding)',
-      meta: { mode: 'air', tonneKm: Math.round(a.intlOrdersMonth * 12 * 0.003 * 8000) },
-      notes: 'Assumes 3 kg per consolidated order air freighted about 8,000 km.',
+      meta: { mode: 'air', tonneKm: Math.round(a.intlOrdersMonth * 12 * (INTL_ORDER.kg / 1000) * INTL_ORDER.km) },
+      notes: 'Assumes ' + INTL_ORDER.kg + ' kg per order air freighted about ' + INTL_ORDER.km.toLocaleString('en-AU')
+        + ' km at the long-haul air-freight factor with RF. Likely high for a small parcel.',
     }));
   }
   entries.push(E({

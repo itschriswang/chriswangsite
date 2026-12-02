@@ -251,12 +251,10 @@ export const gasS3 = (state) => GAS.s3_per_MJ[state] ?? GAS.s3_per_MJ.NSW;
 // US and NZ natural gas. The US scope 1 figure is the EPA GHG Emission
 // Factors Hub stationary-combustion default (53.06 kg CO2 plus 1.0 g CH4 and
 // 0.10 g N2O per MMBtu at AR5 GWPs, about 53.11 kg CO2e per MMBtu, converted
-// at 1,055.06 MJ per MMBtu). New Zealand uses the Australian NGA combustion
-// factor as a stated proxy: the fuel is chemically near-identical and
-// published NZ figures sit within a few per cent; the MfE cell is queued for
-// primary verification. Neither country ships an upstream (fuel-cycle) gas
-// factor here: distribution losses are network-specific, so scope 3 reads
-// zero for gas outside Australia and the method says the line understates.
+// at 1,055.06 MJ per MMBtu). New Zealand reads its own MfE 2026 catalogue
+// cells (combustion, plus a network-loss scope 3). Neither country ships a
+// full upstream (fuel-cycle) gas factor: US scope 3 reads zero and NZ carries
+// network losses only, so both lines understate and the method says so.
 export const GAS_SOURCE_US = {
   name: 'US EPA GHG Emission Factors Hub (2025), natural gas stationary combustion',
   detail: '53.06 kg CO2, 1.0 g CH4 and 0.10 g N2O per MMBtu (AR5 GWPs), about 53.11 kg CO2e per MMBtu, converted at 1,055.06 MJ per MMBtu; bills in therms convert at 105.505 MJ per therm. Upstream fuel-cycle and distribution losses are not counted, so the line understates slightly.',
@@ -311,10 +309,9 @@ export const ROAD_FUELS = {
 
 // US combustion factors are the EPA defaults (8.78 kg CO2 per gallon of
 // gasoline, 10.21 for diesel, at 3.78541 L per gallon; the per-mile CH4 and
-// N2O factors add under 1% and are left out, stated). New Zealand uses the
-// Australian NGA combustion factors as a stated proxy (published NZ figures:
-// petrol about 2.31, diesel about 2.68 kg CO2 per litre, within a few per
-// cent). Both countries keep the NGA fuel-cycle (scope 3) factors as a
+// N2O factors add under 1% and are left out, stated). New Zealand combustion
+// is read from the MfE 2026 catalogue (Table 3.3). Both countries keep the
+// NGA fuel-cycle (scope 3) factors as a
 // stated proxy so the well-to-tank boundary matches across countries:
 // refining and crude supply chains are close enough for a screening line,
 // and dropping them would make one country's petrol read misleadingly light.
@@ -364,7 +361,7 @@ export const ROAD_MODES = {
   rideshare: {
     label: 'Rideshare / taxi',
     perKm: 0.232,
-    source: 'Derived: petrol car at 8.0 L/100km fleet average on the NGA 2025 factors above, fuel cycle included. Deadheading between fares excluded and noted as an understatement.',
+    source: 'Derived: petrol car at 8.0 L/100km fleet average on the NGA 2026 factors above (unchanged from the 2025 edition), fuel cycle included. Deadheading between fares excluded and noted as an understatement.',
   },
   pt: {
     label: 'Public transport (rail, indicative)',
@@ -445,6 +442,17 @@ export const FLIGHT_FACTORS = {
 // because CH4 and N2O are left un-uplifted; that ratio lands near 1.69.
 export const FLIGHT_RF_MULTIPLIER = 1.7;
 export const FLIGHT_DISTANCE_UPLIFT = 1.08;
+
+// How much heavier a flight reads with the altitude effect than without it,
+// derived from the two published columns above rather than typed into prose
+// (the same reason US_GRID_SPREAD and PT_MODE_RATIO exist). The method says
+// "about 1.7 times" and "about 1.69"; low and high are the narrowest and
+// widest ratio across every band and cabin, so the test can hold both.
+export const FLIGHT_RF_RATIO = (() => {
+  const ratios = Object.values(FLIGHT_FACTORS).flatMap((band) =>
+    Object.keys(band.withRF).map((cabin) => band.withRF[cabin] / band.withoutRF[cabin]));
+  return { low: Math.min(...ratios), high: Math.max(...ratios) };
+})();
 
 // Great-circle distances (km, one way) for the simple route picker used by the
 // activity log's quick-add form. The guided audit uses a From/To airport
@@ -656,12 +664,14 @@ export const PT_FARE_CAPS = {
 // ---------------------------------------------------------------------------
 // Freight. kg CO2-e per tonne-km by mode, plus an indicative per-parcel
 // figure for people who count parcels rather than tonne-km.
-// Air and sea kept at the fully verified 2024-edition cells with the vintage
-// stated: the 2026 edition revised air downward, so this reads conservative.
+// Air, sea and road are the 2026-edition cells, read from the workbook in
+// docs/footprint-research. Direct (tank-to-wheel) only: the 2026 set
+// publishes well-to-tank on its own sheet, which is not added here, so these
+// lines read light by that share (see UPSTREAM_OMITTED below).
 // ---------------------------------------------------------------------------
 export const FREIGHT_SOURCE = {
   name: 'UK Government (DESNZ / DEFRA) GHG Conversion Factors 2026, freighting goods',
-  detail: 'Read cell for cell from the 2026 full set, sheet "Freighting goods", which carries direct (tank-to-wheel) factors only; the fuel supply chain sits on its own WTT sheet and is not added here, matching how the rest of this table treats combustion. Air: long-haul dedicated freighter with RF (D100). The 2026 edition revised air freight down 18% against 2024, so the shipped figure falls with it rather than staying conservative on a stale number. Sea: container ship average (E159). Road: average laden non-refrigerated HGV (D63). Per-parcel: indicative order-of-magnitude from courier corporate disclosures (0.4 to 1.2 kg CO2-e per parcel; Siragusa et al. 2022), which is not a DEFRA figure and stays marked as indicative.',
+  detail: 'Read cell for cell from the 2026 full set, sheet "Freighting goods", which carries direct (tank-to-wheel) factors only. The fuel supply chain sits on its own well-to-tank sheet and is not added here, the same as flights, rail and bus; road fuels, rideshare and Australian electricity and gas do include it, so freight reads light against them (the well-to-tank cell would add about 15% to air freight). Air: long-haul freight flight with RF (D100). The 2026 edition revised air freight down 18% against 2024, so the shipped figure falls with it rather than staying conservative on a stale number. Sea: container ship average (E159). Road: average laden non-refrigerated HGV (D63). Per-parcel: indicative order-of-magnitude from courier corporate disclosures (0.4 to 1.2 kg CO2-e per parcel; Siragusa et al. 2022), which is not a DEFRA figure and stays marked as indicative.',
   url: 'https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026',
 };
 
@@ -671,6 +681,29 @@ export const FREIGHT_MODES = {
   sea: { label: 'Sea (container)', perTonneKm: 0.01612 },
   parcel: { label: 'Parcel (indicative, each)', perParcel: 0.75 },
 };
+
+// The upstream fuel supply (well-to-tank) the UK-sourced lines leave out.
+// Road fuels, rideshare and Australian electricity and gas carry their fuel
+// cycle; flights, freight, rail and bus are priced on the UK set's direct
+// cells, and the same 2026 workbook publishes the well-to-tank side on its own
+// sheets. These are those cells, read as published and not used in pricing:
+// they exist so the method can say how light the excluded lines read, with
+// the share derived rather than typed. Sheets "WTT- business travel- air"
+// (rows 20, 22, 25), "WTT- delivery vehs & freight" (row 96) and "WTT- pass
+// vehs & travel- land" (rows 76 and 84).
+export const UPSTREAM_OMITTED = {
+  flight: {
+    domestic: { wtt: 0.0335, priced: FLIGHT_FACTORS.domestic.withRF.economy },
+    shortIntl: { wtt: 0.02249, priced: FLIGHT_FACTORS.shortIntl.withRF.economy },
+    longIntl: { wtt: 0.02461, priced: FLIGHT_FACTORS.longIntl.withRF.economy },
+  },
+  freightAir: { wtt: 0.13516, priced: FREIGHT_MODES.air.perTonneKm },
+  rail: { wtt: 0.00897, priced: ROAD_MODES.pt.perKm },
+  bus: { wtt: 0.03174, priced: ROAD_MODES.bus.perKm },
+};
+
+// The share each omitted line would add, as a fraction of what is priced.
+export const upstreamShare = ({ wtt, priced }) => wtt / priced;
 
 // ---------------------------------------------------------------------------
 // Diet: per-day factors by diet type, from published LCA meta-analysis.
@@ -851,8 +884,8 @@ export const CLOTHING_ITEMS = {
 
 // ---------------------------------------------------------------------------
 // Hotel nights: the other half of the optional detail. Per occupied room-night
-// by country, UK Government (DESNZ / DEFRA) GHG Conversion Factors 2025, "Hotel
-// stay" tab. The figures come from the Greenview Hotel Footprinting Tool, built
+// by country, UK Government (DESNZ / DEFRA) GHG Conversion Factors 2026, "Hotel
+// stay" tab (identical to the 2025 table row for row). The figures come from the Greenview Hotel Footprinting Tool, built
 // on the Cornell Hotel Sustainability Benchmarking Index, so a night is priced
 // at the country average rather than the specific hotel: an estimate, labelled.
 // Country keys match the ISO codes used in AIRPORTS. Both the guided audit
@@ -994,12 +1027,12 @@ export const qualityOf = (entry) =>
 // Other fuels occasionally logged at home. kg CO2-e per unit shown.
 // ---------------------------------------------------------------------------
 export const OTHER_SOURCE = {
-  name: 'DCCEEW, Australian National Greenhouse Accounts Factors 2025',
-  detail: 'LPG per litre (scope 1 plus scope 3); firewood treated as biogenic CO2 with non-CO2 gases only, per NGA treatment.',
+  name: 'DCCEEW, Australian National Greenhouse Accounts Factors 2026',
+  detail: 'LPG per litre from Table 8 (non-transport use: 60.6 kg CO2-e/GJ scope 1 and 20.2 scope 3 at 25.7 GJ/kL). Firewood from Table 4, green and air-dried wood: CO2 is biogenic and reported as zero, leaving CH4 and N2O at 1.2 kg CO2-e/GJ at 10.4 GJ/t, with no scope 3 published. Read cell for cell from DCCEEW\'s 2026 workbook; both rows are unchanged since the 2023 edition.',
   url: 'https://www.dcceew.gov.au/climate-change/publications/national-greenhouse-accounts-factors-2026',
 };
 
 export const OTHER_FUELS = {
-  lpg: { label: 'LPG (bottled)', unit: 'L', s1: 1.55, s3: 0.10 },
-  firewood: { label: 'Firewood (non-CO2 only)', unit: 'kg', s1: 0.03, s3: 0 },
+  lpg: { label: 'LPG (bottled)', unit: 'L', s1: 1.557, s3: 0.519 },
+  firewood: { label: 'Firewood (non-CO2 only)', unit: 'kg', s1: 0.0125, s3: 0 },
 };

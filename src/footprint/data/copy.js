@@ -1,4 +1,4 @@
-// All editorial copy for the Life Footprint page. Words live here, not in
+// All editorial copy for the Year in Carbon page. Words live here, not in
 // components. Australian English, no em dashes, Chris's voice.
 
 export const META = {
@@ -10,7 +10,7 @@ export const INTRO = {
   h1a: 'Calculate your year of',
   h1b: 'carbon emissions',
   paras: [
-    'I measure carbon for a living, so I ran the same maths on my own year. You can see where my 2026 went, then work out your own. Your answers stay in this browser, with no account and nothing sent to a server.',
+    'I measure carbon for a living, so I ran the same maths on my own year. You can see where my 2026 went, then work out your own. No account, and nothing you enter is sent anywhere.',
   ],
   // The reassurance chips said what the paragraph above now says in a sentence.
   chips: [],
@@ -20,10 +20,10 @@ export const INTRO = {
 };
 
 export const MODE = {
-  example: 'You are viewing my worked example: Chris\'s 2026 carbon emissions, with December forecast. Anything you calculate stays private to this browser.',
-  mine: 'You are viewing your own footprint. It lives only in this browser; export a backup any time.',
+  example: 'You are viewing my worked example: my 2026, including a December estimate. Nothing you calculate is sent anywhere.',
+  mine: 'You are viewing your own year. Nothing is sent anywhere. Export a backup to keep a copy.',
   archived: 'You are viewing a closed year, kept exactly as it ended.',
-  switchToMine: 'My footprint',
+  switchToMine: 'My year',
   switchToExample: 'The worked example',
   startCta: 'Calculate your own',
   resumeNote: 'Your answers auto-save here as you edit.',
@@ -82,7 +82,7 @@ export const PLAN = {
     body: 'Pick the changes you will actually make, then put a reminder in your calendar for {date}, the day after next year\'s audit window closes. Come back, run the year again and see whether it moved. Your guess is kept for the comparison.',
     cta: 'Add a reminder to my calendar',
     done: 'Reminder saved. Open it to add it to your calendar.',
-    file: 'life-footprint-check-in.ics',
+    file: 'year-in-carbon-check-in.ics',
     eventTitle: 'Year in Carbon: run the year again',
     eventBody: 'Last year came to {t} t CO2-e. Changes switched on: {list}. Run the audit again and see whether the year moved.',
     noneOn: 'none yet',
@@ -163,15 +163,15 @@ export const PLAN = {
 };
 
 export const ONBOARD = {
-  title: 'Calculate your footprint',
-  intro: 'Five quick steps, then an optional sixth. Rough answers are fine; you can put real bills in later. Everything stays in this browser.',
+  title: 'Work out your year in carbon',
+  intro: 'Five quick steps, then an optional sixth. Rough answers are fine. If your power and gas bills are handy, the numbers on them make it sharper.',
   steps: ['You', 'Trips', 'Getting around', 'Home energy', 'Food & parcels', 'More detail'],
   // The fork before the flow: a one-minute estimate or the full audit. Both
   // price from the same factors; the quick path leans on typical-home
   // figures and rough counts, so its range reads wider.
   chooser: {
     title: 'How much time do you have?',
-    sub: 'Both paths build a real footprint from the same factors. The quick one leans on typical-home figures and rough counts, so its range reads wider; you can deepen it any time.',
+    sub: 'Both use the same factors. The quick one fills gaps with typical figures, so it is rougher. You can add detail later.',
     quick: 'Quick estimate',
     quickNote: 'About a minute · six questions',
     full: 'The full audit',
@@ -179,7 +179,7 @@ export const ONBOARD = {
   },
   express: {
     title: 'The quick version',
-    sub: 'Six answers, one screen. Rough is fine: every figure here can be sharpened later, and the result shows its range.',
+    sub: 'Six answers on one screen. Rough is fine.',
     name: 'Quick estimate',
     cta: 'See your estimate',
     refine: 'Do the full audit instead',
@@ -242,7 +242,7 @@ export const ONBOARD = {
   },
   energy: {
     title: 'Home energy',
-    sub: 'Usually one of the bigger slices of a footprint. Pick a typical home to start, or better, read the figures straight off a power and gas bill.',
+    sub: 'Pick a typical home, or read the numbers off your power and gas bills.',
     subMoved: 'You moved interstate during the year, so there are two homes here. A typical quarter for each is enough: each one is counted for the months you lived there and priced on its own grid.',
     homeCur: 'Current home · {place} · {span}',
     homePrev: 'Previous home · {place} · {span}',
@@ -296,7 +296,7 @@ export const ONBOARD = {
   },
   flights: {
     title: 'Your trips, one at a time',
-    sub: 'Flights are often the biggest single category in a footprint, so this step earns the most care. Think through a typical year: holidays, work trips, weddings. Add a card for each trip, pick where it went, and pop in any hotel nights while you were there.',
+    sub: 'For most people who fly, this is the biggest number. Add a card for each trip and where it went, plus any hotel nights.',
     from: 'From',
     to: 'To',
     pickTo: 'Choose a destination',
@@ -366,7 +366,7 @@ export const ONBOARD = {
   // context chapter's caveat says the total leaves that basket out.
   advanced: {
     title: 'A little more detail',
-    sub: 'Optional. The quick survey leaves out the things you buy: clothes, gadgets, going out and health. Pop in rough monthly figures to estimate those too, or skip the lot.',
+    sub: 'Optional. Clothes, gadgets, going out and health. Rough monthly figures, or skip the lot.',
     optional: 'Every field starts at zero and skipping adds nothing: an average person\'s spending is never swapped in for yours. Skip it and your total leaves this basket out, and the benchmark chapter says so.',
     // Clothing counts items by default: per-garment factors weigh garments,
     // not dollars, so a fast-fashion haul reads as heavy as it is. Spend
@@ -409,7 +409,7 @@ export const ONBOARD = {
     sourceSummary: 'How this is estimated',
     sourceBody: 'Clothing counted by item uses published per-garment life-cycle factors (ADEME\'s consumer-products LCA study, the basis of the French national per-item factors), so the physical count carries the number. The spend fields come from how much you spend: dollars times a published spend-based factor (US EPA supply-chain factors, bridged into your home country\'s dollars). The home line, when you turn it on, prices the floor area at an indicative per-square-metre upfront (A1-A5) embodied-carbon figure from Australian residential studies, amortised over a 50-year life and split per adult. All of it is a screening estimate for the wider basket the simple survey leaves out. A skipped field adds exactly nothing.',
   },
-  finish: 'See your footprint',
+  finish: 'See your year',
   back: 'Back',
   next: 'Next',
   cancel: 'Cancel',
@@ -472,6 +472,7 @@ export const METHOD = {
       'The calculator covers the things a person controls or pays for directly: home electricity and gas, personal travel on the ground, flights, parcel deliveries, and diet. It groups them the way companies do, translated to a person: Scope 1 is fuel you burn yourself (home gas, and petrol if you drive), Scope 2 is the electricity you buy, and Scope 3 is everything else your choices cause but that happens elsewhere.',
       'An optional detail step adds part of the wider basket the quick survey skips. Clothing is counted by items bought by default, priced on published per-garment life-cycle factors, because a spend-based factor prices five cheap tees below one expensive coat and so misreads fast fashion; a spend option remains for someone who only knows their budget. Electronics, entertainment, health, and other goods and services are estimated from how much you spend, so they are labelled screening estimates and carry more uncertainty than a metered bill. The same step carries one home line: if you built or bought your home new, its upfront (A1-A5) embodied carbon is counted at an indicative per-square-metre figure, amortised over a 50-year life and split per adult. It is demand-side and new-build only, so a second-hand home adds nothing and buying existing reads as the lower-carbon choice; a rented home is out too. They are all off unless you fill them in, and count as Scope 3. Skipping the step adds nothing: no average-person spending is ever substituted in, so a skipped basket stays out of the total. Hotel nights are gathered in the flights step instead: each trip carries its own nights, priced per occupied room-night at the destination country\'s published factor, and nights with no flight attached use the home country\'s figure.',
       'Shared home energy is split evenly between the adults in the home: two adults means half of each bill counts as yours. Shared car trips are split the same way, by the average number of people in the car. Rideshare and public-transport factors are already per passenger, so they need no split.',
+      'Upstream fuel supply (extracting, refining and delivering a fuel before it is burned, often called well-to-tank) is counted on some lines and not on others, because each line follows its source. It is counted for Australian electricity and gas, for petrol and diesel in all three countries (the Australian well-to-tank factors stand in for the United States and New Zealand), and for rideshare, which is priced on those fuel factors. It is not counted for flights, freight, rail or bus, which use the UK set\'s direct factors. That set publishes the well-to-tank side on separate sheets, and adding it would put about 15 to 21 per cent on an economy flight and about 25 to 29 per cent on a train or bus kilometre. Electricity in the United States and New Zealand counts network losses but no fuel supply, New Zealand gas counts network losses only, and US gas counts neither. So the lines without it read light against the lines with it, and flights, the biggest line in most years that have them, read lightest in tonnes.',
     ],
   },
   period: {
@@ -502,15 +503,15 @@ export const METHOD = {
   quality: {
     title: 'How results are calculated',
     paras: [
-      'Each item is activity times a factor: kilowatt-hours times the grid factor, litres times the fuel factor, passenger-kilometres times the flight factor, and so on. Flights include the extra warming effect of burning fuel at altitude, which calculators treat differently, so this one reads a little higher than a CO₂-only figure. The 2026 factor set publishes both views, so the table below shows the without-altitude figure beside the one used; note the uplift applies to the carbon dioxide alone, so the two differ by about 1.69 times, slightly under the 1.7 the uplift itself implies. Public transport splits between rail and bus on the answer you give, because a bus carries roughly four times the carbon of a train per passenger-kilometre and pricing every fare as rail would understate a bus commute.',
-      'Where a real bill or itinerary is not to hand, the calculator estimates: it turns spend into litres, kilometres or parcels at stated rates, or extends a metered daily average over an unbilled period. The quick-estimate path works the same way, only coarser: a typical-home preset stands in for the bills, and rough flight counts price each return at a stated representative sector length (1,100 km domestic, 2,400 km short overseas, 11,000 km long haul, each way, economy), so the range beside the total reads wider until named trips and real bills replace them. The quick path also never asks about the building or the roof, so it assumes a flat with a roof you cannot change, which leaves rooftop solar and electrifying the gas out of the plan; it says so on screen, and the results page offers the correction in one tap. In Australia, public-transport spend is capped at the state weekly fare cap first (in NSW, the $50 Opal cap), because spending past the cap buys no extra travel; US and NZ networks cap too differently to carry one ceiling, so spend there is counted as given. Gas bills read in the local unit (megajoules in Australia, kilowatt-hours in New Zealand, therms in the United States) and convert to megajoules before pricing. Estimates are labelled, and replacing one with a real number tightens the range shown next to the total. A certified renewable purchase (GreenPower in Australia, a certified green-power plan elsewhere), where you have it, lowers your purchased-electricity figure, and the same netting applies to electricity an EV draws from the grid; no offsets are subtracted anywhere.',
+      'Each item is activity times a factor: kilowatt-hours times the grid factor, litres times the fuel factor, passenger-kilometres times the flight factor, and so on. Flights include the extra warming effect of burning fuel at altitude (radiative forcing), which calculators treat differently. Counting it makes every flight about 1.7 times the figure without it, in every distance band and cabin, so it is the largest single choice in how heavy a flying year reads. The 2026 factor set publishes both views, so the table below shows the without-altitude figure beside the one used. The uplift DEFRA applies is 1.7, but it lands on the carbon dioxide alone, so the two published figures differ by about 1.69 times. Public transport splits between rail and bus on the answer you give, because a bus carries roughly four times the carbon of a train per passenger-kilometre and pricing every fare as rail would understate a bus commute.',
+      'Where a real bill or itinerary is not to hand, the calculator estimates: it turns spend into litres, kilometres or parcels at stated rates, or extends a metered daily average over an unbilled period. An overseas order that arrives by air is priced as 3 kg flown 8,000 km at the long-haul air-freight factor with the altitude effect, about 22 kg an order. That is likely high, because many small overseas parcels weigh well under 3 kg, so treat the line as an upper estimate. The quick-estimate path works the same way, only coarser: a typical-home preset stands in for the bills, and rough flight counts price each return at a stated representative sector length (1,100 km domestic, 2,400 km short overseas, 11,000 km long haul, each way, economy), so the range beside the total reads wider until named trips and real bills replace them. The quick path also never asks about the building or the roof, so it assumes a flat with a roof you cannot change, which leaves rooftop solar and electrifying the gas out of the plan; it says so on screen, and the results page offers the correction in one tap. In Australia, public-transport spend is capped at the state weekly fare cap first (in NSW, the $50 Opal cap), because spending past the cap buys no extra travel; US and NZ networks cap too differently to carry one ceiling, so spend there is counted as given. Gas bills read in the local unit (megajoules in Australia, kilowatt-hours in New Zealand, therms in the United States) and convert to megajoules before pricing. Estimates are labelled, and replacing one with a real number tightens the range shown next to the total. A certified renewable purchase (GreenPower in Australia, a certified green-power plan elsewhere), where you have it, lowers your purchased-electricity figure, and the same netting applies to electricity an EV draws from the grid; no offsets are subtracted anywhere.',
     ],
   },
   interpret: {
     title: 'How to read the result',
     paras: [
-      'The total is compared against three published benchmarks: your home country\'s per-person average (Australian, American or New Zealand), the world average, and a 1.5°C-aligned lifestyle benchmark of 2.5 t a person by 2030. The two averages are national figures that count whole economies, mining, farming and industry included, so they are broader than a personal footprint, and most personal totals land under them. The 2.5 t figure is a lifestyle benchmark of the same kind this calculator estimates. Before you guess your own number, the reveal also shows my worked example\'s total, priced live on this same calculator, as the one bearing on exactly your boundary. All of them are marked on the guess slider.',
-      'The reveal\'s decisions moment adds up your trips (flights, the hotel nights recorded on them, and taxis taken abroad) against everything else in the year. It then re-counts your biggest trip in your own everyday lines: months of your own diet line, years of your own getting around at home, years of your own share of the power and gas. Each rate is your audit divided out, so a line you did not log drops out, and nothing uses an outside average. The split by scope sits in the detail below the reveal.',
+      'The total is compared against three published benchmarks: your home country\'s per-person average (Australian, American or New Zealand), the world average, and a 1.5°C-aligned lifestyle benchmark of 2.5 t a person by 2030. The two averages are national figures that count whole economies, mining, farming and industry included, so they are broader than a personal footprint, and most personal totals land under them. The 2.5 t figure is a lifestyle benchmark of the same kind this calculator estimates. Before you guess your own number, the guess slider marks all three, plus my worked example\'s total, priced live on this same calculator, as the one bearing on exactly your boundary.',
+      'The reveal\'s decisions moment adds up your trips (flights, the hotel nights recorded on them, and taxis taken abroad) against everything else in the year. The split by scope sits in the detail below the reveal.',
       'By default this calculator leaves out the wider basket of goods and services, so a core total understates a full consumption footprint. The optional detail step adds a screening estimate of that basket (clothing, electronics, entertainment, health, other); even with it switched on a few things stay out, so the gap to the benchmark is if anything larger than it looks.',
     ],
   },
@@ -565,7 +566,7 @@ export const METHOD = {
           'Accommodation other than hotels (short-stay rentals, hostels, staying with friends). Hotel nights are counted at a country-average factor, so the specific hotel makes no difference.',
           'Financial and professional services, and any spending the screening factors above do not cover. The goods estimate is a screening tool, so it catches the shape of the basket.',
           'Still queued, because the numbers could not be verified to this page\'s standard in this edition: household waste to landfill, pets (dog and cat food), the embodied emissions of building or buying a car, mains water supply, an Australian spend-based factor set to replace the US one, and published Australian rail and bus figures to replace the UK proxies. Each stays out until its source can be read, and is recorded in the research trail for the next refresh.',
-          'What is still a stated proxy, and where each one bites: the fuel-cycle (scope 3) side of New Zealand petrol and diesel uses Australian well-to-tank factors, because no New Zealand equivalent is published. US gas fuel-cycle is not counted at all, so that line understates. The electricity fuel cycle is not counted in the United States or New Zealand either; that is a difference in convention rather than a proxy, and the scope 3 section above sets it out. Rideshare and public transport outside Australia keep the Australian and UK per-kilometre figures. The Australian electricity, gas and fuel factors carry the NGA Factors 2025 values but were checked against published summaries and a mirrored copy, not read from DCCEEW\'s workbook. That is the largest verification gap left on this page.',
+          'What is still a stated proxy, and where each one bites: the fuel-cycle (scope 3) side of New Zealand petrol and diesel uses Australian well-to-tank factors, because no New Zealand equivalent is published. US gas fuel-cycle is not counted at all, so that line understates. The electricity fuel cycle is not counted in the United States or New Zealand either; that is a difference in convention rather than a proxy, and the scope 3 section above sets it out. Rideshare and public transport outside Australia keep the Australian and UK per-kilometre figures. Flights, freight, rail and bus leave out the upstream fuel supply their source publishes separately, as the boundary section sets out. Flights are the largest line in most years that have them, so that is the largest gap left on this page.',
         ],
       },
     ],
@@ -575,6 +576,11 @@ export const METHOD = {
   changes: {
     title: 'Changes in this edition',
     items: [
+      'The method now says which lines count upstream fuel supply and which do not, and how much the UK-sourced lines would add with it. A note on the freight factors had claimed they matched the rest of the table on this; they did not.',
+      'The altitude effect on flights is now stated as about 1.7 times the figure without it, where it used to say "a little higher".',
+      'A leftover line in the exclusions still called the Australian factors 2025 values checked against a mirrored copy. They have been read from DCCEEW\'s 2026 workbook throughout this edition, and the line is gone.',
+      'LPG and firewood, used only when logged by hand, now carry the NGA Factors 2026 cells. LPG had carried a scope 3 well under the published figure, so a litre now reads heavier; firewood reads lighter. Neither is in the worked example.',
+      'The overseas-order assumption (3 kg flown 8,000 km by air) is now stated on this page, with a note that it likely reads high.',
       'The flight changes in the plan now act on trips rather than flight records. Before, dropping "the biggest international return" on a rough count of several returns removed all of them at once, and averaging trips mixed one-way legs and short hops into the mean. A dropped trip now takes its hotel nights with it, and a new option takes the biggest trip somewhere closer instead of cancelling it.',
       'The reveal\'s scopes chapter became a decisions chapter (trips against everything else, and the biggest trip in your own units). The scope split moved to the detail below.',
       'The benchmarks now name what the national averages count, and a visitor\'s own reveal adds my worked example\'s total as a like-for-like bearing. The guess slider carries every benchmark as a mark.',
@@ -619,10 +625,10 @@ export const NAV_UI = { menuOpen: 'Open menu', menuClose: 'Close menu' };
 
 // Transient UI feedback, previously inline in components.
 export const TOASTS = {
-  shareCopied: 'That link carries a summary only; your details stay in this browser.',
+  shareCopied: 'Link copied. It carries your total and biggest categories, nothing else.',
   sharePrompt: 'Copy your share link:',
-  auditDeleted: 'Deleted from this browser.',
-  auditLive: 'Your footprint is ready. It saves to this browser as you edit.',
+  auditDeleted: 'Your answers are deleted.',
+  auditLive: 'Your year is ready.',
   backupImported: 'Backup restored.',
 };
 
@@ -638,7 +644,7 @@ export const FRIEND = {
 export const SHARE = {
   // {who} is a possessive ("Ada's" or "My"); {label} is the period.
   bannerTitle: '{who} {label} carbon emissions',
-  bannerBody: 'Someone shared their footprint summary with you. Totals and categories only; their details stayed in their browser.',
+  bannerBody: 'Someone shared their year in carbon with you. The link carries their total and categories only.',
   // The character verdict carried on the link, when the sharer's audit had one.
   readsAs: 'A year that reads as',
   // The nudge that converts a viewer into a player.
@@ -655,13 +661,13 @@ export const SHARE = {
 // own footprint.
 export const DATA_CTRL = {
   title: 'Your data',
-  body: 'Your footprint saves to this browser as you edit. It is never sent anywhere. Export a backup before switching devices, and restore it on the other side.',
+  body: 'Your answers are kept on this device so you can come back to them. Nothing is sent anywhere. To move them to another device, export a backup and restore it there.',
   share: 'Copy a share link',
   export: 'Export a backup',
   import: 'Restore a backup',
-  importError: 'That file is not a footprint backup.',
-  reset: 'Delete from this browser',
-  resetConfirm: 'Delete your footprint from this browser? Export a backup first if you want to keep it.',
+  importError: 'That file is not a Year in Carbon backup.',
+  reset: 'Delete my answers',
+  resetConfirm: 'Delete your answers from this device? Export a backup first if you want to keep them.',
 };
 
 export const FOOTER = {

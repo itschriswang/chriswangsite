@@ -6,8 +6,9 @@ import { rmSync } from 'fs';
 // Relative base so the build works whether served from a domain root
 // (itschriswang.github.io) or a project sub-path (/portfolio/).
 // Multi-page. Public: the main profile at /, work samples at /work/, and the
-// life-footprint dashboard at /footprint/ (basis of preparation at
-// /footprint/method/).
+// Year in Carbon at /year-in-carbon/ (basis of preparation at
+// /year-in-carbon/method/). The old /footprint/ addresses are forwarding
+// pages in public/footprint/, so links already shared keep working.
 //
 // The drafts (the /lab/ index and the six tools it gates: /targets/,
 // /fashion/, /super/ with /super/method/, /grid/, /progress/ and /daily/) are
@@ -21,8 +22,8 @@ const DRAFTS = process.env.BUILD_DRAFTS === '1';
 const PUBLIC_PAGES = {
   main: 'index.html',
   work: 'work/index.html',
-  footprint: 'footprint/index.html',
-  footprintMethod: 'footprint/method/index.html',
+  footprint: 'year-in-carbon/index.html',
+  footprintMethod: 'year-in-carbon/method/index.html',
 };
 const DRAFT_PAGES = {
   fashion: 'fashion/index.html',

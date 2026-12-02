@@ -14,6 +14,7 @@ import {
 } from './lib/survey';
 import Range from '../components/Range';
 import { prefersReducedMotion } from '../utils/media';
+import './survey.css';
 
 // In-progress answers persist here so Escape or the close button never
 // discards typed answers; the draft belongs to the guided audit alone and is
@@ -1142,8 +1143,14 @@ export default function Onboarding({ onDone, onBuilt, onCancel }) {
       transition: { duration: 0.28, ease: [0.25, 1, 0.5, 1] },
     };
 
+  // Which screen is up, for the colour wash and the one-line kicker: the
+  // survey wears the reveal's look, a new colour for every step.
+  const screen = mode === null ? 'chooser' : step === 6 ? 'done' : mode === 'express' ? 'express' : String(step);
+  const look = OB.screens[screen] || OB.screens.chooser;
+
   return (
-    <div className="ob-scrim" role="dialog" aria-modal="true" aria-label={OB.title}>
+    <div className="ob-scrim ob-dark" data-tone={look.tone} role="dialog" aria-modal="true" aria-label={OB.title}>
+      <div className="st-glow" aria-hidden="true"><i /><i /><i /></div>
       <div className="ob-head canvas">
         <div className="ob-head-left">
           <span className="ob-title">{OB.title}</span>
@@ -1172,6 +1179,7 @@ export default function Onboarding({ onDone, onBuilt, onCancel }) {
             {...stepMotion}
             className="ob-pane"
           >
+            <p className="ob-kick" aria-hidden="true">{look.kicker}</p>
             {mode === null ? chooserPane : mode === 'express' && step < 6 ? expressPane : steps[step]}
             {/* One sourced fact per step: about the world, never about the
                 visitor's own numbers, so the reveal keeps its punch. The

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Renderer, Program, Geometry, Mesh } from 'ogl';
 import { prefersReducedMotion } from '../../utils/media';
-import { stencilCells, stencilPoints, drawEmblemDots, lighten } from '../lib/emblem';
+import { stencilCells, stencilPoints, drawEmblemDots, lighten, emblemPartner } from '../lib/emblem';
 
 // The carbon field: a WebGL particle system where one particle is 10 kg of
 // CO2-e, so the audited year is literally on screen as matter. Two modes:
@@ -25,8 +25,10 @@ uniform float uTime;
 uniform float uPulse;
 out vec3 vColor;
 out float vPulse;
+out vec2 vPos;
 void main() {
   vColor = color;
+  vPos = position;
   // One slow wave out from the centre (phase is the dot's distance from it).
   // With uPulse at 0 the factors are exactly 1, so the story's field is untouched.
   float w = sin(uTime * 1.6 - phase * 5.0);
@@ -40,17 +42,37 @@ const FRAG = `#version 300 es
 precision highp float;
 in vec3 vColor;
 in float vPulse;
+in vec2 vPos;
 uniform float uAlpha;
+uniform float uTime;
+uniform float uShimmer;
 out vec4 fragColor;
 void main() {
   float d = distance(gl_PointCoord, vec2(0.5));
   if (d > 0.5) discard;
   float a = min(1.0, smoothstep(0.5, 0.32, d) * uAlpha * vPulse);
-  fragColor = vec4(vColor * a, a);
+  // A band of light sweeping diagonally across a formed emblem, like the
+  // foil on a trading card. Off (uShimmer 0) for the swarm.
+  float sweep = vPos.x * 0.7 + vPos.y * 0.5 - (mod(uTime * 0.42, 3.6) - 1.8);
+  float band = exp(-sweep * sweep * 14.0) * uShimmer;
+  vec3 col = mix(vColor, vec3(1.0), band * 0.7);
+  fragColor = vec4(col * a, a);
 }
 `;
 
 const KG_PER_PARTICLE = 10;
+
+// How many particles a field draws. The swarm aims for one per 10 kg, held
+// between 240 and a ceiling (900 on a phone, 1,400 otherwise) so a heavy year
+// still runs smoothly; an emblem needs a dense field to read as a solid
+// silhouette, so it always gets at least 1,500. Exported so the cover's
+// "every dot is" note states what a dot really weighs on this screen.
+export function particleCount(total, mode, small) {
+  const perKg = Math.round((total * 1000) / KG_PER_PARTICLE);
+  return mode === 'emblem'
+    ? Math.max(1500, Math.min(small ? 1800 : 2400, perKg))
+    : Math.max(240, Math.min(small ? 900 : 1400, perKg));
+}
 
 // Golden-angle disc: category-contiguous so the swarm forms readable arcs.
 function swarmTargets(n, radius) {
@@ -112,7 +134,7 @@ export default function CarbonField({
     gl.canvas.style.inset = '0';
 
     const small = window.innerWidth < 700;
-    const N = Math.max(240, Math.min(small ? 900 : 1400, Math.round((total * 1000) / KG_PER_PARTICLE)));
+    const N = particleCount(total, mode, small);
 
     // Category assignment: contiguous blocks proportional to share.
     const catOf = new Uint8Array(N);
@@ -135,13 +157,27 @@ export default function CarbonField({
     const seeds = new Float32Array(N);
     const phases = new Float32Array(N);
 
+    const rgb = (c) => {
+      const n = parseInt(c.slice(1), 16);
+      return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+    };
     const setColors = (m) => {
+      // An emblem blends from the character's colour to its partner across
+      // the shape (read off each particle's target), so the formed figure is
+      // iridescent; the swarm keeps one colour per category.
+      const a = m === 'emblem' ? rgb(lighten(stateRef.current.hex, 0.28)) : null;
+      const b = m === 'emblem' ? rgb(lighten(emblemPartner(stateRef.current.hex), 0.22)) : null;
       for (let i = 0; i < N; i++) {
-        const c = m === 'emblem' ? lighten(stateRef.current.hex, 0.28) : lighten(catHex[catOf[i]].hex, 0.35);
-        const n = parseInt(c.slice(1), 16);
-        colors[i * 3] = ((n >> 16) & 255) / 255;
-        colors[i * 3 + 1] = ((n >> 8) & 255) / 255;
-        colors[i * 3 + 2] = (n & 255) / 255;
+        let c;
+        if (a) {
+          const u = Math.min(1, Math.max(0, (target[i * 2] - target[i * 2 + 1]) / 1.8 + 0.5 + (seeds[i] - 0.5) * 0.18));
+          c = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+        } else {
+          c = rgb(lighten(catHex[catOf[i]].hex, 0.35));
+        }
+        colors[i * 3] = c[0];
+        colors[i * 3 + 1] = c[1];
+        colors[i * 3 + 2] = c[2];
       }
     };
 
@@ -208,8 +244,8 @@ export default function CarbonField({
       const bx = base[i * 2], by = base[i * 2 + 1];
       phases[i] = (Math.sqrt(bx * bx + by * by) / 0.72) * 0.85 + seeds[i] * 0.15;
     }
-    setColors(mode);
     rebuildTargets();
+    setColors(mode);
 
     let geometry, program;
     try {
@@ -227,6 +263,7 @@ export default function CarbonField({
         uAlpha: { value: alpha },
         uTime: { value: 0 },
         uPulse: { value: 0 },
+        uShimmer: { value: mode === 'emblem' ? 1 : 0 },
       },
       transparent: true, depthTest: false,
     });
@@ -286,6 +323,7 @@ export default function CarbonField({
       const { mode: m, focus: f, hex: hx, pulse: pl } = stateRef.current;
       const sig = m + '|' + (f || '') + '|' + hx;
       if (sig !== lastSig) { lastSig = sig; rebuildTargets(); setColors(m); geometry.attributes.color.needsUpdate = true; }
+      program.uniforms.uShimmer.value = m === 'emblem' ? 1 : 0;
 
       const spring = m === 'emblem' ? 4.2 : f ? 2.8 : 1.6;
       // Damping and the position step are per 60Hz frame, scaled by the
@@ -297,8 +335,9 @@ export default function CarbonField({
       const beat = pl && m !== 'emblem' && !f;
       program.uniforms.uTime.value = time;
       program.uniforms.uPulse.value = beat ? 1 : 0;
-      // The disc breathes with the ripple: a few percent, in step with it.
-      const breathe = beat ? 1 + 0.04 * Math.sin(time * 1.6) : 1;
+      // The hero's disc breathes with its ripple, a few percent; a formed
+      // emblem breathes too, a slow two-percent swell.
+      const breathe = beat ? 1 + 0.04 * Math.sin(time * 1.6) : m === 'emblem' ? 1 + Math.sin(time * 1.3) * 0.02 : 1;
       for (let i = 0; i < N; i++) {
         const ix = i * 2, iy = ix + 1;
         let ax = (target[ix] * breathe - pos[ix]) * spring;
@@ -371,7 +410,7 @@ export default function CarbonField({
 
 // Static dot-matrix emblem: the reduced-motion and no-WebGL face of a
 // character, and the badge used on the dashboard and in onboarding.
-export function EmblemDots({ stencil, hex, size = 120, className, label }) {
+export function EmblemDots({ stencil, hex, color2 = null, size = 120, className, label }) {
   const ref = useRef(null);
   useEffect(() => {
     const canvas = ref.current;
@@ -382,8 +421,8 @@ export function EmblemDots({ stencil, hex, size = 120, className, label }) {
     const ctx = canvas.getContext('2d');
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, size, size);
-    drawEmblemDots(ctx, stencil, { x: 0, y: 0, size, color: hex });
-  }, [stencil, hex, size]);
+    drawEmblemDots(ctx, stencil, { x: 0, y: 0, size, color: hex, color2 });
+  }, [stencil, hex, color2, size]);
   return (
     <canvas
       ref={ref}

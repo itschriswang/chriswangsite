@@ -1,5 +1,5 @@
-// Shared chrome for the footprint pages: the main dashboard at /footprint/
-// and the basis of preparation at /footprint/method/. `home` is the relative
+// Shared chrome for the footprint pages: the main page at /year-in-carbon/
+// and the basis of preparation at /year-in-carbon/method/. `home` is the relative
 // path back to the site root from wherever the page sits.
 
 import { useEffect, useState } from 'react';
@@ -26,7 +26,7 @@ export function FootprintNav({ home = '../' }) {
         <a href={home} className="nav-logo"><Wordmark /></a>
         <div id="fp-nav-links" className={`nav-links${menuOpen ? ' open' : ''}`}>
           {NAV_LINKS.map((l) => {
-            const self = l.href === 'footprint/';
+            const self = l.href === 'year-in-carbon/';
             // From the dashboard itself the footprint link stays in place;
             // from the method page it climbs back up to the dashboard.
             const href = self && home === '../' ? './' : home + l.href;

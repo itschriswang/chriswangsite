@@ -25,7 +25,7 @@ export const CARDS = [
   },
   {
     out: 'og-footprint.png',
-    headline: ["What's your", 'carbon footprint?'],
+    headline: ["What's your", 'year in carbon?'],
     chips: ['Flights', 'Driving', 'Home', 'Food', 'Freight', 'Stuff'],
     meshSeed: 20260722,
   },

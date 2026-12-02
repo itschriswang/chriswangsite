@@ -42,7 +42,7 @@ export function stencilPoints(stencil, n) {
 
 // Draw the stencil as a rounded dot matrix onto a 2D canvas context.
 // (x, y) is the top-left of a size x size box; the emblem centres in it.
-export function drawEmblemDots(ctx, stencil, { x, y, size, color, alpha = 1 }) {
+export function drawEmblemDots(ctx, stencil, { x, y, size, color, color2 = null, alpha = 1 }) {
   const rows = stencil.length;
   const cols = Math.max(...stencil.map((r) => r.length));
   const span = Math.max(rows, cols);
@@ -52,7 +52,16 @@ export function drawEmblemDots(ctx, stencil, { x, y, size, color, alpha = 1 }) {
   const oy = y + (size - rows * cell) / 2;
   ctx.save();
   ctx.globalAlpha = alpha;
-  ctx.fillStyle = color;
+  if (color2) {
+    // The emblem's two-colour blend, top left to bottom right, the same
+    // pairing the particle field uses.
+    const g = ctx.createLinearGradient(x, y, x + size, y + size);
+    g.addColorStop(0.15, color);
+    g.addColorStop(0.95, color2);
+    ctx.fillStyle = g;
+  } else {
+    ctx.fillStyle = color;
+  }
   stencil.forEach((row, ri) => {
     for (let ci = 0; ci < row.length; ci++) {
       if (row[ci] !== '#') continue;
@@ -72,3 +81,9 @@ export function lighten(hex, amount) {
   const r = mix((n >> 16) & 255), g = mix((n >> 8) & 255), b = mix(n & 255);
   return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
 }
+
+// Each character colour's partner for the emblem's blend: the next companion
+// round the scheme (lime to indigo, indigo to berry, berry to amber, amber
+// back to berry), so an emblem shimmers between two of the site's own colours.
+const PARTNER = { '#C1E043': '#8184F1', '#8184F1': '#E85398', '#E85398': '#F2B52E', '#F2B52E': '#E85398' };
+export const emblemPartner = (hex) => PARTNER[(hex || '').toUpperCase()] || hex;

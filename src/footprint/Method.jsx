@@ -1,4 +1,4 @@
-// The "how it works" page, on its own route (/footprint/method/). Rendered
+// The "how it works" page, on its own route (/year-in-carbon/method/). Rendered
 // from the live factor set the calculator prices from, so the tables can
 // never drift from the maths. Any change to the engine, factors, reduction
 // options or pathway model must land here in the same change (see CLAUDE.md).
