@@ -295,12 +295,6 @@ export const GATE = {
 // The track record's label and headline, and the eyebrow on the education entry.
 export const EXPERIENCE_INTRO = {
   title: 'Track record', titleAccent: 1, education: 'Education',
-  // The tree-ring figure beside the timeline (CareerRings.jsx, geometry from
-  // src/lib/careerRings.js). Drawn from the role dates below and nothing else;
-  // it carries no visible words, so this is its description for screen readers.
-  rings: {
-    label: 'Tree-ring cross-section of my career from {start} to today: one ring a year, with a band for each of {n} employers.',
-  },
 };
 
 export const EXPERIENCE = [
