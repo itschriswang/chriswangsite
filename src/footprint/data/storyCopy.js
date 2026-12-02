@@ -454,7 +454,7 @@ export const OB = {
     const build = (you, energy, flight) => [you, flight, rideshare, energy, diet, spend];
     return {
       AU: build(
-        { text: 'The average Australian sits near 22 tonnes of CO₂-e a year, more than three times the world average.', src: 'EDGAR / JRC 2025' },
+        { text: 'On the government\'s own count, Australia emits about 16 tonnes of CO₂-e a person each year, with every industry and the land sector in it.', src: 'DCCEEW National Greenhouse Gas Inventory, June 2026' },
         { text: 'The same home reads very differently by state: Tasmania\'s grid factor is under a third of Victoria\'s.', src: 'DCCEEW NGA Factors 2026' },
         { text: 'One Sydney to London economy return is about 4 tonnes with the high-altitude effect counted: more than a year of electricity for most whole households.', src: 'DESNZ / DEFRA 2026 factors' },
       ),
