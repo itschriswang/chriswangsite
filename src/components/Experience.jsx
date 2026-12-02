@@ -20,23 +20,32 @@ export default function Experience() {
     const marks = [...EXPERIENCE, EDUCATION];
     let railLen = 1;
 
-    // Paint the rail in hard bands from each node to the next, so every stretch
-    // is one employer's colour and no stretch blends two of them into a hue
-    // neither brand uses. The bands start at the nodes' real positions.
+    // Paint the rail so every node sits on its own employer's colour: each
+    // stretch holds that colour for the first part of the way to the next
+    // node, then blends into the next employer's colour, arriving at full
+    // strength exactly on the next node. The blend runs in OKLCH, which keeps
+    // it bright (green to red passes through gold, not brown); a browser that
+    // cannot interpolate in OKLCH keeps the plain sRGB blend set first.
+    const HOLD = 0.55;
     function paintRail() {
       const pcts = entries.map((en) => {
         const pt = parseFloat(getComputedStyle(en).paddingTop) || 0;
         const center = en.offsetTop + pt + 2;
         return Math.max(0, Math.min(100, (center / railLen) * 100));
       });
+      if (pcts.length !== marks.length) return;
       const stops = [];
       marks.forEach((m, i) => {
-        const from = i === 0 ? 0 : pcts[i];
-        const to = i + 1 < marks.length ? pcts[i + 1] : 100;
-        if (from === undefined || to === undefined) return;
-        stops.push(`var(--${m.clr}) ${from.toFixed(1)}%`, `var(--${m.clr}) ${to.toFixed(1)}%`);
+        const c = `var(--${m.clr})`;
+        const at = pcts[i];
+        if (i === 0) stops.push(`${c} 0%`);
+        stops.push(`${c} ${at.toFixed(1)}%`);
+        if (i + 1 < marks.length) stops.push(`${c} ${(at + (pcts[i + 1] - at) * HOLD).toFixed(1)}%`);
+        else stops.push(`${c} 100%`);
       });
-      if (stops.length) fill.style.background = `linear-gradient(180deg, ${stops.join(', ')})`;
+      const list = stops.join(', ');
+      fill.style.background = `linear-gradient(180deg, ${list})`;
+      fill.style.background = `linear-gradient(in oklch 180deg, ${list})`;
     }
 
     let tops = [];
@@ -81,7 +90,7 @@ export default function Experience() {
           <div className="exp-rail-fill" ref={fillRef} aria-hidden="true" />
 
           {EXPERIENCE.map((exp, ei) => (
-            <div className="exp-entry" key={exp.org} ref={(el) => (entryRefs.current[ei] = el)}>
+            <div className="exp-entry" key={exp.org} style={{ '--ec': 'var(--' + (exp.clr || 'matcha') + ')' }} ref={(el) => (entryRefs.current[ei] = el)}>
               <div className="exp-hd">
                 <div>
                   {exp.logo
@@ -105,7 +114,7 @@ export default function Experience() {
 
           {/* Education uses the same entry layout as the roles above so it reads
               as part of the same timeline, not an isolated card. */}
-          <div className="exp-entry exp-entry-edu" ref={(el) => (entryRefs.current[EXPERIENCE.length] = el)}>
+          <div className="exp-entry exp-entry-edu" style={{ '--ec': 'var(--' + (EDUCATION.clr || 'matcha') + ')' }} ref={(el) => (entryRefs.current[EXPERIENCE.length] = el)}>
             <div className="exp-hd">
               <div>
                 <div className="exp-eyebrow">{EXPERIENCE_INTRO.education}</div>

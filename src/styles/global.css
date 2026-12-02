@@ -955,18 +955,22 @@ section { position:relative; }
 .exp-timeline::before{ content:''; position:absolute; left:17px; top:4px; bottom:4px; width:2px; background:var(--rule-lt); }
 /* Painted by Experience.jsx in hard bands, one employer colour from each node
    to the next. The flat fill here only shows before that first paint. */
-.exp-rail-fill{ position:absolute; left:17px; top:4px; bottom:4px; width:2px; background:var(--subtle); transform-origin:top; }
+.exp-rail-fill{ position:absolute; left:16.5px; top:4px; bottom:4px; width:3px; border-radius:2px; background:var(--subtle); transform-origin:top; }
 .exp-node{ position:absolute; left:18px; transform:translateX(-50%); width:38px; height:38px; border-radius:50%; background:var(--bg); border:2px solid var(--rule-dk); display:flex; align-items:center; justify-content:center; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:8px; font-weight:700; letter-spacing:0.05em; color:var(--subtle); transition:border-color 0.45s var(--ease),color 0.45s var(--ease),transform 0.45s var(--ease); z-index:1; }
 .exp-node.lit{ border-color:var(--nclr); color:var(--nclr); }
 @media(max-width:699px){
   .exp-timeline{ padding-left:1.6rem; }
   .exp-timeline::before{ left:5px; }
-  .exp-rail-fill{ left:5px; }
+  .exp-rail-fill{ left:4.5px; }
   .exp-node{ left:6px; width:13px; height:13px; }
   .exp-node span{ display:none; }
 }
 .exp-entry{ padding:2.6rem 0; border-top:1px solid var(--rule-dk); position:relative; }
 .exp-entry:first-child{ border-top:none; padding-top:0; }
+/* Each entry's top rule starts in its employer's colour and fades into the
+   plain hairline, so the rule answers the node beside it. */
+.exp-entry:not(:first-child){ border-top-color:transparent; }
+.exp-entry:not(:first-child)::before{ content:''; position:absolute; left:0; right:0; top:-1px; height:2px; background:linear-gradient(90deg, var(--ec,var(--matcha)) 0%, color-mix(in oklch, var(--ec,var(--matcha)) 35%, var(--rule-dk)) 40%, var(--rule-dk) 100%); }
 .exp-entry::after{ content:''; position:absolute; left:0; bottom:0; right:0; height:1px; background:var(--matcha); opacity:0; transition:opacity 0.4s; }
 .exp-entry:hover::after{ opacity:0.45; }
 .exp-hd{ display:grid; gap:1rem; }
@@ -1415,7 +1419,10 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
 .pipeline{ gap:0; border-top:1px solid var(--rule-dk); }
 .pipe-row{ border:0; border-bottom:1px solid var(--rule-dk); border-radius:0; background:transparent; }
 .pipe-step{ background:transparent; padding:1.05rem 0.25rem; }
-.pipe-n{ background:none !important; padding:0 !important; min-width:2ch; font-size:0.8125rem; }
+/* The stage numbers are the one bright moment in the list: each sits on a
+   full-strength chip of its stage colour, dark figures on top (4.5:1 or
+   better on every one), so the five stages read as a set at a glance. */
+.pipe-n{ font-family:var(--sans); font-size:0.875rem; font-weight:700; letter-spacing:0; color:var(--night); background:var(--pc,var(--lime)); border-radius:var(--r-sm); padding:0.3rem 0.5rem; min-width:2.5rem; text-align:center; font-variant-numeric:tabular-nums; }
 .pipe-panel-inner{ background:transparent; padding:0.25rem 0.25rem 1.6rem; }
 .bio-text, .pipe-sub, .pipe-desc, .pipe-ex-body, .tool-sub, .tools-lead-p, .tools-rule-body, .hero-prop,
 .tool-what, .tool-proves, .scn-step-sub, .sector-desc, .basis-text, .panel-intro, .wn-para, .wi-sub,
@@ -1437,13 +1444,15 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
    ============================================================================ */
 .scn-readout{ display:none; }
 @media (max-width:1023px){
-  /* The result travels with the levers: a sticky line at the foot of the
-     controls, so each tap shows what it changed without scrolling away. */
+  /* The result travels with the levers: a sticky line pinned under the nav,
+     so each tap shows what it changed without scrolling away. It pins to the
+     top, not the foot: iOS Safari's floating toolbar sits over the bottom of
+     the viewport and left a bottom-pinned line covering the lever buttons. */
   .scn-readout{
     display:flex; justify-content:space-between; gap:1rem;
-    position:sticky; bottom:0; z-index:3; margin-top:1rem;
-    background:var(--bg); border-top:1px solid var(--rule-dk);
-    padding:0.7rem 0 calc(0.7rem + env(safe-area-inset-bottom));
+    position:sticky; top:var(--nav-h); z-index:3;
+    margin:1rem calc(-1 * var(--gut)) 0; padding:0.6rem var(--gut);
+    background:var(--bg); border-bottom:1px solid var(--rule-dk);
   }
   .scn-readout-item{ display:flex; flex-direction:column; gap:0.1rem; min-width:0; }
   .scn-readout-l{ font-size:0.8125rem; color:var(--mid); }
@@ -1455,18 +1464,9 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
   #bio, #scenario, #tools{ padding:3.5rem 0; }
   #experience{ padding:3.5rem 0 4rem; }
 
-  /* Profiles: one row that scrolls sideways, not a grid with an orphan. */
-  .seg-profiles{
-    display:flex; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none;
-    gap:0.4rem; padding:0; background:none; border:0; border-radius:0;
-    margin-inline:calc(-1 * var(--gut)); padding-inline:var(--gut);
-  }
-  .seg-profiles::-webkit-scrollbar{ display:none; }
-  .seg-profiles .seg-btn{
-    flex:0 0 auto; width:auto; white-space:nowrap; scroll-snap-align:start;
-    font-size:0.875rem; padding:0.6rem 0.95rem; border:1px solid var(--rule-dk); background:var(--white);
-  }
-  .seg-profiles .seg-btn:last-child:nth-child(odd){ grid-column:auto; }
+  /* Profiles: a two-column grid that wraps, so every profile is on screen.
+     A sideways-scrolling row hid three of the five past the edge. */
+  .seg-profiles .seg-btn{ font-size:0.875rem; padding:0.6rem 0.6rem; }
 
   /* Each lever's options on one row. */
   .seg-sm{ grid-template-columns:repeat(calc(var(--seg-alt, 2) + 1), minmax(0,1fr)); }
@@ -1508,10 +1508,11 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
    ============================================================================ */
 /* Every title is IBM Plex Sans bold. Matching on the element outranks each
    page's own headline rule, which still carries the tight tracking and
-   line-height written for the retired display face. .display also marks the
+   line-height written for the retired display face (so the h1 titles on the
+   footprint, method and work pages are opened up here too). .display also marks the
    big figures on the Year in Carbon page, so the heading rule is matched on
    h1 to h3, not on the class alone. */
-:is(h1,h2,h3).display{ line-height:1.04; letter-spacing:-0.018em; }
+:is(h1,h2,h3).display{ line-height:1.05; }
 
 /* CW Chisel, my own lettering, sets one thing: my name. The hero, the nav and
    the footer show it at three sizes from one fitted file (fonts.css), whose
