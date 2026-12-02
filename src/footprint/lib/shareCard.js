@@ -381,7 +381,7 @@ export async function renderShare(format, kind, data, linkedIn) {
 
 // ---------------------------------------------------------------------------
 // The spread: a 4:3 post (1200 x 900, drawn at 2x) with up to three of the
-// visitor's cards dealt under a headline, the total on top, for LinkedIn or anywhere a
+// visitor's cards dealt beside a headline, the total on top, for LinkedIn or anywhere a
 // single image works better than a story. 4:3 rather than 1.91:1 because the
 // feed shows it larger on a phone, so the cards' numbers stay readable. The
 // cards are the same 4:5 cards the share sheet draws, so a spread never says
@@ -412,89 +412,102 @@ export async function drawSpread(picks, meta) {
   band(ctx, 160, 1800, 1100, 320, -0.28, '#D0F055', 0.4);
   band(ctx, 2250, 1820, 800, 240, -0.1, '#E85398', 0.3);
 
-  const x = 128;
-  const xr = PW - 128;
+  // Left: the badge, the headline, what the tool is, where to find it.
+  const x = 120;
+  const colW = 860;
   ctx.textBaseline = 'alphabetic';
 
-  // The badge.
+  // The headline the visitor picked (lib/spreadCopy.js lists the ones true
+  // for their year), wrapped word by word, its second half in lime. A long
+  // one shrinks until it fits in four lines.
+  const head = meta.headline || ['My carbon footprint,', 'wrapped'];
+  const words = [
+    ...String(head[0]).split(' ').filter(Boolean).map((t) => ({ t, c: INK })),
+    ...String(head[1]).split(' ').filter(Boolean).map((t) => ({ t, c: LIME })),
+  ];
+  let px = 128;
+  let lines;
+  for (;;) {
+    ctx.font = `400 ${px}px ${WIDE}`;
+    const space = ctx.measureText(' ').width;
+    lines = [[]];
+    let lw = 0;
+    for (const w of words) {
+      const ww = ctx.measureText(w.t).width;
+      const cur = lines[lines.length - 1];
+      if (cur.length && lw + space + ww > colW) { lines.push([w]); lw = ww; }
+      else { cur.push(w); lw += (cur.length > 1 ? space : 0) + ww; }
+    }
+    const widest = Math.max(...lines.map((l) => l.reduce((n, w, i) => n + ctx.measureText(w.t).width + (i ? space : 0), 0)));
+    if ((lines.length <= 4 && widest <= colW) || px <= 72) break;
+    px -= 6;
+  }
+  const lineH = Math.round(px * 1.0);
+  ctx.font = `400 46px ${SANS}`;
+  const subLines = (() => {
+    const out = [''];
+    for (const w of S.line.split(' ')) {
+      const probe = out[out.length - 1] ? out[out.length - 1] + ' ' + w : w;
+      if (ctx.measureText(probe).width > colW - 20 && out[out.length - 1]) out.push(w);
+      else out[out.length - 1] = probe;
+    }
+    return out.length;
+  })();
+  // The block's height, so it sits centred down the left side.
+  const blockH = 72 + 56 + lines.length * lineH + 60 + subLines * 70 + 84 + 74;
+  let y = Math.round((PH - blockH) / 2);
+
   ctx.font = `400 32px ${WIDE}`;
   const tag = fill(S.tag, { fy: meta.fy }).toUpperCase();
   const tw = ctx.measureText(tag).width;
   ctx.fillStyle = LIME;
-  roundRectPath(ctx, x, 104, tw + 48, 72, 10);
+  roundRectPath(ctx, x, y, tw + 48, 72, 10);
   ctx.fill();
   ctx.fillStyle = BG;
-  ctx.fillText(tag, x + 24, 152);
+  ctx.fillText(tag, x + 24, y + 48);
+  y += 72 + 56;
 
-  // The headline the visitor picked (lib/spreadCopy.js lists the ones true
-  // for their year), on one line, its second half in lime. A long one (a
-  // name, a long status) shrinks to fit, and only breaks onto two lines when
-  // shrinking would make it smaller than the cards' own type.
-  const head = meta.headline || ['My carbon footprint,', 'wrapped'];
-  const maxW = xr - x;
-  let px = 116;
-  const widths = () => {
-    ctx.font = `400 ${px}px ${WIDE}`;
-    return [ctx.measureText(head[0] + ' ').width, ctx.measureText(head[1]).width];
-  };
-  let [w0, w1] = widths();
-  while (px > 84 && w0 + w1 > maxW) { px -= 4; [w0, w1] = widths(); }
-  let y = 214 + Math.round(px * 0.82);
-  if (w0 + w1 <= maxW) {
-    ctx.fillStyle = INK;
-    ctx.fillText(head[0], x, y);
-    ctx.fillStyle = LIME;
-    ctx.fillText(head[1], x + w0, y);
-  } else {
-    ctx.fillStyle = INK;
-    fitText(ctx, head[0], x, y, maxW, 400, WIDE, px, 60);
-    y += Math.round(px * 1.04);
-    ctx.fillStyle = LIME;
-    fitText(ctx, head[1], x, y, maxW, 400, WIDE, px, 60);
-  }
+  ctx.font = `400 ${px}px ${WIDE}`;
+  const space = ctx.measureText(' ').width;
+  lines.forEach((l) => {
+    y += lineH;
+    let lx = x;
+    l.forEach((w) => {
+      ctx.fillStyle = w.c;
+      ctx.fillText(w.t, lx, y - Math.round(px * 0.16));
+      lx += ctx.measureText(w.t).width + space;
+    });
+  });
 
-  // Under it: what the tool is on the left, where to find it on the right.
-  const rowY = y + 104;
-  ctx.font = `600 50px ${SANS}`;
-  const urlW = ctx.measureText(SHARE_ST.site).width;
-  ctx.textAlign = 'right';
-  ctx.fillStyle = LIME;
-  ctx.font = `600 46px ${SANS}`;
-  ctx.fillText(S.cta, xr, rowY);
-  ctx.fillStyle = INK;
-  ctx.font = `600 50px ${SANS}`;
-  ctx.fillText(SHARE_ST.site, xr, rowY + 64);
-  ctx.textAlign = 'left';
   ctx.fillStyle = '#C2CAB6';
   ctx.font = `400 46px ${SANS}`;
-  const subEnd = wrapText(ctx, S.line, x, rowY, Math.min(1120, maxW - urlW - 80), 64);
-  const top = Math.max(subEnd, rowY + 64) + 70;
+  y = wrapText(ctx, S.line, x, y + 60 + 46, colW - 20, 70);
+  ctx.fillStyle = LIME;
+  ctx.font = `600 46px ${SANS}`;
+  ctx.fillText(S.cta, x, y + 120);
+  ctx.fillStyle = INK;
+  ctx.font = `600 50px ${SANS}`;
+  ctx.fillText(SHARE_ST.site, x, y + 194);
 
-  // The cards, dealt like a hand: the total in the middle, largest and on
-  // top, because it is the number that matters; the others tilt out from
-  // behind it.
+  // Right: the cards, dealt like a hand. The total leads on the left, on
+  // top of the others, because it is the number that matters; the last card
+  // runs off the edge.
   const n = cards.length;
   if (n) {
     const ti = picks.findIndex((p) => p.kind === 'total');
     const front = ti >= 0 ? ti : 0;
     const rest = cards.map((c, i) => i).filter((i) => i !== front);
-    const room = PH - top;
-    const bigW = Math.min(860, (room - 40) * (W / H));
-    const sideW = bigW * 0.84;
-    // The side cards tuck under the front one by a sliver only, so their own
-    // headline figures stay whole.
-    const dx = bigW / 2 + sideW / 2 - 30;
-    // Slots by position: centre front, then left, then right.
+    const cw = 600;
+    const ch = cw * (H / W);
+    // Painted back to front: the last card, then the middle one over it,
+    // then the total over both, so each only loses a sliver of its edge.
     const slots = n === 1
-      ? [{ i: front, dx: 0, rot: 0, big: true }]
+      ? [{ i: front, cx: 1640, cy: PH / 2, rot: -3 }]
       : n === 2
-        ? [{ i: rest[0], dx: -dx / 2 - 20, rot: -5, big: false }, { i: front, dx: dx / 2 + 20, rot: 0, big: true }]
-        : [{ i: rest[0], dx: -dx, rot: -5, big: false }, { i: rest[1], dx, rot: 5, big: false }, { i: front, dx: 0, rot: 0, big: true }];
-    slots.forEach(({ i, dx, rot, big }) => {
-      const cw = big ? bigW : sideW;
-      const ch = cw * (H / W);
-      const cx = PW / 2 + dx;
-      const cy = top + (big ? 20 : 90) + ch / 2;
+        ? [{ i: rest[0], cx: 1850, cy: PH / 2 - 60, rot: 2 }, { i: front, cx: 1340, cy: PH / 2, rot: -5 }]
+        : [{ i: rest[1], cx: 2250, cy: PH / 2 + 10, rot: 5 }, { i: rest[0], cx: 1760, cy: PH / 2 - 90, rot: -1 }, { i: front, cx: 1270, cy: PH / 2 + 10, rot: -5 }];
+    slots.forEach(({ i, cx, cy, rot }) => {
+      const lead = i === front;
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate((rot * Math.PI) / 180);
@@ -503,9 +516,19 @@ export async function drawSpread(picks, meta) {
       ctx.clip();
       ctx.drawImage(cards[i], -cw / 2, -ch / 2, cw, ch);
       ctx.restore();
+      // Rim light rather than an outline: bright where it catches the top
+      // left corner, gone down the long sides, a faint return bottom right.
+      const rim = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2);
+      const a = lead ? 1 : 0.7;
+      rim.addColorStop(0, `rgba(255,255,255,${0.4 * a})`);
+      rim.addColorStop(0.09, `rgba(255,255,255,${0.08 * a})`);
+      rim.addColorStop(0.22, 'rgba(255,255,255,0)');
+      rim.addColorStop(0.72, 'rgba(255,255,255,0)');
+      rim.addColorStop(0.88, `rgba(255,255,255,${0.04 * a})`);
+      rim.addColorStop(1, `rgba(255,255,255,${0.16 * a})`);
       roundRectPath(ctx, -cw / 2, -ch / 2, cw, ch, 28);
-      ctx.strokeStyle = big ? 'rgba(244,246,238,0.5)' : 'rgba(244,246,238,0.22)';
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = rim;
+      ctx.lineWidth = 2.5;
       ctx.stroke();
       ctx.restore();
     });

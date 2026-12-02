@@ -344,7 +344,7 @@ export const SHARE_ST = {
       linkedin: 'Landscape banner sized for the LinkedIn feed',
     },
   },
-  // The spread: up to three cards dealt under a headline, the total on top, as one
+  // The spread: up to three cards dealt beside a headline, the total on top, as one
   // 4:3 image for LinkedIn or anywhere a single post works better.
   spread: {
     open: 'Make a landscape post',
@@ -403,8 +403,8 @@ export const CHARACTER_ST = {
   },
   // The verdict's bridge to action. {label} is the biggest category.
   hook: {
-    example: 'The {label} line is the biggest lever.',
-    own: 'Your biggest lever is the {label} line.',
+    example: 'Want it lower? Start with {label}.',
+    own: 'Want it lower? Start with {label}.',
   },
 };
 
