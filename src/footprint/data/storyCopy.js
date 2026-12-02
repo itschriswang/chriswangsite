@@ -354,9 +354,10 @@ export const SHARE_ST = {
     limit: 'Three at most. Take one out to add another.',
     previewAlt: 'Preview of the landscape post',
     note: '1200 × 900 · LinkedIn and X',
-    // Under the headline: what the tool is, and where to find it.
-    line: 'A three-minute guided audit of your carbon emissions, from flights to food.',
-    cta: 'Work out yours at',
+    // Under the headline: what the tool is, and where to find it, in the
+    // sharer's voice like the headline.
+    line: 'A three-minute guided audit of my carbon emissions, from flights to food.',
+    cta: 'I worked out mine at',
     tag: '{fy} Carbon Wrapped',
     pickLabelHead: 'Headline',
     // The headline on the image, picked by the visitor from the ones true
