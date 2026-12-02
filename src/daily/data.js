@@ -303,7 +303,7 @@ export const GUESS_POOL = [
     id: 'lpg-litre', item: 'A litre of BBQ gas', short: 'One litre of LPG',
     kg: lpgLitreKg, unit: 'One litre of bottled LPG burned, scope 1 plus scope 3',
     source: SITE.other, estimate: false,
-    note: 'About 1.65 kg a litre. A 9 kg patio bottle holds roughly 17 litres, so a full swap-and-go bottle is around 28 kg once it is all burned. Fossil gas, small but not nothing.',
+    note: 'About 2.1 kg a litre. A 9 kg patio bottle holds roughly 17 litres, so a full swap-and-go bottle is around 35 kg once it is all burned. Fossil gas, small but not nothing.',
   },
 ];
 

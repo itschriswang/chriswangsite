@@ -178,7 +178,7 @@ export const ABATEMENT_OPTIONS = [
     action: 'Sea shipping for overseas orders',
     detail: 'Moving overseas orders to consolidated sea freight cuts the international parcel factor by about 90 percent. The parcel arrives three weeks later and the planet does not notice the difference in your cupboard.',
     effort: 'low',
-    source: 'DEFRA modal factors: deep-sea container at roughly one seventieth of long-haul air freight per tonne-km; shipping fee difference typically saves money.',
+    source: 'DEFRA modal factors: deep-sea container at under a fiftieth of long-haul air freight per tonne-km; shipping fee difference typically saves money.',
     applicable: (st) => st.freightAirT > 0.005,
     apply: (st, p) => { st.seaShift = Math.max(st.seaShift || 0, 0.9 * p); },
     cost: () => -50,

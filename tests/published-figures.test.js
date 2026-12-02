@@ -12,7 +12,10 @@ import assert from 'node:assert/strict';
 
 import {
   ELECTRICITY, ROAD_MODES, US_GRID_SPREAD, PT_MODE_RATIO,
+  FLIGHT_FACTORS, FLIGHT_RF_RATIO, FLIGHT_RF_MULTIPLIER, FREIGHT_MODES, FREIGHT_SOURCE,
+  UPSTREAM_OMITTED, upstreamShare,
 } from '../src/footprint/data/factors';
+import { INTL_ORDER } from '../src/footprint/lib/survey';
 import { ONBOARD, METHOD, PLAN, ENERGY_PRESETS, listOf } from '../src/footprint/data/copy';
 import { GRID_ST, NEEDLE } from '../src/footprint/data/storyCopy';
 import { gridSwapFor, modeSwapFor, GRID_SWAP_MIN_SWING_T } from '../src/footprint/lib/swaps';
@@ -224,6 +227,69 @@ test('kilometres outside the reporting window are not in the mode line', () => {
     { category: 'road', date: '2024-06-30', period_months: 12, meta: { mode: 'bus', km: 9000 } },
   ], settings());
   assert.equal(modeSwapFor(p).km, 1000);
+});
+
+// ---------------------------------------------------------------------------
+// The altitude effect on flights
+// ---------------------------------------------------------------------------
+
+test('the 1.7 times the method states is the ratio every flight row carries', () => {
+  // Every band and cabin, not only economy: the copy says "in every distance band and cabin".
+  for (const [band, row] of Object.entries(FLIGHT_FACTORS)) {
+    for (const cabin of Object.keys(row.withRF)) {
+      const r = row.withRF[cabin] / row.withoutRF[cabin];
+      assert.ok(r >= FLIGHT_RF_RATIO.low - 1e-12 && r <= FLIGHT_RF_RATIO.high + 1e-12, `${band} ${cabin}`);
+    }
+  }
+  const one = (v) => v.toFixed(1);
+  const two = (v) => v.toFixed(2);
+  assert.equal(one(FLIGHT_RF_RATIO.low), one(FLIGHT_RF_RATIO.high), 'one figure to one decimal across the table');
+  assert.equal(two(FLIGHT_RF_RATIO.low), two(FLIGHT_RF_RATIO.high), 'and to two');
+
+  const text = paras(METHOD.quality);
+  assert.match(text, new RegExp(`about ${one(FLIGHT_RF_RATIO.low)} times the figure without it`));
+  assert.match(text, new RegExp(`differ by about ${two(FLIGHT_RF_RATIO.low)} times`));
+  assert.match(text, new RegExp(`The uplift DEFRA applies is ${FLIGHT_RF_MULTIPLIER}`));
+  assert.doesNotMatch(text, /a little higher/, 'the old understatement is gone');
+});
+
+// ---------------------------------------------------------------------------
+// The upstream boundary
+// ---------------------------------------------------------------------------
+
+test('the well-to-tank shares the boundary quotes are the ones the cells carry', () => {
+  const pct = (v) => Math.round(v * 100);
+  const flight = Object.values(UPSTREAM_OMITTED.flight).map(upstreamShare);
+  const ground = [UPSTREAM_OMITTED.rail, UPSTREAM_OMITTED.bus].map(upstreamShare);
+  const text = paras(METHOD.boundary);
+  assert.match(text, new RegExp(`about ${pct(Math.min(...flight))} to ${pct(Math.max(...flight))} per cent on an economy flight`));
+  assert.match(text, new RegExp(`about ${pct(Math.min(...ground))} to ${pct(Math.max(...ground))} per cent on a train or bus kilometre`));
+
+  // The priced side of each share is the factor the engine actually uses.
+  assert.equal(UPSTREAM_OMITTED.flight.longIntl.priced, FLIGHT_FACTORS.longIntl.withRF.economy);
+  assert.equal(UPSTREAM_OMITTED.freightAir.priced, FREIGHT_MODES.air.perTonneKm);
+  assert.equal(UPSTREAM_OMITTED.bus.priced, ROAD_MODES.bus.perKm);
+});
+
+test('the method and the freight note tell one story about edition and boundary', () => {
+  // The freight note once claimed its tank-to-wheel boundary matched the rest
+  // of the table, and the exclusions once called the Australian factors 2025
+  // mirror values after they had been read from the 2026 workbook.
+  assert.doesNotMatch(FREIGHT_SOURCE.detail, /matching how the rest of this table/);
+  const exclusions = METHOD.exclusions.groups.flatMap((g) => g.items).join(' ');
+  assert.doesNotMatch(exclusions, /NGA Factors 2025/);
+  assert.match(paras(METHOD.sources), /National Greenhouse Accounts Factors 2026/);
+});
+
+// ---------------------------------------------------------------------------
+// The overseas-order assumption
+// ---------------------------------------------------------------------------
+
+test('the per-order figure the method quotes is the one the survey prices', () => {
+  const perOrderKg = (INTL_ORDER.kg / 1000) * INTL_ORDER.km * FREIGHT_MODES.air.perTonneKm;
+  const text = paras(METHOD.quality);
+  assert.match(text, new RegExp(`priced as ${INTL_ORDER.kg} kg flown ${INTL_ORDER.km.toLocaleString('en-AU')} km`));
+  assert.match(text, new RegExp(`about ${Math.round(perOrderKg)} kg an order`));
 });
 
 // ---------------------------------------------------------------------------

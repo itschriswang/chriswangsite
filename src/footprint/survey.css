@@ -1,0 +1,161 @@
+/* The survey, in the reveal's clothes. The guided audit opens straight out of
+   the story, so it wears the same look: the --night ground, a colour wash
+   that changes with every step, questions set in the wide face, white pill
+   buttons and the segmented progress bar. The form styles themselves live in
+   footprint.css and read the site tokens, so most of this file re-points
+   those tokens for the dark ground rather than restyling each control. */
+
+.ob-scrim.ob-dark {
+  --hd: var(--st-lime);
+  --g1: var(--lime-bright); --g2: var(--indigo); --g3: var(--amber);
+  /* The tokens the form styles read, re-pointed for the dark ground. */
+  --bg: var(--night);
+  --white: rgba(244, 246, 238, 0.06);
+  --slate: #F4F6EE;
+  --mid: #AEB8A7;
+  --fp-ink-2: #B9C2B2;
+  --rule-dk: rgba(244, 246, 238, 0.22);
+  --rule-lt: rgba(244, 246, 238, 0.12);
+  --accent-ink: var(--hd);
+  --matcha: var(--hd);
+  --berry-ink: #FF9CC8;
+  --amber-ink: #F7CC5E;
+  --rng-trackbg: rgba(244, 246, 238, 0.2);
+  --rng-fill: var(--hd);
+  background: var(--night);
+  color: #F4F6EE;
+  /* Native controls (number spinners, select menus) draw dark too. */
+  color-scheme: dark;
+}
+.ob-scrim.ob-dark[data-tone="indigo"] { --hd: var(--st-peri); --g1: var(--indigo); --g2: var(--berry); --g3: var(--lime-bright); }
+.ob-scrim.ob-dark[data-tone="berry"] { --hd: var(--st-pink); --g1: var(--berry); --g2: var(--indigo); --g3: var(--amber); }
+.ob-scrim.ob-dark[data-tone="amber"] { --hd: var(--st-gold); --g1: var(--amber); --g2: var(--berry); --g3: var(--lime-bright); }
+.ob-scrim.ob-dark[data-tone="mix"] { --hd: var(--st-lime); --g1: var(--lime-bright); --g2: var(--indigo); --g3: var(--berry); }
+
+/* The wash sits behind everything; the three bands ease to the new colours
+   as the step changes. */
+.ob-dark .st-glow i { transition: background 0.6s var(--ease); }
+.ob-dark > :not(.st-glow) { position: relative; z-index: 1; }
+.ob-dark .ob-swarm { position: fixed; z-index: 2; }
+
+/* ---- Head: title, the segmented bar, close ---- */
+.ob-dark .ob-head { border-bottom: none; }
+.ob-dark .ob-title { font-family: var(--st-wide); font-size: 0.95rem; font-weight: 400; color: #F4F6EE; }
+.ob-dark .ob-seg { width: 34px; height: 3px; background: rgba(244, 246, 238, 0.22); }
+.ob-dark .ob-seg.done { background: rgba(244, 246, 238, 0.9); }
+.ob-dark .ob-seg.on { background: var(--hd); transform: scaleY(1.6); transition: background 0.3s var(--ease), transform 0.3s var(--ease); }
+.ob-dark .ob-stepname { color: var(--mid); }
+.ob-dark .ob-close { color: #F4F6EE; border-color: rgba(244, 246, 238, 0.3); background: rgba(18, 18, 14, 0.5); }
+
+/* ---- The question ---- */
+.ob-dark .ob-pane h3 {
+  font-family: var(--st-wide); font-weight: 400; letter-spacing: -0.01em;
+  font-size: clamp(1.7rem, 1.1rem + 2.6vw, 2.8rem); line-height: 1.06;
+  color: #F4F6EE; text-wrap: balance;
+}
+.ob-dark .ob-pane > div > p { color: var(--mid); font-size: 1rem; }
+.ob-dark .ob-intro { color: var(--mid); }
+.ob-dark .ob-label, .ob-dark .ob-fl-field > span { color: #F4F6EE; font-size: 0.875rem; }
+
+/* ---- Choices: chips and the path chooser ---- */
+.ob-dark .ob-chip {
+  border-radius: 999px; background: rgba(18, 18, 14, 0.45); border-color: rgba(244, 246, 238, 0.28);
+  padding: 0.6rem 1.05rem;
+}
+.ob-dark .ob-chip.on { background: var(--hd); border-color: var(--hd); color: var(--night); }
+.ob-dark .ob-chip.on em { color: rgba(18, 18, 14, 0.7); }
+@media (hover:hover) and (pointer:fine) { .ob-dark .ob-chip:hover { border-color: var(--hd); } }
+.ob-dark .ob-chip:active { transform: scale(0.96); }
+.ob-dark .ob-choice {
+  border-radius: 14px; background: rgba(18, 18, 14, 0.5); border-color: rgba(244, 246, 238, 0.24);
+  padding: 1.3rem 1.3rem 1.2rem;
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease), background 0.2s var(--ease);
+}
+.ob-dark .ob-choice strong { font-family: var(--st-wide); font-weight: 400; font-size: 1.25rem; color: var(--hd); }
+.ob-dark .ob-choice span { color: var(--mid); }
+@media (hover:hover) and (pointer:fine) { .ob-dark .ob-choice:hover { border-color: var(--hd); transform: translateY(-3px); } }
+.ob-dark .ob-seg2 { border-color: rgba(244, 246, 238, 0.28); border-radius: 999px; overflow: hidden; }
+.ob-dark .ob-seg2-btn.on { background: var(--hd); color: var(--night); }
+
+/* ---- Fields: steppers, inputs, cards ---- */
+.ob-dark .ob-stepper button { background: rgba(244, 246, 238, 0.08); }
+@media (hover:hover) and (pointer:fine) { .ob-dark .ob-stepper button:hover { border-color: var(--hd); color: var(--hd); } }
+.ob-dark select, .ob-dark input[type="search"], .ob-dark input[list] {
+  color: #F4F6EE; background-color: rgba(18, 18, 14, 0.55); border-color: rgba(244, 246, 238, 0.28);
+}
+.ob-dark .ob-value-input { background: transparent; }
+.ob-dark .ob-stepper input, .ob-dark .ob-value-input { font-family: var(--st-wide); font-weight: 400; color: var(--hd); }
+.ob-dark .ob-range .rng-input::-webkit-slider-thumb { background: var(--hd); border-color: var(--night); }
+.ob-dark .ob-range .rng-input::-moz-range-thumb { background: var(--hd); border-color: var(--night); }
+.ob-dark select option { color: #F4F6EE; background: var(--night); }
+.ob-dark .ob-fcard, .ob-dark .ob-subgroup, .ob-dark .ob-homecard { border-radius: 14px; background: rgba(18, 18, 14, 0.5); }
+
+/* The one sourced fact per step: a card in the step's colour. */
+.ob-dark .ob-fact {
+  background: color-mix(in oklch, var(--hd) 10%, rgba(18, 18, 14, 0.6));
+  border: 1px solid color-mix(in oklch, var(--hd) 45%, transparent);
+  border-radius: 14px;
+}
+.ob-dark .ob-fact-k { color: var(--hd); }
+.ob-dark .ob-fact p { color: #F4F6EE; }
+.ob-dark .ob-fact-src { color: var(--mid); }
+
+/* ---- One button shape, one selector shape ----
+   Everything you press in the survey is a fully rounded pill, as in the
+   reveal: white for the way forward, an outline for everything else. The
+   native selects get the same pill with a drawn chevron, in place of the
+   browser's own box. */
+.ob-dark .btn, .ob-dark .fp-linkbtn, .ob-dark .ob-remove {
+  border-radius: 999px; padding: 0.7rem 1.2rem; font-family: var(--sans); font-weight: 700;
+  font-size: 0.875rem; letter-spacing: 0; text-decoration: none;
+}
+.ob-dark .btn-primary { background: #F4F6EE; border: 1px solid #F4F6EE; color: var(--night); }
+.ob-dark .btn-secondary, .ob-dark .fp-linkbtn, .ob-dark .ob-remove {
+  background: transparent; color: #F4F6EE; border: 1px solid rgba(244, 246, 238, 0.35);
+}
+@media (hover:hover) and (pointer:fine) {
+  .ob-dark .btn-secondary:hover, .ob-dark .fp-linkbtn:hover { border-color: var(--hd); color: var(--hd); }
+}
+.ob-dark select {
+  -webkit-appearance: none; appearance: none;
+  border-radius: 999px; padding: 0.55rem 2.3rem 0.55rem 1rem;
+  font-family: var(--sans); font-weight: 600; color: #F4F6EE;
+  background-color: rgba(18, 18, 14, 0.55);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5l4.5 4.5 4.5-4.5' fill='none' stroke='%23F4F6EE' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 1rem center; background-size: 12px 8px;
+  border: 1px solid rgba(244, 246, 238, 0.28); cursor: pointer;
+  transition: border-color 0.2s var(--ease);
+}
+@media (hover:hover) and (pointer:fine) { .ob-dark select:hover { border-color: var(--hd); } }
+.ob-dark select:focus-visible { outline: 2px solid var(--hd); outline-offset: 2px; }
+
+/* ---- Foot: back, and the white pill forward ---- */
+.ob-dark .ob-foot {
+  border-top: none; background: linear-gradient(to top, rgba(18, 18, 14, 0.92), rgba(18, 18, 14, 0));
+}
+.ob-dark .ob-foot-status-t { color: #F4F6EE; }
+.ob-dark .ob-foot-note { border-left-color: rgba(244, 246, 238, 0.22); }
+.ob-dark .ob-foot .btn-primary, .ob-dark .ob-done-ctas .btn-primary {
+  background: #F4F6EE; border-color: #F4F6EE; color: var(--night);
+  border-radius: 999px; padding: 0.75rem 1.35rem; font-weight: 700;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+@media (hover:hover) and (pointer:fine) {
+  .ob-dark .ob-foot .btn-primary:hover, .ob-dark .ob-done-ctas .btn-primary:hover { background: var(--hd); border-color: var(--hd); }
+}
+.ob-dark .btn-primary:active { transform: scale(0.97); }
+
+/* ---- The carbon gathering in the corner: dots, because dots are carbon ---- */
+.ob-dark .ob-swarm-dots i { background: var(--hd); opacity: 0.9; transition: background 0.4s var(--ease); }
+.ob-dark .ob-swarm-l { color: var(--mid); }
+
+/* ---- The last screen ---- */
+.ob-dark .ob-done-ready { color: var(--hd); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-dark .st-glow i, .ob-dark .ob-choice, .ob-dark .ob-seg.on { transition: none; }
+}
+
+/* The small card actions (duplicate, remove a flight or a stop) keep the
+   pill, at a smaller size. */
+.ob-dark .ob-remove { padding: 0.4rem 0.85rem; font-size: 0.8125rem; color: #FF9CC8; }

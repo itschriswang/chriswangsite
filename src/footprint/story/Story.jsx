@@ -2,38 +2,20 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { prefersReducedMotion } from '../../utils/media';
 import { CATEGORIES, categoryById, countryOf } from '../data/factors';
 import { gridSwapFor, modeSwapFor } from '../lib/swaps';
-import { tripShare, commitmentSplit } from '../lib/decisions';
+import { tripShare } from '../lib/decisions';
 import { aggregate } from '../lib/engine';
 import { forecastText } from '../lib/survey';
 import { buildSeedProfile } from '../data/seedProfile';
 import { BENCHMARKS, homeAverageFor } from '../data/benchmarks';
-import {
-  CHROME, CHAPTERS, CATEGORY_QUIPS, BENCH_ST,
-  YEAR, GUESS, LOCKIN, EQUIV_ST, TRIPS_ST, MONTHS_ST, CHARACTER_ST, GRID_ST, NEEDLE, OUTRO,
-} from '../data/storyCopy';
+import { CHROME, CHAPTERS, CATEGORY_QUIPS, BENCH_ST, GUESS, LOCKIN, FORECAST_NOTE, fill } from '../data/storyCopy';
 import { classifyCharacter } from '../data/characters';
 import {
-  useIsPhone, Cover, YearTicker, ReferencePoints, LockIn, TotalReveal, Equivalences,
-  Trips, Hotspots, GridSwap, WorstMonth, Bench, Needle, Outro,
+  Cover, YearTicker, LockIn, TotalReveal, Equivalences, Trips, TopCards,
+  GridSwap, WorstMonth, Bench, Needle, Outro, shareCardsFor,
 } from './moments';
 import CharacterMoment from './CharacterMoment';
+import ShareSheet from './ShareSheet';
 import { Wordmark } from '../../components/Mark';
-
-// Section-tag text per chapter, numbered live from the rendered chapter list
-// so a skipped moment never leaves a hole in the numbering.
-const TAG_TEXT = {
-  'st-year': YEAR.tag,
-  'st-guess': GUESS.tag,
-  'st-lockin': LOCKIN.tag,
-  'st-equiv': EQUIV_ST.tag,
-  'st-trips': TRIPS_ST.tag,
-  'st-months': MONTHS_ST.tag,
-  'st-bench': BENCH_ST.tag,
-  'st-grid': GRID_ST.tag,
-  'st-character': CHARACTER_ST.tag,
-  'st-needle': NEEDLE.tag,
-  'st-outro': OUTRO.tag,
-};
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -174,7 +156,7 @@ function buildStoryData(profile, agg, macc, voice) {
     fy: profile.period.label,
     // Set when the year was not over as the audit was built: "Nov and Dec
     // forecast". Printed wherever the year is named, share cards included.
-    fyNote: forecastText(profile.period) ? forecastText(profile.period) + ' forecast' : '',
+    fyNote: forecastText(profile.period, true) ? fill(FORECAST_NOTE, { months: forecastText(profile.period, true) }) : '',
     name: (profile.settings && profile.settings.name || '').trim(),
     // Picks the diet silhouette (drumstick, fish or leaf) on the total moment.
     dietType: (profile.settings && profile.settings.dietType) || 'medMeat',
@@ -184,7 +166,6 @@ function buildStoryData(profile, agg, macc, voice) {
     peer,
     marks,
     trips: tripShare(profile, agg),
-    commit: voice === 'example' ? commitmentSplit(profile, agg) : null,
     ranked,
     tickerEntries,
     monthly,
@@ -208,13 +189,16 @@ export function goToMoment(id) {
   el.focus({ preventScroll: true });
 }
 
-// The rail is one stop in the tab order, not twelve: the dot for the chapter
-// on screen takes focus, and the arrow keys walk the rest (a roving tabindex),
-// so a keyboard user reaches the cover's call to action straight away.
-function ChapterRail({ active, chapters }) {
+// The progress bar: one segment per moment across the top, filled up to the
+// one on screen. It is one stop in the tab order, not thirteen: the segment
+// for the moment on screen takes focus, and the arrow keys walk the rest (a
+// roving tabindex), so a keyboard user reaches the cover's call to action
+// straight away.
+function ProgressBar({ active, chapters }) {
   const [cursor, setCursor] = useState(null);
   const refs = useRef({});
   const current = cursor || active;
+  const at = chapters.findIndex((c) => c.id === active);
   const onKeyDown = (e) => {
     const ids = chapters.map((c) => c.id);
     const i = Math.max(0, ids.indexOf(current));
@@ -230,58 +214,62 @@ function ChapterRail({ active, chapters }) {
   };
   return (
     <nav
-      className="st-rail"
+      className="st-progress"
       aria-label={CHROME.progressLabel}
       onKeyDown={onKeyDown}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setCursor(null); }}
     >
-      {chapters.map((c) => (
+      {chapters.map((c, i) => (
         <button
           key={c.id}
           ref={(el) => { refs.current[c.id] = el; }}
           type="button"
-          className={'st-rail-dot' + (active === c.id ? ' on' : '')}
+          className={'st-seg' + (i <= at ? ' done' : '') + (i === at ? ' on' : '')}
           aria-label={c.label}
           aria-current={active === c.id ? 'step' : undefined}
           tabIndex={current === c.id ? 0 : -1}
           onClick={() => goToMoment(c.id)}
         >
-          <span className="st-rail-label" aria-hidden="true">{c.label}</span>
+          <span className="st-seg-label" aria-hidden="true">{c.label}</span>
         </button>
       ))}
     </nav>
   );
 }
 
-// A persistent, obvious way forward: one tap scrolls to the next moment.
-// The scroll cue on the cover starts the journey; this keeps it going.
-function NextChapter({ active, chapters }) {
+// The bottom bar, as on the recap it parodies: a round Next on the left, and
+// "Share this story" in the middle on the moments that have a card.
+function BottomBar({ active, chapters, cards, onShare }) {
   const ids = chapters.map((c) => c.id);
   const i = ids.indexOf(active);
   const next = i >= 0 && i < ids.length - 1 ? chapters[i + 1] : null;
-  if (!next) return null;
+  const card = cards.find((c) => c.chapter === active);
   return (
-    <button
-      type="button"
-      className="st-next"
-      onClick={() => goToMoment(next.id)}
-    >
-      {CHROME.next} <strong>{next.label}</strong> <span aria-hidden="true">↓</span>
-    </button>
+    <div className="st-bottom">
+      {next && (
+        <button type="button" className="st-next" onClick={() => goToMoment(next.id)} aria-label={CHROME.next + ': ' + next.label}>
+          <span className="st-next-l" aria-hidden="true">{CHROME.next}</span>
+          <span className="st-next-btn" aria-hidden="true">↓</span>
+        </button>
+      )}
+      {card && (
+        <button type="button" className="st-share-pill" onClick={() => onShare(card)}>{CHROME.share}</button>
+      )}
+    </div>
   );
 }
 
-// Act I: the reveal. A continuous scroll of full-screen moments above the
-// working dashboard. Purely presentational: it reads the same aggregates the
-// dashboard reads and never touches the store.
+// Act I: the reveal. Full-screen moments that snap into place one at a time,
+// above the working dashboard. Purely presentational: it reads the same
+// aggregates the dashboard reads and never touches the store.
 export default function Story({ profile, agg, macc, voice, onStart, onSkip, onEnd, onFinish, onPlan, onCopyLink, onGuessLock, lastYear }) {
   const reduced = useMemo(() => prefersReducedMotion(), []);
-  // Phones read the pinned moments as static screens (see useIsPhone).
-  const phone = useIsPhone();
   const d = useMemo(() => buildStoryData(profile, agg, macc, voice), [profile, agg, macc, voice]);
   const character = useMemo(() => classifyCharacter(agg), [agg]);
+  const cards = useMemo(() => shareCardsFor(d, voice, character), [d, voice, character]);
   const [active, setActive] = useState('st-cover');
   const [chromeOn, setChromeOn] = useState(true);
+  const [sharing, setSharing] = useState(null);
   // The lock-in guess (own voice only). Locked means locked: the verdict on
   // the total moment reads from it. It is kept on the audit in this browser
   // (onGuessLock), so next year's lock-in can show how it went; it never
@@ -298,23 +286,13 @@ export default function Story({ profile, agg, macc, voice, onStart, onSkip, onEn
     if (c.id === 'st-months') return !!d.worst;
     if (c.id === 'st-grid') return !!d.gridSwap;
     if (c.id === 'st-needle') return d.needle.length > 0;
-    if (c.id === 'st-hotspots') return d.ranked.length > 0;
+    if (c.id === 'st-top') return d.ranked.length > 0;
     if (c.id === 'st-trips') return !!d.trips;
+    if (c.id === 'st-character') return !!character;
     return true;
-  }), [d, voice]);
+  }), [d, voice, character]);
 
-  // "03 · Your guess" style section tags, numbered by position among the
-  // tagged chapters only: an untagged moment (the cover, the total, the
-  // hotspots) never consumes a number, so the sequence runs without gaps.
-  const tags = useMemo(() => {
-    let n = 0;
-    return chapters.reduce((acc, c) => {
-      if (TAG_TEXT[c.id]) { n += 1; acc[c.id] = String(n).padStart(2, '0') + ' · ' + TAG_TEXT[c.id]; }
-      return acc;
-    }, {});
-  }, [chapters]);
-
-  // Track the active chapter for the rail. Re-registered whenever the
+  // Track the active chapter for the progress bar. Re-registered whenever the
   // chapter set changes, so moments that appear or vanish after a log edit
   // stay observed and `active` never points at an unmounted section.
   useEffect(() => {
@@ -339,16 +317,22 @@ export default function Story({ profile, agg, macc, voice, onStart, onSkip, onEn
   }, [onEnd]);
 
   // The story chrome belongs to the story: once the visitor scrolls past it
-  // into the dashboard, the skip button and rail step aside.
+  // into the dashboard, the bars step aside. The page snaps moment to moment
+  // only while the story is on screen, so the dashboard scrolls freely.
   useEffect(() => {
     const el = rootRef.current;
     if (!el || !('IntersectionObserver' in window)) return undefined;
     const obs = new IntersectionObserver((entries) => {
       entries.forEach((e) => { setChromeOn(e.isIntersecting); });
-    });
+    }, { rootMargin: '0px 0px -40% 0px' });
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.toggle('st-snap', chromeOn);
+    return () => html.classList.remove('st-snap');
+  }, [chromeOn]);
 
   const onReplay = () => {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
@@ -359,46 +343,52 @@ export default function Story({ profile, agg, macc, voice, onStart, onSkip, onEn
     <div className="st-root" ref={rootRef}>
       {chromeOn && (
         <header className="st-chrome">
-          <a href="../" className="st-home" aria-label="Back to the profile"><Wordmark /></a>
-          <div className="st-chrome-right">
-            {/* The worked example keeps a way in on screen the whole way
-                through: motivation peaks mid-story, not at the cover. */}
-            {/* One pill at a time. The cover carries its own Skip link under
-                its button; past it, the worked example offers the way in and
-                a visitor's own audit the way out. */}
-            {active !== 'st-cover' && (voice === 'example' ? (
-              <button type="button" className="st-cta-pill" onClick={onStart}>{CHROME.floatCta} →</button>
-            ) : (
+          <ProgressBar active={active} chapters={chapters} />
+          <div className="st-chrome-row">
+            <a href="../" className="st-home" aria-label="Back to the profile"><Wordmark /></a>
+            <div className="st-chrome-right">
+              {/* The worked example keeps a way in on screen the whole way
+                  through: motivation peaks mid-story, not at the cover. */}
+              {voice === 'example' && active !== 'st-cover' && (
+                <button type="button" className="st-cta-pill" onClick={onStart}>{CHROME.floatCta} →</button>
+              )}
               <button type="button" className="st-skip" onClick={onSkip}>{CHROME.skip} ↓</button>
-            ))}
+            </div>
           </div>
         </header>
       )}
-      {chromeOn && <ChapterRail active={active} chapters={chapters} />}
-      {chromeOn && <NextChapter active={active} chapters={chapters} />}
+      {chromeOn && <BottomBar active={active} chapters={chapters} cards={cards} onShare={setSharing} />}
+      {sharing && (
+        <ShareSheet
+          kind={sharing.kind}
+          data={{ ...sharing.data, fy: d.fy, fyNote: d.fyNote }}
+          linkedIn={sharing.linkedIn}
+          initialFormat="story"
+          onClose={() => setSharing(null)}
+        />
+      )}
 
-      <Cover d={d} voice={voice} onStart={onStart} onSkip={onSkip} reduced={reduced} />
-      <YearTicker d={d} voice={voice} tags={tags} reduced={reduced} still={phone} />
-      <ReferencePoints d={d} voice={voice} tags={tags} goTo={goToMoment} />
+      <Cover d={d} voice={voice} onStart={onStart} reduced={reduced} />
+      <YearTicker d={d} voice={voice} reduced={reduced} />
       {voice === 'own' && (
         <LockIn
-          tags={tags} goTo={goToMoment}
+          goTo={goToMoment}
           guess={guess} setGuess={setGuess} locked={guessLocked}
           marks={d.marks} lastYear={lastYear}
           onLock={() => { setGuessLocked(true); if (onGuessLock) onGuessLock(guess); }}
           onSkip={() => setGuessLocked(false)}
         />
       )}
-      <TotalReveal d={d} voice={voice} guess={guessLocked ? guess : null} onCopyLink={onCopyLink} reduced={reduced} still={phone} />
-      <Bench d={d} voice={voice} tags={tags} />
-      {d.total > 0.005 && <Equivalences d={d} voice={voice} tags={tags} />}
-      <Trips d={d} voice={voice} tags={tags} />
-      <Hotspots d={d} voice={voice} tags={tags} reduced={reduced || phone} />
-      <GridSwap d={d} tags={tags} />
-      <WorstMonth d={d} voice={voice} tags={tags} />
-      <CharacterMoment d={d} voice={voice} tags={tags} character={character} />
-      <Needle d={d} profile={profile} agg={agg} voice={voice} tags={tags} onPlan={onPlan} />
-      <Outro d={d} voice={voice} character={character} tags={tags} onStart={onStart} onExplore={onExplore} onReplay={onReplay} onCopyLink={onCopyLink} endRef={endRef} />
+      <TotalReveal d={d} voice={voice} guess={guessLocked ? guess : null} reduced={reduced} />
+      <Bench d={d} voice={voice} />
+      {d.total > 0.005 && <Equivalences d={d} />}
+      <Trips d={d} voice={voice} />
+      <TopCards d={d} voice={voice} />
+      <GridSwap d={d} />
+      <WorstMonth d={d} voice={voice} />
+      {character && <CharacterMoment d={d} voice={voice} character={character} />}
+      <Needle d={d} profile={profile} agg={agg} voice={voice} onPlan={onPlan} />
+      <Outro d={d} voice={voice} cards={cards} onStart={onStart} onExplore={onExplore} onReplay={onReplay} onCopyLink={onCopyLink} endRef={endRef} />
     </div>
   );
 }

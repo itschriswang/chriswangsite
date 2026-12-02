@@ -1,61 +1,136 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { animate, motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
+import { animate, motion } from 'framer-motion';
 import { canHover, prefersReducedMotion } from '../../utils/media';
-import SplitText from '../../components/SplitText';
 import CopyButton from '../../components/CopyButton';
 import Range from '../../components/Range';
-import CarbonField from './CarbonField';
-import { CountUp, ScrubNumber } from './CountUp';
+import CarbonField, { particleCount } from './CarbonField';
+import { CountUp } from './CountUp';
 import { fmtT, fmtRatio } from '../data/copy';
 import { categoryShapes } from '../data/shapes';
 import ShareSheet from './ShareSheet';
+import SpreadSheet from './SpreadSheet';
 import { renderShare } from '../lib/shareCard';
 import { EQUIVALENCES, equivCount } from '../data/equivalences';
 import { sequencedCut } from '../lib/decisions';
 import {
-  CHROME, COVER, YEAR, GUESS, LOCKIN, TOTAL, EQUIV_ST, TRIPS_ST, HOTSPOTS_ST,
+  COVER, YEAR, LOCKIN, TOTAL, EQUIV_ST, TRIPS_ST, TOP_ST,
   MONTHS_ST, BENCH_ST, GRID_ST, NEEDLE, OUTRO, SHARE_ST, fill, ratioPhrase, countWord,
 } from '../data/storyCopy';
 
-// Standard whileInView reveal used by the calm moments. Under reduced motion
-// the hidden state is the visible one, so nothing waits on a fade to be read.
+// The reveal reads like a year-end music recap: a dark screen per moment, one
+// statement in the wide face, one big number, and nothing a reader has to
+// study. Each moment stands on its own colour wash (see .st-glow in
+// story.css), picked from the site's companions.
+
+// Standard whileInView reveal. Under reduced motion the hidden state is the
+// visible one, so nothing waits on a fade to be read.
 const RM = prefersReducedMotion();
 const rise = {
-  hidden: RM ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 },
+  hidden: RM ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 },
   visible: (i = 0) => ({
     opacity: 1, y: 0,
-    transition: { duration: 0.55, delay: i * 0.12, ease: [0.25, 1, 0.5, 1] },
+    transition: { duration: 0.5, delay: i * 0.09, ease: [0.25, 1, 0.5, 1] },
   }),
 };
-const inView = { once: true, margin: '-18% 0px' };
+const inView = { once: true, margin: '-15% 0px' };
 
-// Phones get the pinned moments as plain, static screens: a pinned stage is
-// one viewport tall, and on a phone the year, the total and the hotspots all
-// run taller than that, so a pin cropped them and left blank screens behind.
-export const PHONE_MQ = '(max-width: 680px)';
-const phoneNow = () => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(PHONE_MQ).matches;
-export function useIsPhone() {
-  const [phone, setPhone] = useState(phoneNow);
+// One full-screen moment: the section, its colour wash, and a centred column
+// that reveals its children in turn.
+function Moment({ id, tone, label, wide, children, className = '', innerRef }) {
+  return (
+    <section className={'st-moment ' + className} id={id} data-tone={tone} aria-label={label} ref={innerRef}>
+      <div className="st-glow" aria-hidden="true"><i /><i /><i /></div>
+      <motion.div className={'st-col' + (wide ? ' st-col-wide' : '')} initial="hidden" whileInView="visible" viewport={inView}>
+        {children}
+      </motion.div>
+    </section>
+  );
+}
+
+const Kicker = ({ children, i = 0 }) => <motion.p className="st-k" variants={rise} custom={i}>{children}</motion.p>;
+const Headline = ({ children, i = 1, xl = false }) => (
+  <motion.h2 className={'st-h' + (xl ? ' st-h-xl' : '')} variants={rise} custom={i}>{children}</motion.h2>
+);
+
+const fmtCount = (v) => (v >= 20 ? Math.round(v).toLocaleString('en-AU') : String(Math.round(v * 10) / 10));
+
+// Animates a number toward its latest value, for the live toys: the needle's
+// rebuilt total and the equivalence counter. Reduced motion snaps.
+function useAnimatedNumber(value) {
+  const [disp, setDisp] = useState(value);
+  const prevRef = useRef(value);
   useEffect(() => {
-    if (!window.matchMedia) return undefined;
-    const mq = window.matchMedia(PHONE_MQ);
-    const on = () => setPhone(mq.matches);
-    on();
-    if (mq.addEventListener) mq.addEventListener('change', on); else mq.addListener(on);
-    return () => { if (mq.removeEventListener) mq.removeEventListener('change', on); else mq.removeListener(on); };
-  }, []);
-  return phone;
+    const from = prevRef.current;
+    prevRef.current = value;
+    if (prefersReducedMotion() || from === value) { setDisp(value); return undefined; }
+    const controls = animate(from, value, {
+      duration: 0.7,
+      ease: [0.25, 1, 0.5, 1],
+      onUpdate: (v) => setDisp(v),
+    });
+    return () => controls.stop();
+  }, [value]);
+  return disp;
+}
+
+// ---------------------------------------------------------------------------
+// The shareable cards, by moment. Built once here so the per-screen share
+// button and the outro gallery always offer the same card for a moment.
+// ---------------------------------------------------------------------------
+export function shareCardsFor(d, voice, character) {
+  const top = d.ranked[0];
+  const totalTitle = d.name ? d.name + '\u2019s {fy} in carbon' : SHARE_ST.cards.total[voice];
+  const cards = [];
+  // The character leads the gallery: it is the most identity-shaped card, the
+  // one people actually post.
+  if (character) {
+    cards.push({
+      key: 'character', kind: 'character', label: 'Your status', chapter: 'st-character',
+      linkedIn: {
+        id: character.id, title: SHARE_ST.cards.character[voice], fy: d.fy, name: character.name,
+        tagline: character.tagline, stencil: character.stencil, hex: character.hex,
+        total: fmtT(d.total), badge: character.badge,
+      },
+      data: {
+        id: character.id, title: SHARE_ST.cards.character[voice], name: character.name, tagline: character.tagline,
+        stencil: character.stencil, hex: character.hex, total: fmtT(d.total), badge: character.badge, axes: [],
+      },
+    });
+  }
+  cards.push({
+    key: 'total', kind: 'total', label: 'The total', chapter: 'st-total',
+    data: { title: totalTitle, total: fmtT(d.total), cats: d.ranked.map((c) => ({ label: c.label, t: c.t })) },
+  });
+  if (top) {
+    cards.push({
+      key: 'hotspot', kind: 'hotspot', label: 'Biggest source', chapter: 'st-top',
+      data: { title: SHARE_ST.cards.hotspot[voice], rank: 1, label: top.label, t: fmtT(top.t), pct: top.pct, quip: top.quip },
+    });
+  }
+  cards.push({
+    key: 'bench', kind: 'bench', label: 'In context', chapter: 'st-bench',
+    data: { title: SHARE_ST.cards.bench[voice], rows: d.bench.map((b) => ({ label: b.label, t: b.t, dim: !b.you })) },
+  });
+  if (d.needle.length) {
+    cards.push({
+      key: 'needle', kind: 'needle', label: 'Biggest cuts', chapter: 'st-needle',
+      data: {
+        title: SHARE_ST.cards.needle[voice],
+        actions: d.needle.map((a) => ({ action: a.action, pct: a.pct, t: fmtT(a.reduction), cost: a.effortLabel })),
+      },
+    });
+  }
+  return cards;
 }
 
 // ---------------------------------------------------------------------------
 // A shareable card in the outro gallery: the card itself is drawn up front as
-// a thumbnail (square-post format), so the gallery shows what you would be
-// sharing instead of a row of identical buttons. Tapping the preview or the
-// button opens the share sheet with the full format choices.
+// a thumbnail, so the gallery shows what you would be sharing instead of a
+// row of identical buttons. Tapping it opens the share sheet.
 // ---------------------------------------------------------------------------
-// The gallery thumbnails render as square posts; the sheet opens on the same
-// format so the preview and the sheet agree.
-const PREVIEW_FORMAT = 'post';
+// The gallery thumbnails render as stories, the format the reveal is shaped
+// like; the sheet opens on the same format so the preview and the sheet agree.
+const PREVIEW_FORMAT = 'story';
 
 export function GalleryCard({ kind, data, fy, fyNote, linkedIn, label }) {
   const [open, setOpen] = useState(false);
@@ -116,209 +191,108 @@ export function GalleryCard({ kind, data, fy, fyNote, linkedIn, label }) {
   );
 }
 
-// ---------------------------------------------------------------------------
-// 0 · Cover
-// ---------------------------------------------------------------------------
-export function Cover({ d, voice, onStart, onSkip, reduced }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const ghostY = useTransform(scrollYProgress, [0, 1], ['0%', reduced ? '0%' : '34%']);
-  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-  // Cursor parallax: the ghost layer and the headline sit on different planes.
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const ghostX = useSpring(useTransform(mx, [-1, 1], [26, -26]), { stiffness: 60, damping: 18 });
-  const ghostYc = useSpring(useTransform(my, [-1, 1], [18, -18]), { stiffness: 60, damping: 18 });
-  const innerX = useSpring(useTransform(mx, [-1, 1], [-7, 7]), { stiffness: 60, damping: 18 });
-  const onMove = (e) => {
-    if (reduced || !canHover()) return;
-    const r = ref.current.getBoundingClientRect();
-    mx.set(((e.clientX - r.left) / r.width) * 2 - 1);
-    my.set(((e.clientY - r.top) / r.height) * 2 - 1);
-  };
 
-  // The cover is deliberately unlike the site's home hero: a dark title card
-  // with the audited year already alive as a field of particles behind the
-  // words, so a first-time visitor reads "this is a walk-through", not another
-  // landing page. The swarm is a teaser, not a spoiler; the number stays for
-  // the reveal three chapters down.
+// ---------------------------------------------------------------------------
+// Cover. The audited year is already alive as a field of particles behind the
+// words; the number itself waits for the reveal.
+// ---------------------------------------------------------------------------
+// What one dot on the cover weighs on this screen, read from the same count
+// the field draws, so the legend never claims a weight the dots do not have.
+const kgPerDot = (total) => {
+  const small = typeof window !== 'undefined' && window.innerWidth < 700;
+  return Math.max(1, Math.round((total * 1000) / particleCount(total, 'swarm', small)));
+};
+
+export function Cover({ d, voice, onStart, reduced }) {
+  const name = voice === 'own' && d.name ? ', ' + d.name : '';
   return (
-    <section className="st-moment st-cover" id="st-cover" ref={ref} aria-label="Opening" onPointerMove={onMove}>
+    <section className="st-moment st-cover" id="st-cover" data-tone="mix" aria-label="Opening">
+      <div className="st-glow" aria-hidden="true"><i /><i /><i /></div>
       <CarbonField
         mode="swarm"
         total={d.total}
         categories={d.ranked.map((c) => ({ id: c.id, hex: c.hex, share: c.t }))}
-        alpha={0.55}
+        alpha={0.5}
         className="st-field st-cover-field"
       />
-      <motion.div className="st-ghost st-ghost-cover" style={{ y: ghostY }} aria-hidden="true">
-        <motion.span style={{ x: ghostX, y: ghostYc, display: 'inline-block' }}>CO₂</motion.span>
-      </motion.div>
-      <motion.div className="st-cover-inner" style={reduced ? undefined : { opacity: fade, x: innerX }}>
-        <div className="sec-tag" data-idx={d.fy + ' / '}>{COVER.tag}{d.fyNote ? ' · ' + d.fyNote : ''}</div>
-        <h1 className="st-h1 display">
-          <SplitText text={COVER.h1a[voice]} /> <SplitText text={COVER.h1b} accentIndex={1} />
-        </h1>
-        <p className="st-cover-sub">{COVER.sub[voice]}</p>
-        {/* One button: the way in. Skipping is a quiet link under it, and the
-            chrome's Skip pill only appears for a visitor's own audit, once the
-            cover has gone, so the two never sit side by side. */}
-        <div className="st-cover-cta">
-          {voice === 'example' && (
-            <button type="button" className="btn btn-primary fp-btn" onClick={onStart}>{COVER.start} →</button>
-          )}
-          {onSkip && <button type="button" className="st-quiet st-cover-skip" onClick={onSkip}>{COVER.skip} ↓</button>}
-        </div>
-      </motion.div>
-      {/* The legend for the field behind the words; no field, no legend. It
-          sits at the foot of the cover, clear of the button. */}
-      {!reduced && (
-        <p className="st-cover-note">
-          <span className="st-cover-note-dot" aria-hidden="true" />{COVER.startNote}
-        </p>
-      )}
-    </section>
-  );
-}
-
-// A quiet, recurring "keep scrolling" mark for the pinned moments, where the
-// animation only advances if you scroll. It fades out as the moment's scrub
-// completes, and never shows under reduced motion (those moments are static).
-export function ScrollHint({ progress, fadeEnd = 0.45, label = CHROME.keepScrolling, tone }) {
-  const opacity = useTransform(progress, [0, fadeEnd * 0.35, fadeEnd], [0.9, 0.9, 0]);
-  const phone = useIsPhone();
-  if (prefersReducedMotion() || phone) return null;
-  return (
-    <motion.div className={'st-scrollhint' + (tone === 'dark' ? ' dark' : '')} style={{ opacity }} aria-hidden="true">
-      <span>{label}</span>
-      <span className="st-cue-line" />
-    </motion.div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// 1 · The year: the audited year as raw material. A big count lands first,
-// then the log itself streams past: three rows of priced line items, tinted
-// by category, drifting on their own and steered by the scroll.
-// ---------------------------------------------------------------------------
-// Animates a number toward its latest value, for the live toys: the needle's
-// rebuilt total and the equivalence counter. Reduced motion snaps.
-function useAnimatedNumber(value) {
-  const [disp, setDisp] = useState(value);
-  const prevRef = useRef(value);
-  useEffect(() => {
-    const from = prevRef.current;
-    prevRef.current = value;
-    if (prefersReducedMotion() || from === value) { setDisp(value); return undefined; }
-    const controls = animate(from, value, {
-      duration: 0.7,
-      ease: [0.25, 1, 0.5, 1],
-      onUpdate: (v) => setDisp(v),
-    });
-    return () => controls.stop();
-  }, [value]);
-  return disp;
-}
-
-export function YearTicker({ d, voice, tags, reduced, still }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const rows = [[], [], []];
-  d.tickerEntries.forEach((e, i) => rows[i % 3].push(e));
-  const x0 = useTransform(scrollYProgress, [0, 1], ['4%', '-30%']);
-  const x1 = useTransform(scrollYProgress, [0, 1], ['-30%', '4%']);
-  const x2 = useTransform(scrollYProgress, [0, 1], ['2%', '-24%']);
-  const xs = [x0, x1, x2];
-
-  return (
-    <section className={'st-moment st-year' + (reduced || still ? ' st-static' : '')} id="st-year" ref={ref} aria-label="The year in entries">
-      <div className="st-sticky">
-        <div className="st-ghost st-ghost-year" aria-hidden="true">{d.fy}</div>
-        <motion.div className="st-center" initial="hidden" whileInView="visible" viewport={inView}>
-          <motion.div className="sec-tag" data-idx="" variants={rise}>{tags['st-year']}</motion.div>
-          <motion.h2 className="st-h2 display" variants={rise} custom={1}>{YEAR.headline[voice]}</motion.h2>
-          <motion.div className="st-year-tallies" variants={rise} custom={2}>
-            {d.tallies.map((t, i) => (
-              <div className={'st-tally' + (i === 0 ? ' lead' : '')} key={t.id}>
-                <span className="st-tally-v display">
-                  <CountUp value={t.v} decimals={0} duration={1.2} delay={i * 0.12} />
-                </span>
-                <span className="st-tally-l">{YEAR.tallies[t.id]}</span>
-                {t.id === 'kmFlown' && d.planetX >= 1 && (
-                  <span className="st-tally-sub">{fill(YEAR.tallies.planet, { x: d.planetX.toFixed(1) })}</span>
-                )}
-              </div>
-            ))}
+      <motion.div className="st-col" initial="hidden" animate="visible">
+        <motion.p className="st-brand" variants={rise}>{fill(COVER.brand, { fy: d.fy })}</motion.p>
+        {d.fyNote && (
+          <motion.p className="st-foot st-cover-est" variants={rise}>{d.fyNote.charAt(0).toUpperCase() + d.fyNote.slice(1)}</motion.p>
+        )}
+        <motion.h1 className="st-h st-h-xl" variants={rise} custom={1}>{COVER.h1[voice]}{name}</motion.h1>
+        <motion.p className="st-p" variants={rise} custom={2}>{COVER.sub[voice]}</motion.p>
+        {voice === 'example' && (
+          <motion.div className="st-actions" variants={rise} custom={3}>
+            <button type="button" className="st-pill" onClick={onStart}>{COVER.start} →</button>
           </motion.div>
-          <motion.p className="st-line" variants={rise} custom={3}>{YEAR.sub[voice]}</motion.p>
-        </motion.div>
-        <div className="st-ticker" role="img" aria-label={YEAR.tickerAria}>
-          {rows.map((row, ri) => (
-            <motion.div className="st-ticker-row" key={ri} style={reduced ? undefined : { x: xs[ri] }}>
-              <div className={'st-ticker-drift st-drift-' + ri}>
-                {row.map((e, i) => (
-                  <span className="st-tick-chip" key={i} style={{ borderColor: e.hex + '66' }}>
-                    <span className="fp-leg-dot" style={{ background: e.hex }} aria-hidden="true" />
-                    {e.label} <strong>{fmtT(e.t, 2)} t</strong>
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-        <ScrollHint progress={scrollYProgress} fadeEnd={0.5} />
-      </div>
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// 2 · Your benchmarks: three published benchmarks, so the total lands with
-// context instead of arriving cold. Replaces the old "guess my number", which
-// asked people to guess against nothing.
-// ---------------------------------------------------------------------------
-export function ReferencePoints({ d, voice, tags, goTo }) {
-  const refs = GUESS.refs.filter((r) => !r.ownOnly || (voice === 'own' && d.peer));
-  return (
-    <section className="st-moment st-guess" id="st-guess" aria-label="Your benchmarks">
-      <motion.div className="st-center st-wide" initial="hidden" whileInView="visible" viewport={inView}>
-        <motion.div className="sec-tag" data-idx="" variants={rise}>{tags['st-guess']}</motion.div>
-        <motion.h2 className="st-h2 display" variants={rise} custom={1}>{GUESS.headline[voice]}</motion.h2>
-        <motion.p className="st-line" variants={rise} custom={2}>{GUESS.sub[voice]}</motion.p>
-        <div className={'st-ref-cards' + (refs.length === 4 ? ' st-ref-four' : '')}>
-          {refs.map((r, i) => {
-            const b = r.id === 'peer' ? d.peer : d.bench.find((x) => x.id === r.id);
-            return (
-              <motion.div className="st-ref-card" key={r.id} variants={rise} custom={3 + i}>
-                <div className="st-ref-v display">
-                  <CountUp value={b ? b.t : 0} decimals={1} delay={0.2 + i * 0.15} /><span className="st-ref-unit">{'\u00a0' + r.unit}</span>
-                </div>
-                <div className="st-ref-label">{r.label || (b ? b.label : '')}</div>
-                <div className="st-ref-note">{r.note}</div>
-              </motion.div>
-            );
-          })}
-        </div>
-        <motion.button
-          type="button" className="btn btn-secondary" variants={rise} custom={6}
-          onClick={() => goTo(voice === 'example' ? 'st-total' : 'st-lockin')}
-        >
-          {voice === 'example' ? GUESS.cont : GUESS.contOwn} ↓
-        </motion.button>
+        )}
+        {/* The legend for the field behind the words; no field, no legend. */}
+        {!reduced && (
+          <motion.p className="st-foot st-cover-note" variants={rise} custom={4}>
+            <span className="st-cover-dot" aria-hidden="true" />{fill(COVER.startNote, { kg: kgPerDot(d.total) })}
+          </motion.p>
+        )}
       </motion.div>
     </section>
   );
 }
 
 // ---------------------------------------------------------------------------
-// 2b · The lock-in (own voice only): call the number before it lands. The
-// guess is display-only theatre, but it is the single most memorable stat the
-// reveal produces, so locked means locked; the verdict waits on the total.
+// The year: one big physical tally, a couple of small ones, and the log itself
+// drifting past underneath as texture.
+// ---------------------------------------------------------------------------
+export function YearTicker({ d, voice, reduced }) {
+  const rows = [[], []];
+  d.tickerEntries.forEach((e, i) => rows[i % 2].push(e));
+  const [lead, ...rest] = d.tallies;
+  return (
+    <Moment id="st-year" tone="indigo" label="The year in entries" className="st-year">
+      <Headline i={0}>{YEAR.headline[voice]}</Headline>
+      {lead && (
+        <motion.div className="st-tally-lead" variants={rise} custom={1}>
+          <span className="st-big"><CountUp value={lead.v} decimals={0} duration={1.2} /></span>
+          <span className="st-big-unit">{YEAR.tallies[lead.id]}</span>
+          {lead.id === 'kmFlown' && d.planetX >= 1 && (
+            <span className="st-p st-tally-sub">{fill(YEAR.tallies.planet, { x: d.planetX.toFixed(1) })}</span>
+          )}
+        </motion.div>
+      )}
+      {rest.length > 0 && (
+        <motion.div className="st-tallies" variants={rise} custom={2}>
+          {rest.map((t) => (
+            <div className="st-tally" key={t.id}>
+              <span className="st-tally-v">{t.v.toLocaleString('en-AU')}</span>
+              <span className="st-tally-l">{YEAR.tallies[t.id]}</span>
+            </div>
+          ))}
+        </motion.div>
+      )}
+      <div className={'st-ticker' + (reduced ? ' still' : '')} role="img" aria-label={YEAR.tickerAria}>
+        {rows.map((row, ri) => (
+          <div className={'st-ticker-row st-drift-' + ri} key={ri}>
+            {/* Doubled, so the drift loops without a seam. */}
+            {[...row, ...row].map((e, i) => (
+              <span className="st-tick-chip" key={i} aria-hidden={i >= row.length ? 'true' : undefined}>
+                <span className="st-dot" style={{ background: e.hex }} aria-hidden="true" />
+                {e.label} · <strong>{fmtT(e.t, 2)} t</strong>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </Moment>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// The lock-in (own voice only): call the number before it lands. Locked means
+// locked; the verdict waits on the total.
 // ---------------------------------------------------------------------------
 const GUESS_MIN = 0.5;
 const GUESS_MAX = 40;
 
-export function LockIn({ tags, goTo, guess, setGuess, locked, onLock, onSkip, marks = [], lastYear }) {
+export function LockIn({ goTo, guess, setGuess, locked, onLock, onSkip, marks = [], lastYear }) {
   // Marks alternate between two rows by value, so close neighbours (the
   // 2.5 t line and the world average) never print over each other.
   const placed = [...marks]
@@ -329,68 +303,63 @@ export function LockIn({ tags, goTo, guess, setGuess, locked, onLock, onSkip, ma
     ? fill(LOCKIN.marksAria, { list: placed.map((m) => m.label + ' ' + fmtT(m.t) + ' t').join(', ') })
     : '';
   return (
-    <section className="st-moment st-lockin" id="st-lockin" aria-label="Your guess">
-      <motion.div className="st-center" initial="hidden" whileInView="visible" viewport={inView}>
-        <motion.div className="sec-tag" data-idx="" variants={rise}>{tags['st-lockin']}</motion.div>
-        <motion.h2 className="st-h2 display" variants={rise} custom={1}>{LOCKIN.headline}</motion.h2>
-        <motion.p className="st-line" variants={rise} custom={2}>{LOCKIN.sub}</motion.p>
-        {lastYear && (
-          <motion.p className="st-lastyear" variants={rise} custom={2.5}>
-            {fill(LOCKIN.lastYear, { g: fmtT(lastYear.guess), t: fmtT(lastYear.total) })}
-          </motion.p>
-        )}
-        <motion.div className="st-guess-box" variants={rise} custom={3}>
-          <div className="st-guess-num display" aria-hidden="true">{fmtT(guess)}<span> {LOCKIN.unit}</span></div>
-          <Range
-            className="st-slider"
-            min={GUESS_MIN} max={GUESS_MAX} step={0.5} value={guess}
-            aria-label={LOCKIN.sliderLabel}
-            aria-valuetext={fmtT(guess) + ' tonnes'}
-            aria-describedby={marksText ? 'st-guess-marks-desc' : undefined}
-            disabled={locked}
-            onChange={(e) => setGuess(Number(e.target.value))}
-          />
-          {placed.length > 0 && (
-            <>
-              <div className="st-guess-marks" aria-hidden="true">
-                <div className="st-guess-marks-in">
-                  {placed.map((m) => (
-                    <span key={m.id} className={'st-guess-mark r' + m.row} style={{ left: m.left + '%' }}>
-                      <i /><span><b>{m.label}</b> {fmtT(m.t)}</span>
-                    </span>
-                  ))}
-                </div>
+    <Moment id="st-lockin" tone="berry" label="Your guess" className="st-lockin">
+      <Headline i={0}>{LOCKIN.headline}</Headline>
+      <motion.p className="st-p" variants={rise} custom={1}>{LOCKIN.sub}</motion.p>
+      {lastYear && (
+        <motion.p className="st-p st-strong" variants={rise} custom={1.5}>
+          {fill(LOCKIN.lastYear, { g: fmtT(lastYear.guess), t: fmtT(lastYear.total) })}
+        </motion.p>
+      )}
+      <motion.div className="st-guess-box" variants={rise} custom={2}>
+        <div className="st-big st-guess-num" aria-hidden="true">{fmtT(guess)}<span className="st-big-unit"> {LOCKIN.unit}</span></div>
+        <Range
+          className="st-slider"
+          min={GUESS_MIN} max={GUESS_MAX} step={0.5} value={guess}
+          aria-label={LOCKIN.sliderLabel}
+          aria-valuetext={fmtT(guess) + ' tonnes'}
+          aria-describedby={marksText ? 'st-guess-marks-desc' : undefined}
+          disabled={locked}
+          onChange={(e) => setGuess(Number(e.target.value))}
+        />
+        {placed.length > 0 && (
+          <>
+            <div className="st-guess-marks" aria-hidden="true">
+              <div className="st-guess-marks-in">
+                {placed.map((m) => (
+                  <span key={m.id} className={'st-guess-mark r' + m.row} style={{ left: m.left + '%' }}>
+                    <i /><span><b>{m.label}</b> {fmtT(m.t)}</span>
+                  </span>
+                ))}
               </div>
-              <span id="st-guess-marks-desc" className="sr-only">{marksText}</span>
+            </div>
+            <span id="st-guess-marks-desc" className="sr-only">{marksText}</span>
+          </>
+        )}
+        <div className="st-actions">
+          {locked ? (
+            <>
+              <p className="st-p st-strong" role="status">{fill(LOCKIN.locked, { g: fmtT(guess) })}</p>
+              <button type="button" className="st-pill" onClick={() => goTo('st-total')}>{LOCKIN.cta} ↓</button>
+            </>
+          ) : (
+            <>
+              <button type="button" className="st-pill" onClick={onLock}>{LOCKIN.lock}</button>
+              <button type="button" className="st-quiet" onClick={() => { onSkip(); goTo('st-total'); }}>{LOCKIN.skip}</button>
             </>
           )}
-          <div className="st-guess-ctas">
-            {locked ? (
-              <>
-                <p className="st-locked" role="status">{fill(LOCKIN.locked, { g: fmtT(guess) })}</p>
-                <button type="button" className="btn btn-primary fp-btn" onClick={() => goTo('st-total')}>{LOCKIN.cta} ↓</button>
-              </>
-            ) : (
-              <>
-                <button type="button" className="btn btn-primary fp-btn" onClick={onLock}>{LOCKIN.lock}</button>
-                <button type="button" className="st-quiet" onClick={() => { onSkip(); goTo('st-total'); }}>{LOCKIN.skip}</button>
-              </>
-            )}
-          </div>
-        </motion.div>
+        </div>
       </motion.div>
-    </section>
+    </Moment>
   );
 }
 
 // ---------------------------------------------------------------------------
-// 3 · The total: the number answers "what was it?" immediately on arrival.
-// The particle field lives in its own stage beside the words (behind them
-// only on phones, masked low), so the text never fights the dots. Tapping a
-// category pulls its share of the particles into that category's silhouette:
-// the flights become a plane, dinner becomes a drumstick, a fish or a leaf.
+// The total: the number answers "what was it?" on arrival. The particle field
+// stands beside it on a wide screen and under it on a phone. Tapping a
+// category pulls its share of the particles into that category's silhouette.
 // ---------------------------------------------------------------------------
-export function TotalReveal({ d, voice, guess, onCopyLink, reduced, still }) {
+export function TotalReveal({ d, voice, guess, reduced }) {
   // One everyday anchor in the same breath as the number: the familiar
   // domestic return, from the same table the equivalences moment counts with.
   const anchorEq = EQUIVALENCES.find((e) => e.id === 'flight');
@@ -409,87 +378,64 @@ export function TotalReveal({ d, voice, guess, onCopyLink, reduced, still }) {
         ? fill(TOTAL.guess.under, { g: fmtT(guess), d: fmtT(-diff) })
         : fill(TOTAL.guess.over, { g: fmtT(guess), d: fmtT(diff) });
   }
-  const ref = useRef(null);
-  // One particle per 10 kg. Pinned (clicked) and hover/focus previews are
-  // separate states so a tap pins, a second tap unpins, and mouse traversal
-  // only previews.
+  // Pinned (clicked) and hover/focus previews are separate states, so a tap
+  // pins, a second tap unpins, and mouse traversal only previews.
   const [pinnedCat, setPinnedCat] = useState(null);
   const [hoverCat, setHoverCat] = useState(null);
   const focusCat = pinnedCat ?? hoverCat;
   const focusName = focusCat ? (d.ranked.find((c) => c.id === focusCat) || {}) : null;
-  // Gentle parallax on the unit ghost only; the number itself reveals on view.
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  const ghostY = useTransform(scrollYProgress, [0, 1], ['16%', '-16%']);
 
   return (
-    <section className={'st-moment st-total' + (reduced || still ? ' st-static' : '')} id="st-total" ref={ref} aria-label="The total">
-      <div className="st-sticky">
-        <motion.div className="st-ghost st-ghost-unit" style={reduced ? undefined : { y: ghostY }} aria-hidden="true">tCO₂e</motion.div>
-        <div className="st-total-grid">
-          <div className="st-total-copy">
-            <div className="st-kicker">{TOTAL.kicker[voice]}</div>
-            <motion.div
-              className="st-total-num display"
-              initial={reduced ? false : { scale: 0.6, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true, margin: '-20% 0px' }}
-              transition={{ type: 'spring', stiffness: 90, damping: 18, mass: 0.7 }}
-            >
-              {reduced ? fmtT(d.total, 1) : <CountUp value={d.total} decimals={1} duration={1.4} />}
-              <span className="st-total-unit">{TOTAL.unit}</span>
-            </motion.div>
-            <motion.div
-              className="st-total-tail"
-              initial={reduced ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-15% 0px' }}
-              transition={{ duration: 0.5, delay: 0.35, ease: [0.25, 1, 0.5, 1] }}
-            >
-              {anchorLine && <p className="st-anchor">{anchorLine}</p>}
-              <p className="st-line">{TOTAL.line[voice]}</p>
-              {guessLine && (
-                <p className="st-verdict"><strong>{TOTAL.guess.kicker}.</strong> {guessLine}</p>
-              )}
-              <p className="st-enote">{TOTAL.eNote}</p>
-              {onCopyLink && (
-                <div className="st-share-row">
-                  <CopyButton className="st-quiet" onCopy={onCopyLink} label={SHARE_ST.copyLink} doneLabel={SHARE_ST.copyLinkDone} iconSize={16} />
-                </div>
-              )}
-            </motion.div>
+    <section className="st-moment st-total" id="st-total" data-tone="lime" aria-label="The total">
+      <div className="st-glow" aria-hidden="true"><i /><i /><i /></div>
+      <div className="st-total-grid">
+        <motion.div className="st-total-copy" initial="hidden" whileInView="visible" viewport={inView}>
+          <Kicker>{fill(TOTAL.kicker[voice], { fy: d.fy })}</Kicker>
+          <motion.div
+            className="st-big st-total-num"
+            initial={reduced ? false : { scale: 0.7, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            viewport={{ once: true, margin: '-20% 0px' }}
+            transition={{ type: 'spring', stiffness: 90, damping: 18, mass: 0.7 }}
+          >
+            {reduced ? fmtT(d.total, 1) : <CountUp value={d.total} decimals={1} duration={1.4} />}
+          </motion.div>
+          <motion.p className="st-big-unit" variants={rise} custom={1}>{TOTAL.unit}</motion.p>
+          {anchorLine && <motion.p className="st-p st-strong" variants={rise} custom={2}>{anchorLine}</motion.p>}
+          {guessLine && <motion.p className="st-p st-verdict" variants={rise} custom={3}>{guessLine}</motion.p>}
+          <motion.p className="st-foot" variants={rise} custom={4}>{TOTAL.eNote}</motion.p>
+        </motion.div>
+        <div className="st-total-stage">
+          <div className="st-total-fieldbox">
+            <CarbonField
+              mode="swarm"
+              total={d.total}
+              categories={d.ranked.map((c) => ({ id: c.id, hex: c.hex, share: c.t }))}
+              focus={focusCat}
+              shapes={categoryShapes(d.dietType)}
+              className="st-field"
+            />
           </div>
-          <div className="st-total-stage">
-            <div className="st-total-fieldbox">
-              <CarbonField
-                mode="swarm"
-                total={d.total}
-                categories={d.ranked.map((c) => ({ id: c.id, hex: c.hex, share: c.t }))}
-                focus={focusCat}
-                shapes={categoryShapes(d.dietType)}
-                className="st-field"
-              />
-            </div>
-            <p className="st-cat-hint" aria-hidden="true">
-              {focusName ? `${focusName.label}: ${fmtT(focusName.t)} t, ${focusName.pct}% of the total` : TOTAL.chipsHint}
-            </p>
-            <div className="st-cat-chips" role="group" aria-label={TOTAL.chipsLabel}>
-              {d.ranked.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  className={'st-cat-chip' + (focusCat === c.id ? ' on' : '')}
-                  aria-pressed={pinnedCat === c.id}
-                  onPointerEnter={() => { if (canHover()) setHoverCat(c.id); }}
-                  onPointerLeave={() => { if (canHover()) setHoverCat((f) => (f === c.id ? null : f)); }}
-                  onFocus={(e) => { if (e.target.matches(':focus-visible')) setHoverCat(c.id); }}
-                  onBlur={() => setHoverCat((f) => (f === c.id ? null : f))}
-                  onClick={() => setPinnedCat((f) => (f === c.id ? null : c.id))}
-                >
-                  <span className="fp-leg-dot" style={{ background: c.hex }} aria-hidden="true" />
-                  <span className="st-chip-l">{c.label}</span> <span className="st-fig">{fmtT(c.t)} t</span>
-                </button>
-              ))}
-            </div>
+          <p className="st-cat-hint" aria-hidden="true">
+            {focusName ? `${focusName.label}: ${fmtT(focusName.t)} t, ${focusName.pct}%` : TOTAL.chipsHint}
+          </p>
+          <div className="st-cat-chips" role="group" aria-label={TOTAL.chipsLabel}>
+            {d.ranked.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                className={'st-cat-chip' + (focusCat === c.id ? ' on' : '')}
+                aria-pressed={pinnedCat === c.id}
+                onPointerEnter={() => { if (canHover()) setHoverCat(c.id); }}
+                onPointerLeave={() => { if (canHover()) setHoverCat((f) => (f === c.id ? null : f)); }}
+                onFocus={(e) => { if (e.target.matches(':focus-visible')) setHoverCat(c.id); }}
+                onBlur={() => setHoverCat((f) => (f === c.id ? null : f))}
+                onClick={() => setPinnedCat((f) => (f === c.id ? null : c.id))}
+              >
+                <span className="st-dot" style={{ background: c.hex }} aria-hidden="true" />
+                {c.label}
+              </button>
+            ))}
           </div>
         </div>
       </div>
@@ -498,341 +444,228 @@ export function TotalReveal({ d, voice, guess, onCopyLink, reduced, still }) {
 }
 
 // ---------------------------------------------------------------------------
-// 3b · Everyday equivalences: the same total counted out in things a person
-// actually chooses. A live toy: pick a unit, the counter re-rolls and the
-// dot wall rebuilds. Factors and assumptions live in data/equivalences.js
-// and on the method page; nothing here changes any number.
+// In context: the home-country average as the one big figure, the 2.5 t line
+// in a sentence, four bars, and the day the year's 2.5 t ran out.
 // ---------------------------------------------------------------------------
-const fmtCount = (v) => (v >= 20 ? Math.round(v).toLocaleString('en-AU') : String(Math.round(v * 10) / 10));
+export function Bench({ d, voice }) {
+  const max = Math.max(...d.bench.map((b) => b.t));
+  const home = d.bench.find((b) => b.id === 'home');
+  const budget = d.bench.find((b) => b.id === 'budget');
+  const r = home && home.t > 0 ? fmtRatio(d.total, home.t) : null;
+  const under = home && d.total < home.t;
+  return (
+    <Moment id="st-bench" tone="amber" label="Context and benchmarks" className="st-bench">
+      {r && (
+        <>
+          <motion.div className="st-big" variants={rise} custom={0}>{r.v}{r.unit}</motion.div>
+          <Headline i={1}>{fill(under ? BENCH_ST.lead.under : BENCH_ST.lead.over, { name: home.label })}</Headline>
+        </>
+      )}
+      {budget && budget.t > 0 && (
+        <motion.p className="st-p st-strong" variants={rise} custom={2}>
+          {fill(BENCH_ST.budgetLine[voice], { budget: ratioPhrase(d.total, budget.t) })}
+        </motion.p>
+      )}
+      <motion.div className="st-bars" variants={rise} custom={3}>
+        {d.bench.map((b, i) => (
+          <div className={'st-bar-row' + (b.you ? ' you' : '')} key={b.id}>
+            <span className="st-bar-name">{b.label}</span>
+            <span className="st-bar-track" aria-hidden="true">
+              <motion.span
+                className="st-bar-fill"
+                variants={{
+                  hidden: { scaleX: RM ? 1 : 0 },
+                  visible: { scaleX: 1, transition: { duration: 0.7, delay: 0.3 + i * 0.1, ease: [0.25, 1, 0.5, 1] } },
+                }}
+                style={{ width: `${Math.max(1.5, (b.t / max) * 100)}%` }}
+              />
+            </span>
+            <span className="st-bar-val">{fmtT(b.t)} t</span>
+          </div>
+        ))}
+      </motion.div>
+      {d.overshoot && (
+        <motion.p className="st-p st-strong st-overshoot" variants={rise} custom={4}>
+          {d.overshoot.within
+            ? BENCH_ST.overshoot.within[voice]
+            : fill(BENCH_ST.overshoot.line[voice], { date: d.overshoot.date })}
+        </motion.p>
+      )}
+      <motion.p className="st-foot" variants={rise} custom={5}>{BENCH_ST.note}</motion.p>
+    </Moment>
+  );
+}
 
-export function Equivalences({ d, voice, tags }) {
+// ---------------------------------------------------------------------------
+// In real things: the same total counted out in something a person chooses.
+// Pick a unit and the counter re-rolls. Factors and assumptions live in
+// data/equivalences.js and on the method page; nothing here changes a number.
+// ---------------------------------------------------------------------------
+export function Equivalences({ d }) {
   const [sel, setSel] = useState(EQUIVALENCES[0].id);
   const eq = EQUIVALENCES.find((e) => e.id === sel) || EQUIVALENCES[0];
-  const { count, dots, per } = useMemo(() => equivCount(d.total, eq), [d.total, eq]);
+  const { count } = useMemo(() => equivCount(d.total, eq), [d.total, eq]);
   const disp = useAnimatedNumber(count);
   const unit = count >= 1.5 ? eq.unit[1] : eq.unit[0];
-  // A radio group: one tab stop, arrow keys move the choice, and the chosen
-  // chip scrolls into view in the swipeable row on a phone.
-  const onEqKey = (ev) => {
-    const ids = EQUIVALENCES.map((x) => x.id);
-    const i = ids.indexOf(sel);
-    let j = null;
-    if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') j = (i + 1) % ids.length;
-    else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') j = (i - 1 + ids.length) % ids.length;
-    else if (ev.key === 'Home') j = 0;
-    else if (ev.key === 'End') j = ids.length - 1;
-    if (j == null) return;
-    ev.preventDefault();
-    setSel(ids[j]);
-    const btn = ev.currentTarget.querySelector('[data-eq="' + ids[j] + '"]');
-    if (btn) { btn.focus(); btn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
-  };
 
   let cadLine = EQUIV_ST.cadence.year;
   if (eq.cadence !== 'year') {
     const n = eq.cadence === 'day' ? count / 365 : count / 52;
     cadLine = fill(EQUIV_ST.cadence[eq.cadence], { n: fmtCount(n) });
   }
-  const legend = per > 1
-    ? fill(EQUIV_ST.legendMany, { k: per.toLocaleString('en-AU'), unit: eq.unit[1] })
-    : fill(EQUIV_ST.legendOne, { unit: eq.unit[0] });
 
   return (
-    <section className="st-moment st-equiv" id="st-equiv" aria-label="The total in everyday things">
-      <motion.div className="st-center st-wide" initial="hidden" whileInView="visible" viewport={inView}>
-        <motion.div className="sec-tag" data-idx="" variants={rise}>{tags['st-equiv']}</motion.div>
-        <motion.h2 className="st-h2 display" variants={rise} custom={1}>{EQUIV_ST.headline[voice]}</motion.h2>
-        <motion.p className="st-line" variants={rise} custom={2}>{EQUIV_ST.sub[voice]}</motion.p>
-        <motion.div className="st-eq-chips" role="radiogroup" aria-label={EQUIV_ST.chipsLabel} variants={rise} custom={3} onKeyDown={onEqKey}>
-          {EQUIVALENCES.map((e) => (
-            <button
-              key={e.id} type="button"
-              className={'st-eq-chip' + (sel === e.id ? ' on' : '')}
-              role="radio"
-              aria-checked={sel === e.id}
-              tabIndex={sel === e.id ? 0 : -1}
-              data-eq={e.id}
-              onClick={() => setSel(e.id)}
-            >
-              {e.label}
-            </button>
-          ))}
-        </motion.div>
-        <motion.div className="st-eq-stage" variants={rise} custom={4}>
-          <div className="st-eq-big" role="status">
-            <span className="st-eq-num display">{fmtCount(disp)}</span>
-            <span className="st-eq-unit">{unit}</span>
-          </div>
-          <p className="st-eq-cad">{cadLine}</p>
-          {/* The wall of dots: felt scale, one glance. Decorative; the readout
-              above carries the number. */}
-          {/* equivCount snaps the per-dot grain so dots never exceeds 150. */}
-          <div className="st-eq-dots" key={eq.id} aria-hidden="true">
-            {Array.from({ length: dots }).map((_, i) => (
-              <i key={i} style={{ animationDelay: `${Math.min(i * 7, 1100)}ms` }} />
-            ))}
-          </div>
-          <p className="st-eq-legend" aria-hidden="true">{legend}</p>
-          <p className="st-eq-basis">{eq.basis}</p>
-        </motion.div>
-        <motion.p className="st-caveat" variants={rise} custom={5}>{EQUIV_ST.note[voice]}</motion.p>
+    <Moment id="st-equiv" tone="lime" label="The total in everyday things" className="st-equiv">
+      <Kicker>{EQUIV_ST.kicker}</Kicker>
+      <motion.div className="st-eq-readout" variants={rise} custom={1} role="status">
+        <span className="st-big">{fmtCount(disp)}</span>
+        <span className="st-h st-eq-unit">{unit}</span>
       </motion.div>
-    </section>
+      <motion.p className="st-p st-strong" variants={rise} custom={2}>{cadLine}</motion.p>
+      <motion.div className="st-chips" role="group" aria-label={EQUIV_ST.chipsLabel} variants={rise} custom={3}>
+        {EQUIVALENCES.map((e) => (
+          <button
+            key={e.id} type="button"
+            className={'st-chip' + (sel === e.id ? ' on' : '')}
+            aria-pressed={sel === e.id}
+            onClick={() => setSel(e.id)}
+          >
+            {e.label}
+          </button>
+        ))}
+      </motion.div>
+      <motion.p className="st-foot" variants={rise} custom={4}>{eq.basis}</motion.p>
+    </Moment>
   );
 }
 
 // ---------------------------------------------------------------------------
-// 4 · Decisions, not days: how much of the year a handful of trips decided,
-// then the biggest trip re-counted in the visitor's own everyday lines.
-// Numbers from lib/decisions.js; skipped when nothing was flown.
+// Trips: how much of the year a handful of bookings decided. Numbers from
+// lib/decisions.js; skipped when nothing was flown.
 // ---------------------------------------------------------------------------
-const fmtUnits = (v) => (v >= 10 ? String(Math.round(v)) : (Math.round(v * 10) / 10).toString());
-
-export function Trips({ d, voice, tags }) {
+export function Trips({ d, voice }) {
   const tr = d.trips;
   if (!tr) return null;
   const total = Math.max(d.total, 0.001);
   const tripPct = Math.min(100, (tr.tripT / total) * 100);
   const word = tr.count === 1 ? TRIPS_ST.tripWord[0] : TRIPS_ST.tripWord[1];
-  const ex = TRIPS_ST.exchange;
   return (
-    <section className="st-moment st-trips" id="st-trips" aria-label="Decisions, not days">
-      <motion.div className="st-center st-wide" initial="hidden" whileInView="visible" viewport={inView}>
-        <motion.div className="sec-tag" data-idx="" variants={rise}>{tags['st-trips']}</motion.div>
-        <motion.h2 className="st-h2 display" variants={rise} custom={1}>
-          {fill(TRIPS_ST.headline[voice], { n: countWord(tr.count, true), trips: word, pct: tr.pct })}
-        </motion.h2>
-        <motion.p className="st-line" variants={rise} custom={1.5}>
-          {fill(TRIPS_ST.sub[voice], { trip: fmtT(tr.tripT), rest: fmtT(tr.restT) })}
-        </motion.p>
-        <motion.div className="st-trip-bar" variants={rise} custom={2} role="img"
-          aria-label={fill(TRIPS_ST.barAria, { trip: fmtT(tr.tripT, 2), rest: fmtT(tr.restT, 2) })}>
-          <span className="st-trip-seg trips" style={{ width: Math.max(1, tripPct) + '%' }} />
-          <span className="st-trip-seg rest" style={{ width: Math.max(1, 100 - tripPct) + '%' }} />
-        </motion.div>
-        {/* Labels sit under the bar, not inside it: a thin segment would
-            otherwise clip its own name on a phone. */}
-        <motion.div className="st-trip-legend" variants={rise} custom={2.2} aria-hidden="true">
-          <span><i className="trips" /><em>{TRIPS_ST.bar.trips}</em> <b>{fmtT(tr.tripT)} t</b></span>
-          <span><i className="rest" /><em>{TRIPS_ST.bar.rest}</em> <b>{fmtT(tr.restT)} t</b></span>
-        </motion.div>
-        {tr.exchange.length > 0 && (
-          <motion.div className="st-exchange" variants={rise} custom={3}>
-            <div className="st-exchange-title">{ex.title[voice]}</div>
-            <p className="st-exchange-lead">{fill(ex.lead, { name: tr.biggest.name, t: fmtT(tr.biggest.t) })}</p>
-            <ul className="st-exchange-rows">
-              {tr.exchange.map((r) => (
-                <li key={r.id}>
-                  <span className="st-exchange-n display">{fmtUnits(r.value)}</span>
-                  <span>{fill(ex.rows[r.id][r.unit][voice], { n: '' }).trim()}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="st-caveat">{ex.note[voice]}</p>
-          </motion.div>
-        )}
-        <motion.p className="st-punch" variants={rise} custom={4}>
-          {tr.ratio != null && tr.ratio >= 1
-            ? fill(TRIPS_ST.punch.over[voice], { x: (Math.round(tr.ratio * 10) / 10).toString() })
-            : TRIPS_ST.punch.under[voice]}
-        </motion.p>
+    <Moment id="st-trips" tone="berry" label="Trips" className="st-trips">
+      <Headline i={0} xl>
+        {fill(TRIPS_ST.headline[voice], { n: countWord(tr.count, true), trips: word, pct: tr.pct })}
+      </Headline>
+      <motion.div className="st-split" variants={rise} custom={1} role="img"
+        aria-label={fill(TRIPS_ST.barAria, { trip: fmtT(tr.tripT, 2), rest: fmtT(tr.restT, 2) })}>
+        <span className="st-split-seg trips" style={{ flexGrow: Math.max(1, tripPct) }} />
+        <span className="st-split-seg rest" style={{ flexGrow: Math.max(1, 100 - tripPct) }} />
       </motion.div>
-    </section>
+      {/* Labels sit under the bar, not inside it: a thin segment would
+          otherwise clip its own name on a phone. */}
+      <motion.div className="st-split-legend" variants={rise} custom={1.5} aria-hidden="true">
+        <span><i className="trips" />{TRIPS_ST.bar.trips} <b>{fmtT(tr.tripT)} t</b></span>
+        <span><i className="rest" />{TRIPS_ST.bar.rest} <b>{fmtT(tr.restT)} t</b></span>
+      </motion.div>
+      <motion.p className="st-p" variants={rise} custom={2}>
+        {fill(TRIPS_ST.sub[voice], { trip: fmtT(tr.tripT), rest: fmtT(tr.restT) })}
+      </motion.p>
+    </Moment>
   );
 }
 
 // ---------------------------------------------------------------------------
-// 5 · Hotspots: title card, then the ranked bars build.
+// Top sources, as a pack of trading cards: the biggest category on the front,
+// the rest stacked behind. The pack is one button that flips to the next
+// card; the ranked list under it carries the same figures for everyone,
+// assistive tech included.
 // ---------------------------------------------------------------------------
-export function Hotspots({ d, voice, tags, reduced }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  const top = d.ranked[0];
-  const titleO = useTransform(scrollYProgress, [0, 0.08, 0.3, 0.4], [0, 1, 1, 0]);
-  const titleS = useTransform(scrollYProgress, [0, 0.3], [0.92, 1.06]);
-  const numP = useTransform(scrollYProgress, [0.34, 0.52], [0, 1]);
-  const restO = useTransform(scrollYProgress, [0.34, 0.46], [0, 1]);
-  const barsP = useTransform(scrollYProgress, [0.5, 0.85], [0, 1]);
-  if (!top) return null;
-
+export function TopCards({ d, voice }) {
+  const cards = d.ranked.slice(0, 5);
+  const [front, setFront] = useState(0);
+  if (!cards.length) return null;
+  const strip = fill(TOP_ST.strip, { fy: d.fy });
+  const flip = () => setFront((f) => (f + 1) % cards.length);
   return (
-    <section className={'st-moment st-hot' + (reduced ? ' st-static' : '')} id="st-hotspots" ref={ref} aria-label="Hotspots">
-      <div className="st-sticky">
-        <motion.div className="st-hot-title" style={reduced ? undefined : { opacity: titleO, scale: titleS }} aria-hidden="true">
-          <div className="st-kicker">{HOTSPOTS_ST.rankWord} №1</div>
-          <div className="st-hot-name display" style={{ color: top.hex }}>{top.label}</div>
-          <p className="st-line">{top.quip}</p>
-        </motion.div>
-        <motion.div className="st-hot-detail" style={reduced ? undefined : { opacity: restO }}>
-          <h2 className="st-h2 display">{HOTSPOTS_ST.headline[voice]}</h2>
-          {/* The title card is visual-only (aria-hidden, removed under reduced
-              motion), so the quip also lives here: visibly when the card is
-              gone, sr-only otherwise. */}
-          <p className={reduced ? 'st-line' : 'sr-only'}>{HOTSPOTS_ST.rankWord} 1: {top.label}. {top.quip}</p>
-          <div className="st-hot-big">
-            <span className="st-hot-num display" style={{ color: top.hex }}>
-              <ScrubNumber progress={numP} value={top.t} decimals={1} />
-            </span>
-            <span className="st-hot-meta">t · {top.pct}% {HOTSPOTS_ST.ofYear}</span>
-          </div>
-          <div className="st-rank">
-            {d.ranked.map((c, i) => (
-              <StoryBar key={c.id} c={c} i={i} max={top.t} progress={barsP} reduced={reduced} />
-            ))}
-          </div>
-          <p className="st-punch-sm">{HOTSPOTS_ST.punch[voice]}</p>
-        </motion.div>
-        <ScrollHint progress={scrollYProgress} fadeEnd={0.72} />
-      </div>
-    </section>
-  );
-}
-
-function StoryBar({ c, i, max, progress, reduced }) {
-  // Each bar grows over its own slice of the build phase.
-  const lo = i * 0.09;
-  const scaleX = useTransform(progress, [lo, lo + 0.35], [0, 1]);
-  return (
-    <div className="st-rank-row">
-      <span className="st-rank-name"><span className="fp-leg-dot" style={{ background: c.hex }} aria-hidden="true" />{c.label}</span>
-      <span className="st-rank-track" aria-hidden="true">
-        <motion.span className="st-rank-fill" style={{ background: c.hex, scaleX: reduced ? 1 : scaleX, width: `${Math.max(2, (c.t / max) * 100)}%` }} />
-      </span>
-      <span className="st-rank-val">{fmtT(c.t)} t</span>
-    </div>
+    <Moment id="st-top" tone="indigo" label={TOP_ST.headline[voice]} className="st-top">
+      <Headline i={0}>{TOP_ST.headline[voice]}</Headline>
+      <motion.div className="st-pack-wrap" variants={rise} custom={1}>
+        <div className="st-pack" aria-hidden="true">
+          {cards.map((c, k) => {
+            const pos = (k - front + cards.length) % cards.length;
+            return (
+              <div className="st-card" key={c.id} data-pos={Math.min(pos, 3)} style={{ '--c': c.hex, zIndex: cards.length - pos }}>
+                <div className="st-card-body">
+                  <span className="st-card-rank">#{k + 1}</span>
+                  <span className="st-card-name">{c.label}</span>
+                  <span className="st-card-quip">{c.quip}</span>
+                  <span className="st-card-stats">
+                    <span><em>{TOP_ST.stats.t}</em><b>{fmtT(c.t)}</b></span>
+                    <span><em>{TOP_ST.stats.pct}</em><b>{c.pct}%</b></span>
+                  </span>
+                </div>
+                <div className="st-card-strip">
+                  <span>{strip}</span>
+                  <span>{fill(TOP_ST.rank, { n: k + 1 })}</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        {cards.length > 1 && (
+          <button type="button" className="st-pack-btn" onClick={flip} aria-label={TOP_ST.flip} />
+        )}
+      </motion.div>
+      {cards.length > 1 && <motion.p className="st-foot" variants={rise} custom={2}>{TOP_ST.hint}</motion.p>}
+      <motion.ol className="st-toplist" variants={rise} custom={3} aria-label={TOP_ST.listLabel}>
+        {cards.map((c, k) => (
+          <li key={c.id} className={k === front ? 'on' : ''} aria-current={k === front ? 'true' : undefined}>
+            <span className="st-toplist-n">{k + 1}</span>
+            <span className="st-toplist-name">{c.label}</span>
+            <span className="st-toplist-t">{fmtT(c.t)} t</span>
+          </li>
+        ))}
+      </motion.ol>
+    </Moment>
   );
 }
 
 // ---------------------------------------------------------------------------
-// 6 · Worst month
+// Worst month. Only when the months are real and one clearly spikes.
 // ---------------------------------------------------------------------------
-export function WorstMonth({ d, voice, tags }) {
+export function WorstMonth({ d, voice }) {
   if (!d.worst) return null;
   return (
-    <section className="st-moment st-months" id="st-months" aria-label="The worst month">
-      <motion.div className="st-center st-wide" initial="hidden" whileInView="visible" viewport={inView}>
-        <motion.div className="sec-tag" data-idx="" variants={rise}>{tags['st-months']}</motion.div>
-        <motion.h2 className="st-h2 display" variants={rise} custom={1}>{d.worst.name}</motion.h2>
-        <motion.p className="st-line" variants={rise} custom={2}>
-          <CountUp value={d.worst.total} decimals={1} className="st-line-num" /> t {MONTHS_ST.line[voice]}
-        </motion.p>
-        <motion.div className="st-months-chart" variants={rise} custom={3} role="img"
-          aria-label={fill(MONTHS_ST.chartAria, { name: d.worst.name, t: fmtT(d.worst.total) })}>
-          {d.monthly.map((m, i) => (
-            <div className="st-month-col" key={m.key}>
-              {m.worst && <span className="st-month-flag">{fmtT(m.total, 1)} t</span>}
-              <motion.span
-                className={'st-month-bar' + (m.worst ? ' worst' : '')}
-                initial={{ scaleY: 0 }}
-                whileInView={{ scaleY: 1 }}
-                viewport={inView}
-                transition={{ duration: 0.5, delay: 0.15 + i * 0.05, ease: [0.25, 1, 0.5, 1] }}
-                style={{ height: `${Math.max(3, (m.total / d.worst.total) * 100)}%` }}
-              />
-              <span className="st-month-l" aria-hidden="true">{m.letter}</span>
-            </div>
-          ))}
-        </motion.div>
+    <Moment id="st-months" tone="berry" label="The worst month" className="st-months">
+      <Kicker>{MONTHS_ST.kicker[voice]}</Kicker>
+      <Headline i={1}>{d.worst.name}</Headline>
+      <motion.p className="st-p st-strong" variants={rise} custom={2}>
+        {fill(MONTHS_ST.line[voice], { t: fmtT(d.worst.total) })}
+      </motion.p>
+      <motion.div className="st-months-chart" variants={rise} custom={3} role="img"
+        aria-label={fill(MONTHS_ST.chartAria, { name: d.worst.name, t: fmtT(d.worst.total) })}>
+        {d.monthly.map((m, i) => (
+          <div className="st-month-col" key={m.key}>
+            <motion.span
+              className={'st-month-bar' + (m.worst ? ' worst' : '')}
+              initial={{ scaleY: RM ? 1 : 0 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={inView}
+              transition={{ duration: 0.5, delay: 0.15 + i * 0.04, ease: [0.25, 1, 0.5, 1] }}
+              style={{ height: `${Math.max(3, (m.total / d.worst.total) * 100)}%` }}
+            />
+            <span className="st-month-l" aria-hidden="true">{m.letter}</span>
+          </div>
+        ))}
       </motion.div>
-    </section>
+    </Moment>
   );
 }
 
 // ---------------------------------------------------------------------------
-// 7 · Benchmarks
+// The grid swap. Renders only for a United States audit whose electricity
+// line moves materially between the lightest state grid and the heaviest.
+// The numbers are the visitor's own year with one line re-priced.
 // ---------------------------------------------------------------------------
-// A comparison as a big tile: under 100% reads as a percentage, over reads
-// as a multiplier, so "57%" and "5.1×" both land at a glance.
-// The dashboard KPIs use the same helper, so one ratio never reads two ways.
-const ratioLabel = (total, base) => {
-  const { v, unit } = fmtRatio(total, base);
-  return v + unit;
-};
-
-export function Bench({ d, voice, tags }) {
-  const max = Math.max(...d.bench.map((b) => b.t));
-  const tiles = [
-    { key: 'home', base: d.bench[1] },
-    { key: 'global', base: d.bench[2] },
-    { key: 'budget', base: d.bench[3] },
-  ].filter((t) => t.base && t.base.t > 0);
-  return (
-    <section className="st-moment st-bench" id="st-bench" aria-label="Context and benchmarks">
-      <motion.div className="st-center st-wide" initial="hidden" whileInView="visible" viewport={inView}>
-        <motion.div className="sec-tag" data-idx="" variants={rise}>{tags['st-bench']}</motion.div>
-        <motion.h2 className="st-h2 display" variants={rise} custom={1}>{BENCH_ST.headline[voice]}</motion.h2>
-        {/* The synthesis first: one sentence to leave with, then the tiles
-            and bars unpack it. */}
-        {tiles.length === 3 && (
-          <motion.p className="st-line" variants={rise} custom={1.3}>
-            {fill(BENCH_ST.verdict[voice], {
-              t: fmtT(d.total),
-              home: ratioPhrase(d.total, tiles[0].base.t),
-              homeName: tiles[0].base.label,
-              world: ratioPhrase(d.total, tiles[1].base.t),
-              budget: ratioPhrase(d.total, tiles[2].base.t),
-            })}
-          </motion.p>
-        )}
-        <div className="st-bench-tiles">
-          {tiles.map((t, i) => (
-            <motion.div className={'st-bench-tile st-bench-tile-' + t.key} key={t.key} variants={rise} custom={1.5 + i * 0.5}>
-              <span className="st-bench-tile-v display">{ratioLabel(d.total, t.base.t)}</span>
-              <span className="st-bench-tile-l">
-                {(() => {
-                  // The home tile carries the home country's own label.
-                  const label = fill(BENCH_ST.tiles[t.key], { name: t.base.label });
-                  return d.total / t.base.t < 1 ? label : label.replace(/^of /, '');
-                })()}
-              </span>
-              {t.key === 'budget' && <span className="st-bench-tile-aim">{BENCH_ST.benchNoteLabel}</span>}
-            </motion.div>
-          ))}
-        </div>
-        <div className="st-bench-rows">
-          {d.bench.map((b, i) => (
-            <motion.div className="st-bench-row" key={b.label} variants={rise} custom={2 + i}>
-              <span className="st-bench-name" title={b.id === 'budget' ? BENCH_ST.benchNoteTooltip : undefined}>{b.label}</span>
-              <span className="st-bench-track" aria-hidden="true">
-                <motion.span
-                  className={'st-bench-fill' + (b.you ? ' you' : '')}
-                  variants={{
-                    hidden: { scaleX: 0 },
-                    visible: { scaleX: 1, transition: { duration: 0.7, delay: 0.25 + i * 0.12, ease: [0.25, 1, 0.5, 1] } },
-                  }}
-                  style={{ width: `${Math.max(1.5, (b.t / max) * 100)}%` }}
-                />
-              </span>
-              <span className="st-bench-val"><CountUp value={b.t} decimals={1} delay={0.2 + i * 0.12} /> t</span>
-            </motion.div>
-          ))}
-        </div>
-        {d.overshoot && (
-          <motion.div className="st-overshoot" variants={rise} custom={5.5}>
-            <span className="st-overshoot-k">{BENCH_ST.overshoot.kicker}</span>
-            <span className="st-overshoot-line">
-              {d.overshoot.within
-                ? BENCH_ST.overshoot.within[voice]
-                : fill(BENCH_ST.overshoot.line[voice], { date: d.overshoot.date, day: d.overshoot.day })}
-            </span>
-          </motion.div>
-        )}
-        <motion.p className="st-punch-sm" variants={rise} custom={6}>{BENCH_ST.line[voice]}</motion.p>
-        <motion.p className="st-benchnote" variants={rise} custom={7}>{BENCH_ST.benchNote}</motion.p>
-        <motion.p className="st-caveat" variants={rise} custom={8}>{BENCH_ST.caveat}</motion.p>
-      </motion.div>
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// 7b · The grid swap. Renders only for a United States audit whose electricity
-// line moves materially between the lightest state grid and the heaviest, so
-// it is a moment for the people it is true about and absent for everyone else.
-// The numbers are the visitor's own year with one line re-priced, never a
-// reference household: same appliances, same hours, different wire.
-// ---------------------------------------------------------------------------
-export function GridSwap({ d, tags }) {
+export function GridSwap({ d }) {
   const g = d.gridSwap;
   if (!g) return null;
   const max = Math.max(g.dirty.total, g.your.total, g.clean.total);
@@ -841,89 +674,49 @@ export function GridSwap({ d, tags }) {
     { key: 'here', label: fill(GRID_ST.rows.here, { name: g.your.label }), total: g.your.total, you: true },
     { key: 'dirty', label: fill(GRID_ST.rows.dirty, { name: g.dirty.label }), total: g.dirty.total },
   ];
-
   return (
-    <section className="st-moment st-grid" id="st-grid" aria-label="Your grid">
-      <motion.div className="st-center st-wide" initial="hidden" whileInView="visible" viewport={inView}>
-        <motion.div className="sec-tag" data-idx="" variants={rise}>{tags['st-grid']}</motion.div>
-        <motion.h2 className="st-h2 display" variants={rise} custom={1}>{GRID_ST.headline}</motion.h2>
-        <motion.p className="st-line" variants={rise} custom={1.5}>{GRID_ST.sub}</motion.p>
-
-        <div className="st-bench-rows">
-          {rows.map((r, i) => (
-            <motion.div className="st-bench-row" key={r.key} variants={rise} custom={2 + i}>
-              <span className="st-bench-name">{r.label}</span>
-              <span className="st-bench-track" aria-hidden="true">
-                <motion.span
-                  className={'st-bench-fill' + (r.you ? ' you' : '')}
-                  variants={{
-                    hidden: { scaleX: 0 },
-                    visible: { scaleX: 1, transition: { duration: 0.7, delay: 0.25 + i * 0.12, ease: [0.25, 1, 0.5, 1] } },
-                  }}
-                  style={{ width: `${Math.max(1.5, (r.total / max) * 100)}%` }}
-                />
-              </span>
-              <span className="st-bench-val"><CountUp value={r.total} decimals={1} delay={0.2 + i * 0.12} /> t</span>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Every state grid on one log axis, so the shape of the distribution
-            shows: most of the country clusters low and a handful of coal
-            states sit right out on the tail. */}
-        <motion.div className="st-grid-scale" variants={rise} custom={5}>
-          <span className="st-grid-scale-l">{GRID_ST.scaleLabel}</span>
-          <span
-            className="st-grid-axis"
-            role="img"
-            aria-label={fill(GRID_ST.scaleAria, {
-              clean: g.clean.label, cleanV: g.clean.factor.toFixed(4),
-              dirty: g.dirty.label, dirtyV: g.dirty.factor.toFixed(4),
-              here: g.your.label, hereV: g.your.factor.toFixed(4),
-            })}
-          >
-            {g.ticks.map((t) => (
-              <i key={t.key} className={'st-grid-tick' + (t.you ? ' you' : '')} style={{ left: `${t.pos * 100}%` }} />
-            ))}
-            {g.your.pos != null && (
-              <em className="st-grid-you" style={{ left: `${g.your.pos * 100}%` }}>{GRID_ST.yours}</em>
-            )}
-          </span>
-          <span className="st-grid-ends">
-            <span>{g.clean.label} · {g.clean.factor.toFixed(4)}</span>
-            <span>{g.dirty.label} · {g.dirty.factor.toFixed(4)}</span>
-          </span>
-        </motion.div>
-
-        <motion.p className="st-punch" variants={rise} custom={6}>
-          <CountUp value={g.ratio} decimals={0} duration={1.4} className="st-punch-num" />
-          <span className="st-punch-pct">{GRID_ST.punchUnit}</span> {GRID_ST.punch}
-        </motion.p>
-
-        <motion.p className="st-punch-sm" variants={rise} custom={6.5}>
-          {fill(GRID_ST.swing.line, { swing: fmtT(g.swing) })}
-        </motion.p>
-
-        <motion.p className="st-benchnote" variants={rise} custom={7}>{GRID_ST.note}</motion.p>
+    <Moment id="st-grid" tone="amber" label="Your grid" className="st-grid">
+      <Headline i={0}>{GRID_ST.headline}</Headline>
+      <motion.div className="st-big" variants={rise} custom={1}>
+        <CountUp value={g.ratio} decimals={0} duration={1.2} />{GRID_ST.punchUnit}
       </motion.div>
-    </section>
+      <motion.p className="st-p st-strong" variants={rise} custom={2}>{GRID_ST.punch}</motion.p>
+      <motion.div className="st-bars" variants={rise} custom={3}>
+        {rows.map((r, i) => (
+          <div className={'st-bar-row' + (r.you ? ' you' : '')} key={r.key}>
+            <span className="st-bar-name">{r.label}</span>
+            <span className="st-bar-track" aria-hidden="true">
+              <motion.span
+                className="st-bar-fill"
+                variants={{
+                  hidden: { scaleX: RM ? 1 : 0 },
+                  visible: { scaleX: 1, transition: { duration: 0.7, delay: 0.3 + i * 0.1, ease: [0.25, 1, 0.5, 1] } },
+                }}
+                style={{ width: `${Math.max(1.5, (r.total / max) * 100)}%` }}
+              />
+            </span>
+            <span className="st-bar-val">{fmtT(r.total)} t</span>
+          </div>
+        ))}
+      </motion.div>
+      <motion.p className="st-p" variants={rise} custom={4}>{fill(GRID_ST.swing.line, { swing: fmtT(g.swing) })}</motion.p>
+      <motion.p className="st-foot" variants={rise} custom={5}>{GRID_ST.note}</motion.p>
+    </Moment>
   );
 }
 
 // ---------------------------------------------------------------------------
-// 8 · The needle, as a live toy: the top three cuts are switches. Flipping
-// them re-prices the year through the same engine the pathway uses, applied
-// in APPLY_ORDER at full phase, so overlapping levers compose instead of
-// double counting; the standalone figure on each card stays the true
-// "this one alone" number.
+// The needle, as a live toy: the top cuts are switches. Flipping them
+// re-prices the year through the same engine the pathway uses, in sequence,
+// so overlapping levers compose instead of double counting; the figure on
+// each card stays the true "this one alone" number.
 // ---------------------------------------------------------------------------
-export function Needle({ d, profile, agg, voice, tags, onPlan }) {
+export function Needle({ d, profile, agg, voice, onPlan }) {
   const [on, setOn] = useState(() => new Set());
   const reduction = useMemo(() => sequencedCut(profile, agg, [...on]), [profile, agg, on]);
   const newTotal = Math.max(0, agg.total - reduction);
   const disp = useAnimatedNumber(newTotal);
   const pct = agg.total > 0 ? Math.round((reduction / agg.total) * 100) : 0;
-  const budgetFrac = agg.total > 0 ? 2.5 / agg.total : 0;
   const toggle = (id) => setOn((s) => {
     const next = new Set(s);
     if (next.has(id)) next.delete(id); else next.add(id);
@@ -932,151 +725,103 @@ export function Needle({ d, profile, agg, voice, tags, onPlan }) {
 
   if (!d.needle.length) return null;
   return (
-    <section className="st-moment st-needle" id="st-needle" aria-label="How to cut it down">
-      <motion.div className="st-center st-wide" initial="hidden" whileInView="visible" viewport={inView}>
-        <motion.div className="sec-tag" data-idx="" variants={rise}>{tags['st-needle']}</motion.div>
-        <motion.h2 className="st-h2 display" variants={rise} custom={1}>{voice === 'example' ? NEEDLE.headline : NEEDLE.headlineOwn}</motion.h2>
-        <motion.p className="st-line" variants={rise} custom={2}>{NEEDLE.sub[voice]}</motion.p>
-        <div className="st-needle-cards">
-          {d.needle.map((a, i) => {
-            const isOn = on.has(a.id);
-            return (
-              <motion.button
-                type="button"
-                className={'st-needle-card st-needle-btn' + (isOn ? ' on' : '')}
-                key={a.id} variants={rise} custom={3 + i}
-                style={{ '--ac': a.hex }}
-                aria-pressed={isOn}
-                onClick={() => toggle(a.id)}
-              >
-                <span className="st-needle-state" aria-hidden="true">{isOn ? NEEDLE.live.on : NEEDLE.live.off}</span>
-                <span className="st-needle-t display">-<CountUp value={a.pct} decimals={0} delay={0.15 + i * 0.12} /><span className="st-needle-pct">%</span></span>
-                <span className="st-needle-of">{NEEDLE.ofYear} · {fmtT(a.reduction)} {NEEDLE.perYear}</span>
-                <span className="st-needle-name"><span className="fp-action-dot" aria-hidden="true" />{a.action}</span>
-                <span className="st-needle-effort">{a.effortLabel}</span>
-              </motion.button>
-            );
-          })}
-        </div>
-        <motion.div className="st-needle-live" variants={rise} custom={6} role="status">
-          <span className="st-needle-live-l">{NEEDLE.live.label[voice]}</span>
-          <span className="st-needle-live-num display">{fmtT(disp)}<span> t</span></span>
-          <span className="st-needle-live-line">
-            {on.size === 0 ? NEEDLE.live.none : fill(NEEDLE.live.cut, { cut: fmtT(reduction), pct })}
-          </span>
-          <span className="st-needle-track" aria-hidden="true">
-            <span className="st-needle-fill" style={{ '--fill': agg.total > 0 ? Math.min(1, Math.max(0, newTotal / agg.total)) : 0 }} />
-            {budgetFrac > 0 && budgetFrac < 1 && (
-              <span className="st-needle-tick" style={{ left: `${budgetFrac * 100}%` }}>
-                <i /><em>{NEEDLE.live.benchTick}</em>
-              </span>
-            )}
-          </span>
-          {on.size > 1 && <span className="st-caveat">{NEEDLE.live.note}</span>}
-        </motion.div>
-        {d.modeSwap && (
-          <motion.p className="st-benchnote" variants={rise} custom={6.5}>
-            <strong>{NEEDLE.modeSwap.kicker}. </strong>
-            {fill(NEEDLE.modeSwap[d.modeSwap.lead][voice] || NEEDLE.modeSwap[d.modeSwap.lead].own, {
-              km: d.modeSwap.km.toLocaleString(),
-              asIs: fmtT(d.modeSwap.asIs, 2),
-              swapped: fmtT(d.modeSwap.swapped, 2),
-            })}{' '}
-            {fill(NEEDLE.modeSwap.tail, { x: d.modeSwap.ratio })}
-          </motion.p>
-        )}
-        {voice === 'example' && d.commit && (
-          <motion.p className="st-benchnote st-decision" variants={rise} custom={7}>
-            <strong>{NEEDLE.decision.kicker}. </strong>
-            {fill(NEEDLE.decision.line, { c: fmtT(d.commit.committed), o: fmtT(d.commit.open) })}
-          </motion.p>
-        )}
-        <motion.div className="st-share-row" variants={rise} custom={8}>
-          <button type="button" className="btn btn-secondary" onClick={onPlan}>{NEEDLE.cta} ↓</button>
-        </motion.div>
+    <Moment id="st-needle" tone="lime" label="How to cut it down" className="st-needle" wide>
+      <Headline i={0}>{voice === 'example' ? NEEDLE.headline : NEEDLE.headlineOwn}</Headline>
+      <motion.div className="st-needle-live" variants={rise} custom={1} role="status">
+        <span className="st-big">{fmtT(disp)}<span className="st-big-unit"> t</span></span>
+        <span className="st-p st-strong">
+          {on.size === 0 ? NEEDLE.live.none : fill(NEEDLE.live.cut, { cut: fmtT(reduction), pct })}
+        </span>
       </motion.div>
-    </section>
+      <div className="st-needle-cards">
+        {d.needle.map((a, i) => {
+          const isOn = on.has(a.id);
+          return (
+            <motion.button
+              type="button"
+              className={'st-needle-card' + (isOn ? ' on' : '')}
+              key={a.id} variants={rise} custom={2 + i * 0.5}
+              style={{ '--ac': a.hex }}
+              aria-pressed={isOn}
+              onClick={() => toggle(a.id)}
+            >
+              <span className="st-needle-pct">-{a.pct}%</span>
+              <span className="st-needle-name">{a.action}</span>
+              <span className="st-needle-meta">{fmtT(a.reduction)} {NEEDLE.perYear} · {a.effortLabel}</span>
+              <span className="st-needle-state" aria-hidden="true">{isOn ? NEEDLE.live.on : NEEDLE.live.off}</span>
+            </motion.button>
+          );
+        })}
+      </div>
+      {on.size > 1 && <p className="st-foot">{NEEDLE.live.note}</p>}
+      {d.modeSwap && (
+        <motion.p className="st-foot" variants={rise} custom={4}>
+          {fill(NEEDLE.modeSwap[d.modeSwap.lead][voice] || NEEDLE.modeSwap[d.modeSwap.lead].own, {
+            km: d.modeSwap.km.toLocaleString(),
+            asIs: fmtT(d.modeSwap.asIs, 2),
+            swapped: fmtT(d.modeSwap.swapped, 2),
+          })}{' '}
+          {fill(NEEDLE.modeSwap.tail, { x: d.modeSwap.ratio })}
+        </motion.p>
+      )}
+      <motion.div className="st-actions" variants={rise} custom={5}>
+        <button type="button" className="st-quiet" onClick={onPlan}>{NEEDLE.cta} ↓</button>
+      </motion.div>
+    </Moment>
   );
 }
 
 // ---------------------------------------------------------------------------
-// 9 · Outro and share gallery. All the shareable cards are gathered here, in a
-// horizontal scroller, so they never interrupt the reveal itself: someone
-// leaving to post something does it once, at the end.
+// Outro: the sign-off, then every shareable card in one swipeable row.
 // ---------------------------------------------------------------------------
-export function Outro({ d, voice, character, tags, onStart, onExplore, onReplay, onCopyLink, endRef }) {
-  const top = d.ranked[0];
-  // Put a name on the marquee card when we have one: "ADA'S CARBON EMISSIONS".
-  const totalTitle = d.name ? d.name.toUpperCase() + "'S CARBON EMISSIONS" : SHARE_ST.cards.total[voice];
-  const cards = [];
-  // The character leads the gallery: it is the most identity-shaped card, the
-  // one people actually post. The plain total follows for the literal-minded.
-  if (character) {
-    cards.push({
-      key: 'character', kind: 'character', label: 'Your result',
-      linkedIn: {
-        title: SHARE_ST.cards.character[voice], fy: d.fy, name: character.name,
-        tagline: character.tagline, stencil: character.stencil, hex: character.hex,
-        total: fmtT(d.total), badge: character.badge,
+export function Outro({ d, voice, cards, onStart, onExplore, onReplay, onCopyLink, endRef }) {
+  const [spread, setSpread] = useState(false);
+  // What the landscape post's words can draw on: the facts that are true
+  // for this year (lib/spreadCopy.js picks the words).
+  const meta = useMemo(() => {
+    const top = d.ranked[0];
+    const status = (cards.find((c) => c.kind === 'character') || {}).data;
+    return {
+      fy: d.fy, fyNote: d.fyNote, name: voice === 'own' ? d.name : '', voice,
+      facts: {
+        total: d.total,
+        top: top ? { id: top.id, label: top.label, pct: top.pct } : null,
+        trips: d.trips ? { count: d.trips.count, pct: d.trips.pct } : null,
+        overshootDate: d.overshoot && !d.overshoot.within ? d.overshoot.date : '',
+        within: !!(d.overshoot && d.overshoot.within),
+        status: status ? status.name : '',
       },
-      data: {
-        title: SHARE_ST.cards.character[voice], name: character.name, tagline: character.tagline,
-        stencil: character.stencil, hex: character.hex, total: fmtT(d.total), badge: character.badge, axes: [],
-      },
-    });
-  }
-  cards.push({
-    key: 'total', kind: 'total', label: 'The total',
-    data: { title: totalTitle, total: fmtT(d.total), cats: d.ranked.map((c) => ({ label: c.label, t: c.t })) },
-  });
-  if (top) {
-    cards.push({
-      key: 'hotspot', kind: 'hotspot', label: 'Biggest source',
-      data: { title: SHARE_ST.cards.hotspot[voice], rank: 1, label: top.label, t: fmtT(top.t), pct: top.pct, quip: top.quip },
-    });
-  }
-  cards.push({
-    key: 'bench', kind: 'bench', label: 'In context',
-    data: { title: SHARE_ST.cards.bench[voice], rows: d.bench.map((b) => ({ label: b.label, t: b.t, dim: !b.you })) },
-  });
-  if (d.needle.length) {
-    cards.push({
-      key: 'needle', kind: 'needle', label: 'Biggest cuts',
-      data: {
-        title: SHARE_ST.cards.needle[voice],
-        actions: d.needle.map((a) => ({ action: a.action, pct: a.pct, t: fmtT(a.reduction), cost: a.effortLabel })),
-      },
-    });
-  }
-
+    };
+  }, [d, voice, cards]);
   return (
-    <section className="st-moment st-outro" id="st-outro" aria-label="Share">
+    <section className="st-moment st-outro" id="st-outro" data-tone="mix" aria-label="Share">
+      <div className="st-glow" aria-hidden="true"><i /><i /><i /></div>
       <div ref={endRef} className="st-end-sentinel" aria-hidden="true" />
-      <motion.div className="st-center st-wide" initial="hidden" whileInView="visible" viewport={inView}>
-        <motion.div className="sec-tag" data-idx="" variants={rise}>{tags['st-outro']}</motion.div>
-        <motion.h2 className="st-h2 display" variants={rise} custom={1}>{OUTRO.headline[voice]}</motion.h2>
-        <motion.p className="st-line" variants={rise} custom={2}>{OUTRO.sub[voice]}</motion.p>
-
-        <motion.div className="st-gallery" variants={rise} custom={3} role="group" aria-label={OUTRO.galleryLabel}>
+      <motion.div className="st-col st-col-wide" initial="hidden" whileInView="visible" viewport={inView}>
+        <Headline i={0}>{OUTRO.headline}</Headline>
+        <motion.p className="st-p" variants={rise} custom={1}>{OUTRO.sub[voice]}</motion.p>
+        <motion.div className="st-gallery" variants={rise} custom={2} role="group" aria-label={OUTRO.galleryLabel}>
           {cards.map((c) => (
             <GalleryCard key={c.key} kind={c.kind} fy={d.fy} fyNote={d.fyNote} data={c.data} linkedIn={c.linkedIn} label={c.label} />
           ))}
         </motion.div>
-
+        <motion.div className="st-actions" variants={rise} custom={2.5}>
+          <button type="button" className="st-pill st-pill-ghost" onClick={() => setSpread(true)}>{SHARE_ST.spread.open}</button>
+        </motion.div>
+        {spread && <SpreadSheet cards={cards} meta={meta} onClose={() => setSpread(false)} />}
+        <motion.div className="st-actions" variants={rise} custom={3}>
+          {voice === 'example' && (
+            <button type="button" className="st-pill" onClick={onStart}>{OUTRO.start} →</button>
+          )}
+          {onCopyLink && <CopyButton className="st-pill st-pill-ghost" onCopy={onCopyLink} label={SHARE_ST.copyLink} doneLabel={SHARE_ST.copyLinkDone} iconSize={16} />}
+          <button type="button" className="st-quiet" onClick={onExplore}>{OUTRO.explore} ↓</button>
+          <button type="button" className="st-quiet" onClick={onReplay}>{OUTRO.again}</button>
+        </motion.div>
         {voice === 'example' && (
-          <motion.p className="st-bridge" variants={rise} custom={3.5}>
+          <motion.p className="st-foot" variants={rise} custom={4}>
             {OUTRO.bridge.line} <a href="../work/">{OUTRO.bridge.cta} →</a>
           </motion.p>
         )}
-
-        <motion.div className="st-share-row" variants={rise} custom={4}>
-          {onCopyLink && <CopyButton className="btn btn-secondary" onCopy={onCopyLink} label={SHARE_ST.copyLink} doneLabel={SHARE_ST.copyLinkDone} iconSize={16} />}
-          <button type="button" className="fp-linkbtn" onClick={onExplore}>{OUTRO.explore} ↓</button>
-          {voice === 'example' && (
-            <button type="button" className="fp-linkbtn st-outro-start" onClick={onStart}>{OUTRO.start}</button>
-          )}
-          <button type="button" className="st-quiet st-outro-again" onClick={onReplay}>{OUTRO.again}</button>
-        </motion.div>
       </motion.div>
     </section>
   );

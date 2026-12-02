@@ -24,9 +24,15 @@ export const CARDS = [
     meshSeed: 20261202,
   },
   {
+    // Year in Carbon wears the reveal's own look (see drawWrapped in draw.js).
     out: 'og-footprint.png',
-    headline: ["What's your", 'carbon footprint?'],
-    chips: ['Flights', 'Driving', 'Home', 'Food', 'Freight', 'Stuff'],
+    kind: 'wrapped',
+    badge: '2026 Carbon Wrapped',
+    headline: ["What's your", 'year in carbon?'],
+    // The one card with a line under its headline (my call, December 2026):
+    // it says what the page is for someone who has never heard of it.
+    sub: 'A three-minute guided audit of your carbon emissions',
+    chips: ['Flights', 'Transport', 'Energy', 'Food', 'Freight', 'Goods'],
     meshSeed: 20260722,
   },
   {

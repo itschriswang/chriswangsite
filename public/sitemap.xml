@@ -11,12 +11,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://itschriswang.com/footprint/</loc>
+    <loc>https://itschriswang.com/year-in-carbon/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://itschriswang.com/footprint/method/</loc>
+    <loc>https://itschriswang.com/year-in-carbon/method/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

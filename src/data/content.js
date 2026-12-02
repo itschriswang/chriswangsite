@@ -11,7 +11,7 @@ export const NAV_LINKS = [
   { href: '#scenario', label: 'Decarb model' },
   { href: '#experience', label: 'Experience' },
   { href: 'work/', label: 'Work samples', external: true },
-  { href: 'footprint/', label: 'Year in Carbon', external: true },
+  { href: 'year-in-carbon/', label: 'Year in Carbon', external: true },
 ];
 
 // Years since a start date, to the nearest whole year: a part year of six
@@ -214,7 +214,7 @@ export const TOOLS = [
   },
   {
     n: '02', icon: 'house', color: 'var(--matcha)',
-    name: 'Year in Carbon', spec: 'footprint', span: 3, href: 'footprint/',
+    name: 'Year in Carbon', spec: 'footprint', span: 3, href: 'year-in-carbon/',
     what: 'A full personal emissions model across ten categories, with a guided audit, an abatement planner, a forecast pathway and an animated summary of the year at the end.',
     proves: 'Explaining emissions to people outside the field without loosening the method behind the numbers.',
     tags: ['Cited factor set', 'Abatement planner', 'Basis of preparation'],
@@ -366,7 +366,7 @@ export const FOOTER = {
       links: [
         { label: 'Decarb model', href: '#scenario' },
         { label: 'Work samples', href: 'work/' },
-        { label: 'Year in Carbon', href: 'footprint/' },
+        { label: 'Year in Carbon', href: 'year-in-carbon/' },
       ],
     },
   ],

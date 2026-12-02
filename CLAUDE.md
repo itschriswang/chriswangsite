@@ -26,12 +26,20 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   nearest loaded face, and adding one changes how that text renders. The font's
   sources (the lettering sheets, the OTF and TTF files and the build script)
   stay out of this public repository.
+  The one exception is the Year in Carbon reveal (`src/footprint/story/`), which
+  parodies Spotify Wrapped and has its own type: Special Gothic Expanded One for
+  statements and figures, Special Gothic Condensed One for the trading cards
+  (both `@fontsource`, imported in `story.css` only, so no other page loads
+  them), and IBM Plex Sans for anything read (the monospace and Space Grotesk tokens are gone here too). Its buttons are fully rounded
+  white pills, like the original's. Neither rule leaves the story.
 - Public pages: the main profile (`index.html` → `src/main.jsx` → `App.jsx`), a
   standalone work-samples page (`work/index.html` → `src/work/main.jsx`) at
-  `/work/`, the Life Footprint dashboard (`footprint/index.html` →
-  `src/footprint/main.jsx`) at `/footprint/`, and its basis of preparation
-  (`footprint/method/index.html` → `src/footprint/method/main.jsx`) at
-  `/footprint/method/`.
+  `/work/`, Year in Carbon (`year-in-carbon/index.html` →
+  `src/footprint/main.jsx`) at `/year-in-carbon/`, and its basis of preparation
+  (`year-in-carbon/method/index.html` → `src/footprint/method/main.jsx`) at
+  `/year-in-carbon/method/`. The old `/footprint/` and `/footprint/method/`
+  addresses are forwarding pages in `public/footprint/` (outside the build,
+  like `404.html`), so links shared before December 2026 still land.
 - Drafts, not deployed (see **The drafts** below): Target
   Tracker at `/targets/`, Cost Per Wear at `/fashion/`, Super Fund Holdings at
   `/super/` (methodology at `/super/method/`), Grid Intensity at `/grid/`,
@@ -47,8 +55,8 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
 |---|---|
 | `src/components/` | Main-page sections (Hero, Bio, Scenario, Tools + its `ToolSpecimen` charts, Experience, Contact) plus the shared SiteFooter (big lime card with signup + link columns, used by the home and work pages), shared Chrome (nav, skip link), the shared hand-drawn `Icons` set (round line art, one matcha accent shape per glyph, used beside sec-tags on every page), `TreeRings` (a seeded, generated vector cross-section drawn under the home hero's year tiles and cropped into the band's bottom-right corner, lime line-work on the dark hero ground, decoration only; the hero opens the home page on the `--night` ground in `:root`, the one dark the site uses, shared with the tools band and the work page's intro), and the hero backdrops: `ContourField` (canvas) on the home, work, footprint and fashion intros, `Aurora` (WebGL) on the footprint and fashion intros only. `ToolNav.jsx` carries the shared nav + compact footer for the standalone tool pages, all of them drafts now (`/grid/`, `/super/`, `/targets/`, `/fashion/`, `/progress/`, `/daily/`). `ToolCard.jsx` is the one tool tile, used by the home page's Tools band and by the drafts index. `Gate.jsx` is the passphrase screen in front of the drafts. Two shared controls sit alongside them: `Range.jsx` (every slider on the site, see the convention below) and `CopyButton.jsx` (every copy-to-clipboard action). |
 | `src/work/` | Work-samples page: `WorkApp`, `Baseline`, `CaseStudy`, data in `workData.js`, styles in `work.css`. Its intro is the same dark `--night` opening as the home hero (contour field only; the tree rings stay on the home page). |
-| `src/footprint/` | Year in Carbon page (called Life Footprint until December 2026, and still `footprint` in code and in its `/footprint/` address, so existing links keep working): calculation engine and factor data in `lib/` and `data/` (keep rigorous; every factor cites its source), the Wrapped-style reveal in `story/` (WebGL carbon field, carbon characters, share cards; its dark sections stand on `--night`, and the cover takes the site's lime-bright accent and pill button while the rest of the story keeps its matcha), the intro, which opens like the home hero (the `--night` ground, the contour field, the headline in Plex Sans bold) with the worked example's year as a pulsing `CarbonField` on the right (`pulse`; `SwarmDots` is its still face), guided audit in `Onboarding.jsx`, dashboard sections alongside. Copy lives in `data/copy.js` and `data/storyCopy.js`. |
-| `src/footprint/method/` | The basis of preparation page (`/footprint/method/`): the written method plus the live factor tables, rendered from the same factor set the engine prices from. |
+| `src/footprint/` | Year in Carbon page (called Life Footprint until December 2026; still `footprint` in code, but its address is `/year-in-carbon/`, with `/footprint/` forwarding). Never call the page or the tool a footprint in copy the visitor reads ("carbon footprint" as the thing being measured is fine): calculation engine and factor data in `lib/` and `data/` (keep rigorous; every factor cites its source), the reveal in `story/`, a deliberate, tongue-in-cheek parody of Spotify Wrapped ("2026 Carbon Wrapped", trading cards, a "carbon status"): every moment is one dark `--night` screen with its own colour wash, the page snaps screen to screen while the story is in view, a segmented progress bar runs across the top, and a round Next and a "Share this story" pill run along the bottom. Keep it short: one statement and one number per screen, supporting detail in the dashboard and on the method page, no tease-then-reveal screen pairs. It has its own type and button rules, set out under Stack (WebGL carbon field, carbon characters, share cards). The characters stay made of carbon dots: each emblem is a bold filled silhouette (bolt, doughnut, aeroplane, trophy) traced onto a 26-cell stencil in `data/characters.js`, filled densely by the particle field, blended between the character's colour and its partner (`emblemPartner()` in `lib/emblem.js`) with a foil sweep in the field. The outro also builds a landscape post (`SpreadSheet.jsx`, `drawSpread()` in `lib/shareCard.js`): up to four of the visitor's cards fanned beside a headline, 1200 × 627, with a headline the visitor picks from the ones true for their year (`lib/spreadCopy.js`, options in `SHARE_ST.spread.headlines`, tested in `tests/spread-copy.test.js`); no sentence under it. Guided audit in `Onboarding.jsx`, which wears the reveal's look through `survey.css` (the dark ground, a colour wash per step, the wide face for questions, white pills) by re-pointing the site tokens inside the dialog rather than restyling each control, dashboard sections alongside. Copy lives in `data/copy.js` and `data/storyCopy.js`. |
+| `src/footprint/method/` | The basis of preparation page (`/year-in-carbon/method/`): the written method plus the live factor tables, rendered from the same factor set the engine prices from. |
 | `src/fashion/` | Cost Per Wear (`/fashion/`): fashion brand transparency lookup. `FashionApp.jsx` holds the page spine: lookup, compare, the personal lens ("what you can't know": user-picked concerns read against a brand's disclosure statuses, never a brand ranking), directory, the ownership-map treemap in the dark spotlight band, the tabbed field guide (materials, certifications, regulation, claim check), the signals explainer, and the backlog with its dated change log. Between the directory and the field guide sits the Garment Studio (`Studio.jsx`: carbon footprint estimator with live CO2e particle streams, fabric comparator, supply chain mapper over the dot-matrix world map, circularity scorecard; all studio factors are indicative published-LCA estimates and the UI says so once, plainly). All brand data, studio factors, lens concerns, changelog and editorial copy in `data.js`, styles in `fashion.css` (layered on `global.css` tokens like the footprint pages), intent in `design-notes.md`. Every company shows its real logo via `BrandLogo` (walked through the keyless `LOGO_SOURCES` provider chain by `BRAND_DOMAIN` in `data.js`), with a generated woven-label monogram (`deriveMonogram`/`SEGMENT_STYLE`) as the automatic fallback. |
 | `src/grid/` | Grid Intensity (`/grid/`): live NEM emissions-intensity view ("run it now or wait") plus the Scope 2 explorer (location-based vs market-based factors with GreenPower/PPA and LGC toggles). Copy and factors in `data.js`, styles in `grid.css` (`gi-` prefix). |
 | `src/daily/` | Sustainability Daily (`/daily/`): two independent daily games, Guess the Footprint and Greenwash or Not, each with its own streak and share card. Puzzles rotate deterministically by date; results and streaks live in localStorage only. Item and claim pools with sources in `data.js`; the claim reasoning stays consistent with the Cost Per Wear claim checker. Styles in `daily.css` (`dy-` prefix). |
@@ -88,7 +96,7 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
 - **All editorial copy is data**, not JSX. Add or edit words in `src/data/`,
   never inline in components.
 - **The basis of preparation stays in sync.** The footprint's method page
-  (`/footprint/method/`, rendered from `METHOD` in `src/footprint/data/copy.js`
+  (`/year-in-carbon/method/`, rendered from `METHOD` in `src/footprint/data/copy.js`
   by `src/footprint/Method.jsx`) is the written record of the model. Any change
   to the footprint engine, factors, abatement options, pathway or forecasting
   logic, boundary or exclusions must update the basis of preparation page in
@@ -183,7 +191,12 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   three things and nothing else: a headline in IBM Plex Sans bold whose lime
   second line names the page, a colour-chip row of what the tool covers, and the dotted carbon mesh on the right. No eyebrow, support line, monogram or
   footer (removed in December 2026: they repeated the chips and read as
-  generated). **Whenever a page
+  generated). The one exception is Year in Carbon's card (`kind: 'wrapped'`,
+  `drawWrapped()` in `draw.js`), which wears the reveal's look because the page
+  is a Wrapped parody: the `--night` ground with the story's colour wash, the
+  lime "2026 Carbon Wrapped" badge, the headline in Special Gothic Expanded
+  One, one line under it saying what the page is (the only card with a support line), and pill chips, with the same carbon mesh on the right.
+  **Whenever a page
   gets a major function or UI pass, regenerate its card in the same change** so
   the link preview reflects the page, then commit the updated PNG and keep the
   page's `og:image:alt` in sync. Card copy and motifs live in

@@ -106,15 +106,19 @@ it derived.
 
 ## Freight
 
-- Air long-haul with RF: 1.10 kg/t-km, DEFRA 2024 verified cell. The
-  2025/2026 editions revised air freight DOWN (~-18 to -23%), so this reads
-  conservative; exact 2026 cell to confirm at refresh.
-- Sea container: 0.016 kg/t-km (verified, stable across 2024-2025 quotes).
-- Road HGV average laden: 0.108 kg/t-km (DEFRA 2024 baseline; 2026 moved
-  +12-13% on lower observed payloads; refresh note).
+Read cell for cell from the 2026 full set in this folder, sheet "Freighting
+goods" (direct, tank-to-wheel; the well-to-tank side is on its own sheet and
+is not added, so these lines read light by that share).
+
+- Air, long-haul freight flight with RF: 0.89939 kg/t-km (D100); 18% below
+  the 2024 cell of 1.10. WTT would add 0.13516 (about 15%).
+- Sea, container ship average: 0.01612 kg/t-km (E159).
+- Road, average laden non-refrigerated HGV: 0.10356 kg/t-km (D63).
 - Per parcel 0.75 kg CO2-e: order-of-magnitude midpoint of courier corporate
   disclosures (GLS, UPS, DPD, Hermes, PostNL: 0.4-1.2 kg/parcel; Siragusa
   et al. 2022, Sustainability 14(23):16085). Labelled indicative on page.
+- Overseas order by air (survey): 3 kg flown 8,000 km at the air cell, about
+  22 kg an order. No source here fixes a typical parcel mass; likely high.
 
 ## Diet
 

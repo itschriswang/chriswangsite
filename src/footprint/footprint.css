@@ -27,8 +27,8 @@
 }
 
 /* Headings balance their lines; long prose avoids orphans. */
-.fp-h1, .fp-h2, .fp-method-block h2, .ob-pane h3, .st-h1, .st-h2, .st-hot-name, .st-char-name { text-wrap: balance; }
-.fp-sub, .fp-intro-p, .fp-method-block p, .fp-exclusions li, .fp-card-sub, .st-line { text-wrap: pretty; }
+.fp-h1, .fp-h2, .fp-method-block h2, .ob-pane h3 { text-wrap: balance; }
+.fp-sub, .fp-intro-p, .fp-method-block p, .fp-exclusions li, .fp-card-sub { text-wrap: pretty; }
 
 /* ---- Intro ----
    The same dark opening as the home hero: the --night ground, the contour
@@ -833,4 +833,37 @@
 @media (pointer: coarse), (max-width:680px){
   .fp-footer-back{ display:inline-flex; align-items:center; min-height:44px; }
   .fp-table a{ display:inline-flex; align-items:center; min-height:44px; }
+}
+
+/* ===================================================================
+   METHOD PAGE: ONE MEASURE (wider than a phone)
+   Paragraphs, cards and tables share one reading column, rather than
+   68ch text inside full-canvas cards beside tables of a third width. On a
+   phone the stacked rows above take over.
+   =================================================================== */
+@media (min-width: 681px) {
+  #fp-method .canvas > * { max-width: 56rem; }
+  #fp-method .fp-method-block p,
+  #fp-method .fp-ftable-cap,
+  #fp-method .fp-ftable-src,
+  #fp-method .fp-table.fp-table-narrow { max-width: none; }
+  #fp-method .fp-method-block p { font-size: 1rem; line-height: 1.7; }
+}
+
+/* ===================================================================
+   LEAVING THE REVEAL
+   The reveal ends on --night and the dashboard is the light editorial
+   page, so the hand-off is a fade rather than a cut: the mode bar takes the
+   reveal's dark, and the dashboard opens on it and eases to its own ground
+   over the first stretch, before its title. Nothing moves; it is the
+   ground that changes as you scroll out of the story.
+   =================================================================== */
+.fp-modebar{ background:var(--night); border-bottom-color:transparent; }
+#fp-dash{
+  background:linear-gradient(to bottom,
+    var(--night) 0,
+    color-mix(in oklch, var(--night) 70%, var(--bg)) 4rem,
+    color-mix(in oklch, var(--night) 25%, var(--bg)) 9rem,
+    var(--bg) 14rem);
+  padding-top:calc(clamp(3rem,7vw,5rem) + 9rem);
 }
