@@ -900,6 +900,21 @@ section { position:relative; }
   .spec-plate-tall{ height:150px; }
 }
 .spec-svg{ display:block; }
+/* Year in Carbon's plate takes the reveal's colour wash: two still bands of
+   the story's indigo and lime, low, so the chart reads first. Still, not
+   drifting as in the story, because the profile page holds still. */
+.tool-spec-wrapped{
+  background:
+    radial-gradient(70% 55% at 100% 0%, color-mix(in srgb,var(--indigo) 34%,transparent), transparent 70%),
+    radial-gradient(60% 50% at 0% 100%, color-mix(in srgb,var(--lime-bright) 14%,transparent), transparent 70%),
+    rgba(0,0,0,0.18);
+}
+.tool-card:hover .tool-spec-wrapped{
+  background:
+    radial-gradient(70% 55% at 100% 0%, color-mix(in srgb,var(--indigo) 40%,transparent), transparent 70%),
+    radial-gradient(60% 50% at 0% 100%, color-mix(in srgb,var(--lime-bright) 16%,transparent), transparent 70%),
+    rgba(0,0,0,0.24);
+}
 .tool-spec-cap{
   display:block; margin-top:0.55rem; padding-top:0.5rem;
   border-top:1px solid rgba(216,221,202,0.1);

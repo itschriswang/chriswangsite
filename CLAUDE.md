@@ -31,7 +31,10 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   statements and figures, Special Gothic Condensed One for the trading cards
   (both `@fontsource`, imported in `story.css` only, so no other page loads
   them), and IBM Plex Sans for anything read (the monospace and Space Grotesk tokens are gone here too). Its buttons are fully rounded
-  white pills, like the original's. Neither rule leaves the story.
+  white pills, like the original's. Neither rule leaves the story, with one
+  exception: the home page's Year in Carbon tool card sets its total in
+  Special Gothic Expanded One (imported in `ToolSpecimen.jsx`), because that
+  card is drawn as a still from the reveal.
 - Public pages: the main profile (`index.html` → `src/main.jsx` → `App.jsx`), a
   standalone work-samples page (`work/index.html` → `src/work/main.jsx`) at
   `/work/`, Year in Carbon (`year-in-carbon/index.html` →
@@ -185,6 +188,11 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   measured, not scaled: the plate reports its pixel size and the svg takes a 1:1
   viewBox from it, so every chart takes `(w, h)` and computes its geometry.
   Animation is skipped outright under `prefersReducedMotion()`, not sped up.
+  The specimens share one strict palette (the card's accent, ink, rule), except
+  Year in Carbon's (`kind: 'wrapped'`), which wears the reveal's look: the lime
+  "2026 Carbon Wrapped" badge, the total in the wide face, pills in the story's
+  headline inks (copied into `WRAP_INK`; keep them in step with `--st-*` in
+  `story.css`) and a still colour wash on its plate.
 - **Share thumbnails are generated, and kept current.** Every page's Open
   Graph card (`public/og-<page>.png`) is rendered by `scripts/og`
   (`npm run og:cards`) as one dark card in a shared visual family, carrying
