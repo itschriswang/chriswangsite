@@ -249,7 +249,13 @@ function BottomBar({ active, chapters, cards, onShare }) {
       {next && (
         <button type="button" className="st-next" onClick={() => goToMoment(next.id)} aria-label={CHROME.next + ': ' + next.label}>
           <span className="st-next-l" aria-hidden="true">{CHROME.next}</span>
-          <span className="st-next-btn" aria-hidden="true">↓</span>
+          <span className="st-next-btn" aria-hidden="true">
+            {/* Drawn, not typed: a text arrow sits off-centre in its own
+                glyph box, so it never lands in the middle of the circle. */}
+            <svg viewBox="0 0 20 20" width="18" height="18" focusable="false">
+              <path d="M10 3.5 V16 M4.5 10.5 L10 16 L15.5 10.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
         </button>
       )}
       {card && (

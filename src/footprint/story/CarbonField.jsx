@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Renderer, Program, Geometry, Mesh } from 'ogl';
 import { prefersReducedMotion } from '../../utils/media';
-import { stencilCells, stencilPoints, drawEmblemDots, drawEmblemParticles, lighten, emblemPartner } from '../lib/emblem';
+import { stencilPoints, drawEmblemDots, drawEmblemParticles, lighten, emblemPartner } from '../lib/emblem';
 import { swarmKgPerDot } from '../lib/dots';
+import { latticePoints, outlinePoints, shapeMask } from '../lib/halftone';
 export { swarmKgPerDot };
 
 // The carbon field: a WebGL particle system where one particle is 10 kg of
@@ -86,25 +87,19 @@ function swarmTargets(n, radius) {
   return pts;
 }
 
-// n jittered points over a category stencil. Unlike stencilPoints (which
-// wraps cell-first and would draw only the top rows when particles are
-// scarce), this strides evenly across the cells, so a small category still
-// sketches the whole silhouette rather than a fragment of it.
-function shapePoints(stencil, n) {
-  const cells = stencilCells(stencil);
-  if (!cells.length || !n) return [];
-  const rows = stencil.length;
-  const cols = Math.max(...stencil.map((r) => r.length));
-  const jitter = 0.8 / Math.max(rows, cols);
-  const pts = [];
-  for (let i = 0; i < n; i++) {
-    const cell = cells[Math.floor((i * cells.length) / n) % cells.length];
-    const a = ((i * 0.618033) % 1) * 2 - 1;
-    const b = ((i * 0.754877) % 1) * 2 - 1;
-    pts.push({ x: cell.x + a * jitter, y: cell.y + b * jitter });
+// Category shapes are rasterised once to an alpha mask; the mask is what the
+// halftone lattice samples, so cache it per shape object.
+const MASKS = new WeakMap();
+const maskFor = (shape) => {
+  if (!MASKS.has(shape)) {
+    const inside = shapeMask(shape);
+    MASKS.set(shape, { inside, outline: new Map() });
   }
-  return pts;
-}
+  return MASKS.get(shape);
+};
+// Below this many dots a filled silhouette breaks up; the shape is traced as
+// an outline instead.
+const OUTLINE_BELOW = 220;
 
 export default function CarbonField({
   mode, total, categories = [], stencil = null, hex = '#B5C42B',
@@ -181,8 +176,21 @@ export default function CarbonField({
     };
 
     const base = swarmTargets(N, 0.72);
+    // Dots that are drawing a category shape: they sit still on their lattice
+    // point at one even size, so the silhouette reads as a halftone print.
+    const shaped = new Uint8Array(N);
+    const baseSizes = new Float32Array(N);
+    let shapeSpacing = 0;
+    let fieldPx = 0;
+    const applySizes = () => {
+      // Each shaped dot fills about 60% of the gap to its neighbours.
+      const d = shapeSpacing && fieldPx ? Math.max(2, Math.min(7, shapeSpacing * (fieldPx / 2) * 0.62)) : 0;
+      for (let i = 0; i < N; i++) sizes[i] = shaped[i] && d ? d : baseSizes[i];
+    };
     const rebuildTargets = () => {
       const { mode: m, focus: f, stencil: st, shapes: sh } = stateRef.current;
+      shaped.fill(0);
+      shapeSpacing = 0;
       if (m === 'emblem' && st) {
         const pts = stencilPoints(st, N);
         if (!pts.length) return;
@@ -193,17 +201,31 @@ export default function CarbonField({
         // particles are counted first so the whole shape gets sketched.
         const shape = fi >= 0 && sh && sh[f] ? sh[f] : null;
         let shapePts = null;
+        // A small category draws its shape a little smaller and, below
+        // OUTLINE_BELOW dots, as an outline: too few dots to fill a car still
+        // trace one. Size then reads as weight too.
+        let shapeScale = 0.72;
         if (shape) {
           let count = 0;
           for (let i = 0; i < N; i++) if (catOf[i] === fi) count++;
-          shapePts = shapePoints(shape, count);
+          shapeScale = 0.72 * Math.max(0.7, Math.min(1, Math.sqrt(count / 420)));
+          const m = maskFor(shape);
+          if (count < OUTLINE_BELOW) {
+            if (!m.outline.has(count)) m.outline.set(count, outlinePoints(shape, m.inside, count));
+            shapePts = m.outline.get(count);
+          } else {
+            shapePts = latticePoints(m.inside, count);
+          }
         }
+        shapeSpacing = shapePts && shapePts.spacing ? shapePts.spacing * shapeScale : 0;
         let si = 0;
         for (let i = 0; i < N; i++) {
+          shaped[i] = 0;
           if (fi >= 0 && catOf[i] === fi && shapePts && shapePts.length) {
             const p = shapePts[si++] || shapePts[0];
-            target[i * 2] = p.x * 0.72;
-            target[i * 2 + 1] = p.y * 0.72;
+            shaped[i] = 1;
+            target[i * 2] = p.x * shapeScale;
+            target[i * 2 + 1] = p.y * shapeScale;
           } else if (fi >= 0 && catOf[i] === fi) {
             // No silhouette carried: gather into a tight inner disc.
             const a = seeds[i] * Math.PI * 2;
@@ -238,6 +260,7 @@ export default function CarbonField({
       pos[i * 2] = Math.cos(a) * (1.4 + seeds[i]);
       pos[i * 2 + 1] = Math.sin(a) * (1.4 + ((i * 0.754877) % 1));
       sizes[i] = 2.2 + seeds[i] * 2.6;
+      baseSizes[i] = sizes[i];
       // Distance from the disc's centre (0 to 1) sets when the pulse reaches
       // the dot; a little of its seed breaks the rings up.
       const bx = base[i * 2], by = base[i * 2 + 1];
@@ -286,6 +309,9 @@ export default function CarbonField({
       renderer.setSize(w, h);
       // Keep the field square-ish so emblems never stretch.
       program.uniforms.uScale.value = w > h ? [h / w, 1] : [1, w / h];
+      fieldPx = Math.min(w, h);
+      applySizes();
+      geometry.attributes.size.needsUpdate = true;
     };
     resize();
     window.addEventListener('resize', resize);
@@ -321,7 +347,11 @@ export default function CarbonField({
       lastT = t;
       const { mode: m, focus: f, hex: hx, pulse: pl } = stateRef.current;
       const sig = m + '|' + (f || '') + '|' + hx;
-      if (sig !== lastSig) { lastSig = sig; rebuildTargets(); setColors(m); geometry.attributes.color.needsUpdate = true; }
+      if (sig !== lastSig) {
+        lastSig = sig; rebuildTargets(); setColors(m); applySizes();
+        geometry.attributes.color.needsUpdate = true;
+        geometry.attributes.size.needsUpdate = true;
+      }
       program.uniforms.uShimmer.value = m === 'emblem' ? 1 : 0;
 
       const spring = m === 'emblem' ? 4.2 : f ? 2.8 : 1.6;
@@ -343,7 +373,7 @@ export default function CarbonField({
         let ay = (target[iy] * breathe - pos[iy]) * spring;
         // Gentle organic wobble, calmer once an emblem or a shape has formed.
         // The pulsing hero field drifts least, so it holds its disc and the ripple does the moving.
-        const w = m === 'emblem' ? 0.05 : f ? 0.08 : pl ? 0.05 : 0.22;
+        const w = shaped[i] ? 0.012 : m === 'emblem' ? 0.05 : f ? 0.08 : pl ? 0.05 : 0.22;
         ax += Math.sin(time * (0.6 + seeds[i]) + seeds[i] * 40) * w;
         ay += Math.cos(time * (0.5 + seeds[i]) + seeds[i] * 60) * w;
         if (pointer.on) {
