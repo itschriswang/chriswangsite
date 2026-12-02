@@ -171,7 +171,7 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   the Life Footprint carbon field, and nowhere else (the ambient dot field
   behind the decarbonisation model was removed in December 2026). The one
   other place is the Year in Carbon intro, which carries the same field as a
-  pulsing disc of the worked example's year (one dot to 10 kg). Do not scatter
+  pulsing disc of the worked example's year (one dot to 10 kg, or the next round weight up, 20, 25, 50, when a heavy year would pass the dot ceiling). Do not scatter
   either motif onto pages where it would not carry its meaning.
 - **Every tool card draws a chart from that tool's real data.** The specimens
   (`src/components/ToolSpecimen.jsx`, data in `src/data/specimens.js`) are small

@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Renderer, Program, Geometry, Mesh } from 'ogl';
 import { prefersReducedMotion } from '../../utils/media';
 import { stencilCells, stencilPoints, drawEmblemDots, drawEmblemParticles, lighten, emblemPartner } from '../lib/emblem';
+import { swarmKgPerDot } from '../lib/dots';
+export { swarmKgPerDot };
 
 // The carbon field: a WebGL particle system where one particle is 10 kg of
 // CO2-e, so the audited year is literally on screen as matter. Two modes:
@@ -60,18 +62,15 @@ void main() {
 }
 `;
 
-const KG_PER_PARTICLE = 10;
-
-// How many particles a field draws. The swarm aims for one per 10 kg, held
-// between 240 and a ceiling (900 on a phone, 1,400 otherwise) so a heavy year
-// still runs smoothly; an emblem needs a dense field to read as a solid
-// silhouette, so it always gets at least 1,500. Exported so the cover's
-// "every dot is" note states what a dot really weighs on this screen.
+// How many particles a field draws. The swarm draws exactly one per
+// swarmKgPerDot(); an emblem needs a dense field to read as a solid
+// silhouette, so it always gets 1,500 to 2,400 whatever the weight.
 export function particleCount(total, mode, small) {
-  const perKg = Math.round((total * 1000) / KG_PER_PARTICLE);
-  return mode === 'emblem'
-    ? Math.max(1500, Math.min(small ? 1800 : 2400, perKg))
-    : Math.max(240, Math.min(small ? 900 : 1400, perKg));
+  if (mode === 'emblem') {
+    const perKg = Math.round((total * 1000) / 10);
+    return Math.max(1500, Math.min(small ? 1800 : 2400, perKg));
+  }
+  return Math.max(1, Math.round((total * 1000) / swarmKgPerDot(total, small)));
 }
 
 // Golden-angle disc: category-contiguous so the swarm forms readable arcs.

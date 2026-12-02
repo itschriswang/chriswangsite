@@ -89,7 +89,8 @@ function DataControls({ onExport, onImportFile, onReset, onShare }) {
 export default function FootprintApp() {
   const seed = useMemo(() => buildSeedProfile(), []);
   // The hero's dots are always the worked example's year, so they do not change
-  // with a visitor's own audit: one dot is 10 kg, coloured by category.
+  // with a visitor's own audit: one dot is a round weight (10 kg, or 20 on a
+  // phone, see lib/dots.js), coloured by category.
   const heroAgg = useMemo(() => aggregate(seed), [seed]);
   const heroCats = useMemo(() => CATEGORIES
     .map((c) => ({ id: c.id, hex: c.hex, share: heroAgg.byCategory[c.id] || 0 }))

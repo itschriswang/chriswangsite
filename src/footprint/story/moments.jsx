@@ -3,7 +3,7 @@ import { animate, motion } from 'framer-motion';
 import { canHover, prefersReducedMotion } from '../../utils/media';
 import CopyButton from '../../components/CopyButton';
 import Range from '../../components/Range';
-import CarbonField, { particleCount } from './CarbonField';
+import CarbonField, { swarmKgPerDot } from './CarbonField';
 import { CountUp } from './CountUp';
 import { fmtT, fmtRatio } from '../data/copy';
 import { categoryShapes } from '../data/shapes';
@@ -200,7 +200,7 @@ export function GalleryCard({ kind, data, fy, fyNote, linkedIn, label }) {
 // the field draws, so the legend never claims a weight the dots do not have.
 const kgPerDot = (total) => {
   const small = typeof window !== 'undefined' && window.innerWidth < 700;
-  return Math.max(1, Math.round((total * 1000) / particleCount(total, 'swarm', small)));
+  return swarmKgPerDot(total, small);
 };
 
 export function Cover({ d, voice, onStart, reduced, gated, onSeeExample }) {
