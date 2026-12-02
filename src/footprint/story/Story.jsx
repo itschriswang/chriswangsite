@@ -275,6 +275,7 @@ export default function Story({ profile, agg, macc, voice, onStart, onSkip, onEn
   const cards = useMemo(() => shareCardsFor(d, voice, character), [d, voice, character]);
   const [active, setActive] = useState('st-cover');
   const [chromeOn, setChromeOn] = useState(true);
+  const [bottomOn, setBottomOn] = useState(true);
   const [sharing, setSharing] = useState(null);
   // The lock-in guess (own voice only). Locked means locked: the verdict on
   // the total moment reads from it. It is kept on the audit in this browser
@@ -322,17 +323,33 @@ export default function Story({ profile, agg, macc, voice, onStart, onSkip, onEn
     return () => obs.disconnect();
   }, [onEnd, gated]);
 
-  // The story chrome belongs to the story: once the visitor scrolls past it
-  // into the dashboard, the bars step aside. The page snaps moment to moment
-  // only while the story is on screen, so the dashboard scrolls freely.
+  // The story chrome belongs to the story: each bar shows only while the story
+  // is behind it. The top bar steps aside once the story's foot rises within
+  // a bar's height of the top of the screen, the bottom bar once the foot
+  // lifts off the bottom, so neither ever sits over the dashboard. Measured
+  // on scroll rather than by an observer, because an observer counts an edge
+  // that only touches its band as still on screen. The page snaps moment to
+  // moment only while the top bar is up, so the dashboard scrolls freely.
   useEffect(() => {
     const el = rootRef.current;
-    if (!el || !('IntersectionObserver' in window)) return undefined;
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { setChromeOn(e.isIntersecting); });
-    }, { rootMargin: '0px 0px -40% 0px' });
-    obs.observe(el);
-    return () => obs.disconnect();
+    if (!el) return undefined;
+    const BAR = 88;
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const foot = el.getBoundingClientRect().bottom;
+      setChromeOn(foot > BAR);
+      setBottomOn(foot > window.innerHeight - 1);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
   useEffect(() => {
     const html = document.documentElement;
@@ -378,7 +395,7 @@ export default function Story({ profile, agg, macc, voice, onStart, onSkip, onEn
           </div>
         </header>
       )}
-      {chromeOn && <BottomBar active={active} chapters={chapters} cards={cards} onShare={setSharing} />}
+      {bottomOn && <BottomBar active={active} chapters={chapters} cards={cards} onShare={setSharing} />}
       {sharing && (
         <ShareSheet
           kind={sharing.kind}
