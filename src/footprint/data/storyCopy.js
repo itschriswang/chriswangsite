@@ -95,10 +95,10 @@ export const GUESS = {
 // their year before it lands. Locked means locked.
 export const LOCKIN = {
   headline: 'Call it before it lands',
-  sub: 'How many tonnes was your year? The benchmarks are marked on the scale.',
-  sliderLabel: 'Your guess, tonnes of CO₂-e',
+  sub: 'How many tonnes was your year? A few reference points are marked on the scale.',
+  sliderLabel: 'Your guess, in tonnes',
   marks: {
-    budget: '1.5°C',
+    budget: 'Safe share',
     global: 'World',
     peer: 'Chris',
     // The home mark reads the country off the benchmark data.
@@ -119,19 +119,26 @@ export const TOTAL = {
   chipsLabel: 'Tap a category to watch it take shape',
   chipsHint: 'Tap a category to watch it take shape.',
   kicker: { example: 'My {fy} in carbon', own: 'Your {fy} in carbon' },
-  unit: 'tonnes CO₂-e',
+  unit: 'tonnes of greenhouse gas',
   // One instant everyday anchor beside the number, so the unit means
   // something in the same breath it is read. "Equivalent to", so it never
   // reads as trips actually taken.
   anchor: 'Equivalent to about {n} {unit}.',
+  // The plain verdict the number needs: over or inside the 2.5 t a year a
+  // person can emit if warming is held near 1.5°C. The bench screen gives
+  // the ratio, so this line carries no figure of its own.
+  verdict: {
+    over: 'Over the 2.5 t climate-safe share for one person.',
+    within: 'Inside the 2.5 t climate-safe share for one person.',
+  },
   // The "-e", explained once, in a line.
-  eNote: 'CO₂-e rolls every greenhouse gas into one number.',
+  eNote: 'Every greenhouse gas, counted as carbon dioxide (CO₂-e).',
   // The guess, settled. Shown only when a guess was locked in; "close" is
-  // within ten percent either way. "Over" is the common result and should not
-  // read as a pass: the 2.5 t line is the one to beat.
+  // within ten percent either way. The verdict line above already says where
+  // the year sits against 2.5 t, so these only settle the guess.
   guess: {
     under: 'You guessed {g} t. It ran {d} t bigger than that.',
-    over: 'You guessed {g} t. It came in {d} t under, but the line to beat is 2.5 t.',
+    over: 'You guessed {g} t. It came in {d} t lighter than that.',
     close: 'You guessed {g} t. Within {pct}%. Not bad at all.',
   },
 };
@@ -205,37 +212,36 @@ export const MONTHS_ST = {
 };
 
 export const BENCH_ST = {
-  // The big figure leads: "69%" or "2.3×", then what it is of.
+  // The big figure leads: "58%" or "6.2×" of the climate-safe share, the one
+  // comparison that says whether the year is a problem.
   lead: {
-    under: 'of the {name}',
-    over: 'the {name}',
+    under: 'of a climate-safe share',
+    over: 'a climate-safe share',
   },
-  // {budget} arrives pre-phrased ("58% of" or "2.2 times") from ratioPhrase.
-  budgetLine: {
-    example: 'And {budget} the 2.5 t a year we need to be at by 2030.',
-    own: 'And {budget} the 2.5 t a year we need to be at by 2030.',
-  },
+  // What the share is, in one plain line.
+  shareLine: 'A climate-safe share is 2.5 t a person a year by 2030. If everyone lived on that, warming could stay near 1.5°C.',
   rows: {
     you: { example: 'Me', own: 'You' },
     // The home-country row's label comes from the benchmark data itself
     // (Australian, American or New Zealand average), set where the bench
     // rows are built in Story.jsx.
     global: 'World average',
-    budget: '1.5°C benchmark',
+    budget: 'Climate-safe share',
   },
-  // Personal overshoot day: the date the 2.5 t budget ran out at this pace.
+  // Personal overshoot day: the date the 2.5 t share ran out at this pace.
   overshoot: {
     line: {
-      example: 'At my pace, a whole year of 2.5 t was gone by {date}.',
-      own: 'At your pace, a whole year of 2.5 t was gone by {date}.',
+      example: 'At my pace, I had used up a whole year\'s share by {date}.',
+      own: 'At your pace, you had used up a whole year\'s share by {date}.',
     },
     within: {
-      example: 'I stayed inside 2.5 t all year.',
-      own: 'You stayed inside 2.5 t all year. Hardly anyone does.',
+      example: 'I stayed inside the share all year.',
+      own: 'You stayed inside the share all year. Hardly anyone does.',
     },
   },
-  // One line of honesty, in small type: the averages are not like for like.
-  note: 'National and world averages count whole economies, so they take in more than this survey does.',
+  // Why someone can sit under the national average and still be well over
+  // the share: the averages are a whole economy divided by its people.
+  note: 'National and world averages spread a whole economy, industry and farming included, across its people, so most people land under them.',
 };
 
 // The grid swap. United States audits only, and only when the swing is worth a
@@ -298,7 +304,7 @@ export const NEEDLE = {
     none: 'Tap a card and watch the number fall.',
     cut: '{cut} t off · down {pct}%',
     note: 'Some of these overlap, so switching on more than one never double counts.',
-    benchTick: '2.5 t benchmark',
+    benchTick: '2.5 t safe share',
     on: 'On',
     off: 'Off',
   },
@@ -416,22 +422,13 @@ export const CHARACTER_ST = {
   kicker: { example: 'My carbon status', own: 'Your carbon status' },
   badge: {
     kicker: 'Rare result',
-    note: 'Inside the 2.5 t benchmark.',
+    note: 'Inside the 2.5 t climate-safe share.',
   },
   // The verdict's bridge to action. {label} is the biggest category.
   hook: {
     example: 'Want it lower? Start with {label}.',
     own: 'Want it lower? Start with {label}.',
   },
-};
-
-// One-line phrasing helpers for the ratio sentences: under one reads as a
-// percentage, over as a multiplier, matching the benchmark tiles.
-export const ratioPhrase = (total, base) => {
-  const r = total / base;
-  return r < 1
-    ? Math.round(r * 100) + '% of'
-    : (Math.round(r * 10) / 10).toString().replace(/\.0$/, '') + ' times';
 };
 
 export const OB = {

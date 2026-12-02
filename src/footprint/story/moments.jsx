@@ -11,10 +11,11 @@ import ShareSheet from './ShareSheet';
 import SpreadSheet from './SpreadSheet';
 import { renderShare } from '../lib/shareCard';
 import { EQUIVALENCES, equivCount } from '../data/equivalences';
+import { BUDGET_T } from '../data/characters';
 import { sequencedCut } from '../lib/decisions';
 import {
   COVER, YEAR, LOCKIN, TOTAL, EQUIV_ST, TRIPS_ST, TOP_ST,
-  MONTHS_ST, BENCH_ST, GRID_ST, NEEDLE, OUTRO, SHARE_ST, fill, ratioPhrase, countWord,
+  MONTHS_ST, BENCH_ST, GRID_ST, NEEDLE, OUTRO, SHARE_ST, fill, countWord,
 } from '../data/storyCopy';
 
 // The reveal reads like a year-end music recap: a dark screen per moment, one
@@ -439,6 +440,7 @@ export function TotalReveal({ d, voice, guess, reduced }) {
           </motion.div>
           <motion.p className="st-big-unit" variants={rise} custom={1}>{TOTAL.unit}</motion.p>
           {anchorLine && <motion.p className="st-p st-strong" variants={rise} custom={2}>{anchorLine}</motion.p>}
+          <motion.p className="st-p" variants={rise} custom={2}>{d.total > BUDGET_T ? TOTAL.verdict.over : TOTAL.verdict.within}</motion.p>
           {guessLine && <motion.p className="st-p st-verdict" variants={rise} custom={3}>{guessLine}</motion.p>}
           <motion.p className="st-foot" variants={rise} custom={4}>{TOTAL.eNote}</motion.p>
         </motion.div>
@@ -486,22 +488,17 @@ export function TotalReveal({ d, voice, guess, reduced }) {
 // ---------------------------------------------------------------------------
 export function Bench({ d, voice }) {
   const max = Math.max(...d.bench.map((b) => b.t));
-  const home = d.bench.find((b) => b.id === 'home');
   const budget = d.bench.find((b) => b.id === 'budget');
-  const r = home && home.t > 0 ? fmtRatio(d.total, home.t) : null;
-  const under = home && d.total < home.t;
+  const r = budget && budget.t > 0 ? fmtRatio(d.total, budget.t) : null;
+  const under = budget && d.total < budget.t;
   return (
     <Moment id="st-bench" tone="amber" label="Context and benchmarks" className="st-bench">
       {r && (
         <>
           <motion.div className="st-big" variants={rise} custom={0}>{r.v}{r.unit}</motion.div>
-          <Headline i={1}>{fill(under ? BENCH_ST.lead.under : BENCH_ST.lead.over, { name: home.label })}</Headline>
+          <Headline i={1}>{under ? BENCH_ST.lead.under : BENCH_ST.lead.over}</Headline>
+          <motion.p className="st-p st-strong" variants={rise} custom={2}>{BENCH_ST.shareLine}</motion.p>
         </>
-      )}
-      {budget && budget.t > 0 && (
-        <motion.p className="st-p st-strong" variants={rise} custom={2}>
-          {fill(BENCH_ST.budgetLine[voice], { budget: ratioPhrase(d.total, budget.t) })}
-        </motion.p>
       )}
       <motion.div className="st-bars" variants={rise} custom={3}>
         {d.bench.map((b, i) => (

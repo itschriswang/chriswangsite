@@ -57,7 +57,7 @@ export const DASH = {
     // wider boundary than a personal footprint.
     aus: 'vs the {short}',
     ausNote: 'National emissions per person · {t} t',
-    budget: 'vs the 1.5°C benchmark',
+    budget: 'vs a climate-safe share',
     largest: 'biggest single item',
   },
   trendTitle: 'The year, month by month',
@@ -141,8 +141,8 @@ export const PLAN = {
     savesExample: 'about ${n} a year back in my pocket',
     none: 'Nothing switched on yet. Flip a change and watch the year come down.',
     line: '{n} change{s} on. Your year would have come to {t} t instead of {base} t, down {pct}%',
-    over: '{gap} t over the 2.5 t benchmark',
-    within: 'inside the 2.5 t benchmark',
+    over: '{gap} t over the 2.5 t climate-safe share',
+    within: 'inside the 2.5 t climate-safe share',
     saves: 'about ${n} a year back in your pocket',
     costs: 'about ${n} a year net, upfront costs spread out',
     evens: 'roughly cost-neutral over the year',
@@ -490,7 +490,7 @@ export const METHOD = {
   interpret: {
     title: 'How to read the result',
     paras: [
-      'The total is compared against three published benchmarks: your home country\'s per-person average (Australian, American or New Zealand), the world average, and a 1.5°C-aligned lifestyle benchmark of 2.5 t a person by 2030. The two averages are national figures that count whole economies, mining, farming and industry included, so they are broader than a personal footprint, and most personal totals land under them. The Australian average is the government\'s own inventory figure, which nets off the land sector; the American, New Zealand and world averages are EDGAR figures that leave it out. None of them counts international flights, which a personal footprint does. The 2.5 t figure is a lifestyle benchmark of the same kind this calculator estimates. Before you guess your own number, the guess slider marks all three, plus my worked example\'s total, priced live on this same calculator, as the one bearing on exactly your boundary.',
+      'The total is compared against three published benchmarks: your home country\'s per-person average (Australian, American or New Zealand), the world average, and a 1.5°C-aligned lifestyle benchmark of 2.5 t a person by 2030, called the climate-safe share on the page. The two averages are national figures that count whole economies, mining, farming and industry included, so they are broader than a personal footprint, and most personal totals land under them. The Australian average is the government\'s own inventory figure, which nets off the land sector; the American, New Zealand and world averages are EDGAR figures that leave it out. None of them counts international flights, which a personal footprint does. The 2.5 t figure is a lifestyle benchmark of the same kind this calculator estimates. Before you guess your own number, the guess slider marks all three, plus my worked example\'s total, priced live on this same calculator, as the one bearing on exactly your boundary.',
       'The reveal\'s decisions moment adds up your trips (flights, the hotel nights recorded on them, and taxis taken abroad) against everything else in the year. The split by scope sits in the detail below the reveal.',
       'By default this calculator leaves out the wider basket of goods and services, so a core total understates a full consumption footprint. The optional detail step adds a screening estimate of that basket (clothing, electronics, entertainment, health, other); even with it switched on a few things stay out, so the gap to the benchmark is if anything larger than it looks.',
     ],
@@ -557,6 +557,7 @@ export const METHOD = {
   changes: {
     title: 'Changes in this edition',
     items: [
+      'The reveal now explains its numbers in plain words. The total reads in tonnes of greenhouse gas with a line saying whether it sits over or inside 2.5 t, the comparison screen leads with the year against that 2.5 t (now called the climate-safe share) rather than the national average, and a note says why most people land under the national and world averages. No figure moved.',
       'The optional question on a newly built home, and the construction carbon it added, is gone. It charged only the first owner, every year they lived there and never anyone after them, left renters of the same home out, and rested on a wide per-square-metre range. Construction carbon of homes and cars is now named in the exclusions instead. A saved audit that carried the line drops it on load.',
       'The plan no longer draws a ten-year pathway or a cost curve. The changes you switch on are now read as this year replayed with them in place, which is the part the audit can stand behind; a decade of assumed grid decline and phase-in added little to it.',
       'The Australian average is now the government\'s own figure, 16.3 t a person for the year to June 2026 from DCCEEW\'s quarterly inventory update, in place of the EDGAR / JRC figure of 22.3 t for 2024. The government\'s figure nets off the land sector, which EDGAR leaves out, so it reads lower; the American, New Zealand and world averages stay on EDGAR.',
