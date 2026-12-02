@@ -89,7 +89,8 @@ function DataControls({ onExport, onImportFile, onReset, onShare }) {
 export default function FootprintApp() {
   const seed = useMemo(() => buildSeedProfile(), []);
   // The hero's dots are always the worked example's year, so they do not change
-  // with a visitor's own audit: one dot is 10 kg, coloured by category.
+  // with a visitor's own audit: one dot is a round weight (10 kg, or 20 on a
+  // phone, see lib/dots.js), coloured by category.
   const heroAgg = useMemo(() => aggregate(seed), [seed]);
   const heroCats = useMemo(() => CATEGORIES
     .map((c) => ({ id: c.id, hex: c.hex, share: heroAgg.byCategory[c.id] || 0 }))
@@ -99,6 +100,9 @@ export default function FootprintApp() {
   const [mode, setMode] = useState(own ? 'mine' : 'example');
   const [seedPlanEnabled, setSeedPlanEnabled] = useState(seed.plan.enabled);
   const [onboarding, setOnboarding] = useState(false);
+  // A visitor without an audit of their own lands on the front door, which
+  // starts theirs. My worked example plays only once they ask for it.
+  const [exampleOpen, setExampleOpen] = useState(false);
   const [toast, setToast] = useState('');
   const [snapshot, setSnapshot] = useState(() => decodeSnapshot());
   // A shared link stays available as a dashboard overlay after the banner is
@@ -108,7 +112,8 @@ export default function FootprintApp() {
     if (s) { saveFriend(s); return s; }
     return loadFriend();
   });
-  // The reveal story opens for first-time visitors; shared-snapshot links and
+  // The reveal story opens for first-time visitors (behind the front door
+  // until they start an audit or ask for mine); shared-snapshot links and
   // returning visitors land straight on the dashboard.
   const [storyOpen, setStoryOpen] = useState(() => !decodeSnapshot() && !storySeen());
   // Which closed year is on screen; null means the open year.
@@ -135,6 +140,7 @@ export default function FootprintApp() {
       }
       : own;
   const voice = isExample ? 'example' : 'own';
+  const gated = !own && !snapshot && !exampleOpen;
   // The open year is due to close once today passes its end date.
   const rolloverDue = !isExample && !archived && todayIso() > own.period.end;
 
@@ -371,6 +377,12 @@ export default function FootprintApp() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
+  const onSeeExample = () => {
+    setExampleOpen(true);
+    setStoryOpen(true);
+    window.setTimeout(() => document.getElementById('st-year')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' }), 60);
+  };
+
   const dismissSnapshot = () => {
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
     setSnapshot(null);
@@ -381,9 +393,9 @@ export default function FootprintApp() {
       {/* While the guided audit is open, the whole page behind it is inert:
           declaratively, so a story remount mid-flow is covered too. */}
       <div inert={onboarding ? '' : undefined}>
-      <SkipLink />
+      {!gated && <SkipLink />}
 
-      {storyOpen && (
+      {(storyOpen || gated) && (
         <Story
           key={voice}
           profile={profile}
@@ -398,14 +410,17 @@ export default function FootprintApp() {
           onCopyLink={onShare}
           onGuessLock={onGuessLock}
           lastYear={lastYear}
+          gated={gated}
+          onSeeExample={onSeeExample}
         />
       )}
 
       {/* The reveal carries its own chrome (home mark, skip, rail); the site
           nav would otherwise stick to the top the moment you scroll past the
           story, reappearing out of nowhere. It mounts once the story closes. */}
-      {!storyOpen && <FootprintNav />}
+      {!storyOpen && !gated && <FootprintNav />}
 
+      {!gated && (
       <main id="main-content">
         {snapshot && (() => {
           // A taste of the reveal, not a table: the recipient should feel the
@@ -460,7 +475,7 @@ export default function FootprintApp() {
             <div className="canvas fp-intro-grid">
               <div className="fp-intro-copy">
                 <h1 className="fp-h1 display">
-                  <SplitText text={INTRO.h1a} /> <SplitText text={INTRO.h1b} accentIndex={1} />
+                  <SplitText text={INTRO.h1a} /> <SplitText text={INTRO.h1b} accentIndex={INTRO.h1Accent} />
                 </h1>
                 {INTRO.paras.map((p, i) => <p className="fp-intro-p" key={i}>{p}</p>)}
                 {INTRO.chips.length > 0 && (
@@ -469,9 +484,9 @@ export default function FootprintApp() {
                   </div>
                 )}
                 <div className="fp-ctas">
-                  <button type="button" className="btn btn-primary fp-btn" onClick={onStart}>{INTRO.ctaStart} →</button>
+                  <button type="button" className="btn btn-primary fp-btn" onClick={onStart}>{INTRO.ctaStart}</button>
                   <a className="btn btn-secondary" href="#fp-dash">{INTRO.ctaExample}</a>
-                  <button type="button" className="fp-replay" onClick={onReplay}>▶ {DASH_EXTRA.replayChip}</button>
+                  <button type="button" className="fp-replay" onClick={onReplay}>{DASH_EXTRA.replayChip}</button>
                 </div>
                 <span className="fp-disc">{INTRO.disc}</span>
               </div>
@@ -554,7 +569,7 @@ export default function FootprintApp() {
         <Dashboard agg={agg} period={profile.period} compares={compares} country={profile.settings.country} />
         {!archived && (
           <Plan
-            macc={macc} pathway={pathway} plan={profile.plan} onToggle={onToggle} voice={voice}
+            profile={profile} agg={agg} macc={macc} plan={profile.plan} onToggle={onToggle} voice={voice}
             dwellingNudge={dwellingNudge} onDwellingAnswer={onDwellingAnswer}
             periodEnd={isExample ? null : profile.period.end} total={agg.total}
           />
@@ -564,6 +579,7 @@ export default function FootprintApp() {
         )}
         <MethodLink />
       </main>
+      )}
 
       {/* One footer, one contentinfo landmark: the site footer carries the
           way home that the compact strip used to duplicate. */}

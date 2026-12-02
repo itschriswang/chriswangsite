@@ -50,6 +50,14 @@ export const COVER = {
     own: 'Your year in carbon, from the answers you gave.',
   },
   start: 'Calculate your own',
+  // The front door for anyone without an audit yet: their own year first,
+  // mine only if they ask for it.
+  gate: {
+    h1: 'Your year in carbon',
+    sub: 'Answer a few questions about your flights, driving, power and food, and get your year back in tonnes, Wrapped style. About three minutes. Your answers stay in your browser.',
+    start: 'Start your audit',
+    example: 'Or see mine first',
+  },
   // The field behind the words, explained. {kg} is what one dot really
   // weighs on this screen: the field caps its dot count, so a heavy year on
   // a phone runs above the nominal 10 kg a dot.
@@ -300,12 +308,20 @@ export const NEEDLE = {
 export const OUTRO = {
   headline: 'Whew, what a year',
   sub: {
-    example: 'Now go and work out yours.',
-    own: 'Now go and do something about it.',
+    example: 'Yours takes about three minutes.',
+    own: 'Share your cards, or see what would bring it down.',
   },
   galleryLabel: 'Shareable cards',
   explore: 'See the detail',
   start: 'Calculate your own',
+  // The front door for anyone without an audit yet: their own year first,
+  // mine only if they ask for it.
+  gate: {
+    h1: 'Your year in carbon',
+    sub: 'Answer a few questions about your flights, driving, power and food, and get your year back in tonnes, Wrapped style. About three minutes. Your answers stay in your browser.',
+    start: 'Start your audit',
+    example: 'Or see mine first',
+  },
   again: 'Watch it again',
   // Worked example only: the bridge for the reader who came for the
   // professional work rather than their own number.
@@ -356,7 +372,7 @@ export const SHARE_ST = {
     note: '1200 × 900 · LinkedIn and X',
     // Under the headline: what the tool is, and where to find it, in the
     // sharer's voice like the headline.
-    line: 'A three-minute guided audit of my carbon emissions, from flights to food.',
+    line: 'My flights, driving, power and food, added up in tonnes.',
     cta: 'I worked out mine at',
     tag: '{fy} Carbon Wrapped',
     pickLabelHead: 'Headline',
@@ -509,7 +525,7 @@ export const DASH_EXTRA = {
     note: 'Priced on the same boundary and factors. Diamonds mark the overlaid year.',
     overlaid: 'Overlaid: {label}, {t} t total.',
   },
-  replayChip: 'Replay the reveal',
+  replayChip: 'Watch the reveal again',
   characterLabel: 'Result',
 };
 

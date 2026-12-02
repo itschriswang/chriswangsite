@@ -242,9 +242,6 @@ export const ADVANCED_DEFAULTS = {
   clothingMode: 'items',
   clothingItems: { tops: 0, jumpers: 0, trousers: 0, dresses: 0, coats: 0, shoes: 0 },
   clothingMonth: 0, electronicsMonth: 0, entertainmentMonth: 0, healthMonth: 0, otherGoodsMonth: 0,
-  // Home embodied carbon is opt-in and new-build only: off by default, and an
-  // existing (already-built) home stays off, so skipping adds nothing.
-  homeNewBuild: false, homeAreaM2: 0,
 };
 
 // Typical starting gas figure per country, in the local unit (roughly the
@@ -517,17 +514,6 @@ export function buildProfileFromOnboarding(a, opts = {}) {
     }));
   });
 
-  // Optional home embodied carbon: only for a home built or bought new. The
-  // whole-home upfront figure is split per adult and amortised over 50 years
-  // by the engine, so it lands as a small annual share, not a one-off spike.
-  if (a.homeNewBuild && a.homeAreaM2 > 0) {
-    entries.push(E({
-      category: 'dwelling', date: period.end, period_months: 12, label: 'Home embodied carbon (onboarding)',
-      meta: { dwelling: a.dwelling, areaM2: Math.round(a.homeAreaM2), wholeHousehold: true },
-      notes: 'From the optional detail: a ' + (a.dwelling === 'apartment' ? 'new apartment' : 'new-build home')
-        + ' of about ' + Math.round(a.homeAreaM2) + ' m², its upfront (A1-A5) carbon amortised over 50 years and split per adult. Indicative only.',
-    }));
-  }
   return {
     schema: 'cw-footprint/2',
     kind: 'own',

@@ -3,7 +3,7 @@ import { animate, motion } from 'framer-motion';
 import { canHover, prefersReducedMotion } from '../../utils/media';
 import CopyButton from '../../components/CopyButton';
 import Range from '../../components/Range';
-import CarbonField, { particleCount } from './CarbonField';
+import CarbonField, { SwarmDots, particleCount, swarmKgPerDot } from './CarbonField';
 import { CountUp } from './CountUp';
 import { fmtT, fmtRatio } from '../data/copy';
 import { categoryShapes } from '../data/shapes';
@@ -200,20 +200,57 @@ export function GalleryCard({ kind, data, fy, fyNote, linkedIn, label }) {
 // the field draws, so the legend never claims a weight the dots do not have.
 const kgPerDot = (total) => {
   const small = typeof window !== 'undefined' && window.innerWidth < 700;
-  return Math.max(1, Math.round((total * 1000) / particleCount(total, 'swarm', small)));
+  return swarmKgPerDot(total, small);
 };
 
-export function Cover({ d, voice, onStart, reduced }) {
+export function Cover({ d, voice, onStart, reduced, gated, onSeeExample }) {
   const name = voice === 'own' && d.name ? ', ' + d.name : '';
+  // The front door: a visitor without an audit starts their own, and my
+  // year plays only if they ask for it. The field behind is decoration here,
+  // so it carries no legend.
+  if (gated) {
+    const G = COVER.gate;
+    return (
+      <section className="st-moment st-cover st-cover-gate" id="st-cover" data-tone="mix" aria-label="Opening">
+        <div className="st-glow" aria-hidden="true"><i /><i /><i /></div>
+        <CarbonField
+          mode="swarm"
+          total={d.total}
+          categories={d.ranked.map((c) => ({ id: c.id, hex: c.hex, share: c.t }))}
+          alpha={0.5}
+          className="st-field st-cover-field"
+        />
+        <motion.div className="st-col" initial="hidden" animate="visible">
+          <motion.p className="st-brand" variants={rise}>{fill(COVER.brand, { fy: d.fy })}</motion.p>
+          <motion.h1 className="st-h st-h-xl" variants={rise} custom={1}>{G.h1}</motion.h1>
+          <motion.p className="st-p" variants={rise} custom={2}>{G.sub}</motion.p>
+          <motion.div className="st-actions st-gate-actions" variants={rise} custom={3}>
+            <button type="button" className="st-pill" onClick={onStart}>{G.start} →</button>
+            <button type="button" className="st-gate-example" onClick={onSeeExample}>{G.example}</button>
+          </motion.div>
+        </motion.div>
+      </section>
+    );
+  }
   return (
     <section className="st-moment st-cover" id="st-cover" data-tone="mix" aria-label="Opening">
       <div className="st-glow" aria-hidden="true"><i /><i /><i /></div>
+      {/* Without WebGL the still disc stands in, drawn at the same count, so
+          the legend below stays true. Under reduced motion there is neither
+          field nor legend: the cover keeps its words clear. */}
       <CarbonField
         mode="swarm"
         total={d.total}
         categories={d.ranked.map((c) => ({ id: c.id, hex: c.hex, share: c.t }))}
         alpha={0.5}
         className="st-field st-cover-field"
+        fallback={reduced ? null : (
+          <SwarmDots
+            categories={d.ranked.map((c) => ({ hex: c.hex, share: c.t }))}
+            count={particleCount(d.total, 'swarm', typeof window !== 'undefined' && window.innerWidth < 700)}
+            className="st-cover-static"
+          />
+        )}
       />
       <motion.div className="st-col" initial="hidden" animate="visible">
         <motion.p className="st-brand" variants={rise}>{fill(COVER.brand, { fy: d.fy })}</motion.p>
@@ -518,7 +555,7 @@ export function Equivalences({ d }) {
     <Moment id="st-equiv" tone="lime" label="The total in everyday things" className="st-equiv">
       <Kicker>{EQUIV_ST.kicker}</Kicker>
       <motion.div className="st-eq-readout" variants={rise} custom={1} role="status">
-        <span className="st-big">{fmtCount(disp)}</span>
+        <span className="st-big" style={{ '--chars': Math.max(4, fmtCount(count).length) }}>{fmtCount(disp)}</span>
         <span className="st-h st-eq-unit">{unit}</span>
       </motion.div>
       <motion.p className="st-p st-strong" variants={rise} custom={2}>{cadLine}</motion.p>

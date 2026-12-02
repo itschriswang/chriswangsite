@@ -17,9 +17,6 @@
      and dark enough for white-on-fill labels. */
   --fp-goods: #8E2D6E;
   --fp-hotel: #1F5F6E;
-  /* Optional home-embodied module: a warm umber, dark enough for white-on-fill
-     labels and CVD-distinct from the road/other browns. */
-  --fp-dwelling: #7A5C3E;
   /* Secondary body ink for the footprint pages: the lightness of the old
      cool #475569 held, re-hued to the matcha neutral family. Reads the shared
      --ink-2 token when global.css defines it. */
@@ -195,18 +192,10 @@
   position:relative; display:grid; grid-template-columns:minmax(0,1fr); gap:1.25rem;
   --fp-pinned:var(--fp-chrome-h, var(--nav-h));
 }
-@media (min-width:980px){
-  .fp-planner{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; }
-  .fp-impact{ grid-column:1 / -1; }
-  .fp-planner-cards{ grid-column:1; margin-bottom:0; }
-  .fp-planner > .fp-remind{ grid-column:1; margin:0; }
-  /* The chart holds its place beside the options, stopping below the pinned
-     readout instead of sliding behind it. */
-  .fp-scenario{
-    grid-column:2; grid-row:2 / span 2; margin-bottom:0;
-    position:sticky; top:calc(var(--fp-pinned) + var(--fp-impact-h, 3rem) + 1.4rem);
-  }
-}
+/* One column: the readout, then the cards, then the reminder. The pathway
+   chart that used to sit beside the cards was removed in December 2026. */
+.fp-planner-cards{ margin-bottom:0; }
+.fp-planner > .fp-remind{ margin:0; }
 .fp-action-dot{ width:9px; height:9px; border-radius:2px; background:var(--ac); flex-shrink:0; }
 .fp-toggle{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; font-weight:700; border:1px solid var(--rule-dk); background:var(--bg); color:var(--mid); padding:0.3rem 0.65rem; cursor:pointer; transition:background 0.2s var(--ease),color 0.2s var(--ease),border-color 0.2s var(--ease); white-space:nowrap; }
 .fp-toggle.on{ background:var(--matcha); border-color:var(--matcha); color:var(--slate); }
@@ -278,8 +267,6 @@
 .fp-impact-line em.over{ color:#FFB3C2; }
 .fp-impact-line em.within{ color:var(--matcha); }
 .fp-impact-line em.money{ color:#DCE3A8; }
-.fp-takeaway{ font-size:0.95rem; font-weight:500; color:var(--slate); line-height:1.7; margin-top:1rem; border-top:1px solid var(--rule-lt); padding-top:1rem; }
-.fp-takeaway em{ font-style:normal; color:var(--accent-ink); font-weight:700; }
 /* Chart-view toggle in the scenario card (pathway vs cost curve). */
 .fp-viewtabs{ display:inline-flex; border:1px solid var(--rule-dk); border-radius:var(--r-pill); overflow:hidden; flex-shrink:0; }
 .fp-viewtab{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; font-weight:700; background:var(--bg); color:var(--mid); border:none; padding:0.4rem 0.75rem; cursor:pointer; transition:background 0.2s var(--ease),color 0.2s var(--ease); min-height:34px; }

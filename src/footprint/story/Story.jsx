@@ -262,7 +262,7 @@ function BottomBar({ active, chapters, cards, onShare }) {
 // Act I: the reveal. Full-screen moments that snap into place one at a time,
 // above the working dashboard. Purely presentational: it reads the same
 // aggregates the dashboard reads and never touches the store.
-export default function Story({ profile, agg, macc, voice, onStart, onSkip, onEnd, onFinish, onPlan, onCopyLink, onGuessLock, lastYear }) {
+export default function Story({ profile, agg, macc, voice, onStart, onSkip, onEnd, onFinish, onPlan, onCopyLink, onGuessLock, lastYear, gated = false, onSeeExample }) {
   const reduced = useMemo(() => prefersReducedMotion(), []);
   const d = useMemo(() => buildStoryData(profile, agg, macc, voice), [profile, agg, macc, voice]);
   const character = useMemo(() => classifyCharacter(agg), [agg]);
@@ -303,7 +303,7 @@ export default function Story({ profile, agg, macc, voice, onStart, onSkip, onEn
     }, { rootMargin: '-45% 0px -45% 0px' });
     sections.forEach((s) => obs.observe(s));
     return () => obs.disconnect();
-  }, [chapters]);
+  }, [chapters, gated]);
 
   // Reaching the outro marks the story as seen for future visits.
   useEffect(() => {
@@ -314,7 +314,7 @@ export default function Story({ profile, agg, macc, voice, onStart, onSkip, onEn
     });
     obs.observe(el);
     return () => obs.disconnect();
-  }, [onEnd]);
+  }, [onEnd, gated]);
 
   // The story chrome belongs to the story: once the visitor scrolls past it
   // into the dashboard, the bars step aside. The page snaps moment to moment
@@ -330,14 +330,29 @@ export default function Story({ profile, agg, macc, voice, onStart, onSkip, onEn
   }, []);
   useEffect(() => {
     const html = document.documentElement;
-    html.classList.toggle('st-snap', chromeOn);
+    html.classList.toggle('st-snap', chromeOn && !gated);
     return () => html.classList.remove('st-snap');
-  }, [chromeOn]);
+  }, [chromeOn, gated]);
 
   const onReplay = () => {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   };
   const onExplore = () => { onFinish(); };
+
+  // The front door alone: one screen, so no progress bar, no skip and no
+  // share bar, just the way home.
+  if (gated) {
+    return (
+      <div className="st-root st-gated" ref={rootRef}>
+        <header className="st-chrome">
+          <div className="st-chrome-row">
+            <a href="../" className="st-home" aria-label="Back to the profile"><Wordmark /></a>
+          </div>
+        </header>
+        <Cover d={d} voice={voice} onStart={onStart} reduced={reduced} gated onSeeExample={onSeeExample} />
+      </div>
+    );
+  }
 
   return (
     <div className="st-root" ref={rootRef}>

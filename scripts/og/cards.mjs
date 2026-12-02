@@ -31,7 +31,7 @@ export const CARDS = [
     headline: ["What's your", 'year in carbon?'],
     // The one card with a line under its headline (my call, December 2026):
     // it says what the page is for someone who has never heard of it.
-    sub: 'A three-minute guided audit of your carbon emissions',
+    sub: 'Your flights, driving, power and food, added up in tonnes',
     chips: ['Flights', 'Transport', 'Energy', 'Food', 'Freight', 'Goods'],
     meshSeed: 20260722,
   },

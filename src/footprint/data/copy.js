@@ -7,21 +7,22 @@ export const META = {
 };
 
 export const INTRO = {
-  h1a: 'Calculate your year of',
-  h1b: 'carbon emissions',
+  h1a: 'Your year in',
+  h1b: 'carbon',
+  h1Accent: 0,
   paras: [
-    'I measure carbon for a living, so I ran the same maths on my own year. You can see where my 2026 went, then work out your own. No account, and nothing you enter is sent anywhere.',
+    'Answer a few questions about your flights, driving, power bills and food. Each answer is priced with a published emission factor, and the year adds up in tonnes, month by month. It takes about three minutes, and your answers stay in this browser.',
   ],
   // The reassurance chips said what the paragraph above now says in a sentence.
   chips: [],
-  ctaStart: 'Calculate your own',
-  ctaExample: 'See my worked example',
-  disc: '2026 example · built from the same survey you can take · December is forecast',
+  ctaStart: 'Start your audit',
+  ctaExample: 'See my year',
+  disc: 'My example is calendar 2026, with December estimated.',
 };
 
 export const MODE = {
-  example: 'You are viewing my worked example: my 2026, including a December estimate. Nothing you calculate is sent anywhere.',
-  mine: 'You are viewing your own year. Nothing is sent anywhere. Export a backup to keep a copy.',
+  example: 'You are looking at my 2026, with December estimated.',
+  mine: 'This is your year. It is saved in this browser; export a backup to keep a copy.',
   archived: 'You are viewing a closed year, kept exactly as it ended.',
   switchToMine: 'My year',
   switchToExample: 'The worked example',
@@ -51,7 +52,11 @@ export const DASH = {
   kpis: {
     total: 'total',
     range: '{low} to {high} t, allowing for estimates. Real bills tighten this range',
-    aus: 'vs your country\'s average',
+    // Names the home country's figure ({short}: Australian, American or New
+    // Zealand average) and says what it is: national emissions per head, a
+    // wider boundary than a personal footprint.
+    aus: 'vs the {short}',
+    ausNote: 'National emissions per person · {t} t',
     budget: 'vs the 1.5°C benchmark',
     largest: 'biggest single item',
   },
@@ -92,17 +97,12 @@ export const PLAN = {
   },
   tag: '02 / What if',
   title: ['Replay the year', 'differently'],
-  sub: 'A sandbox. Every change here is priced against your own audited numbers above: flip one on and see the year you could have had, and the decade that follows. Offsets and green-power products are left out of the options: they retire certificates; the activity still happens.',
+  sub: 'A sandbox. Every change here is priced against your own audited numbers above: flip one on and see the year you could have had. Offsets and green-power products are left out of the options: they retire certificates; the activity still happens.',
   // Worked-example voice: the sandbox opens on the changes I have committed
   // to, so say so rather than let "3 changes on" contradict the needle above.
-  subExample: 'A sandbox, priced against my own audited numbers above. It opens with the three changes I have committed to already on; the flight ones are still off. Flip any of them and see the year I could have had, and the decade that follows. Offsets and green-power products are left out of the options: they retire certificates; the activity still happens.',
-  scenarioTitle: 'Where it goes from here',
-  scenarioSub: 'Two lines. The lower one is the version of the year you just built, carried forward; the upper dashed one is where things stay if nothing changes. They sit together until you switch a change on. The grid keeps getting cleaner in the background either way, and bigger changes take longer to phase in.',
-  budgetLabel: '1.5°C lifestyle benchmark · 2.5 t a person',
-  bauLabel: 'If nothing changes',
-  planLabel: 'With your changes',
+  subExample: 'A sandbox, priced against my own audited numbers above. It opens with the three changes I have committed to already on; the flight ones are still off. Flip any of them and see the year I could have had. Offsets and green-power products are left out of the options: they retire certificates; the activity still happens.',
   tableTitle: 'Flip the switches',
-  tableSub: 'Turn a change on and the chart beside it rebuilds. Each card shows what changes, roughly how much it would save in a year, and how hard it would be.',
+  tableSub: 'Turn a change on and the total above updates. Each card shows what changes, roughly how much it would save in a year, and how hard it would be.',
   toggleOn: 'On',
   toggleOff: 'Try it',
   na: 'Not relevant here',
@@ -137,32 +137,16 @@ export const PLAN = {
     label: 'Switched on so far',
     labelExample: 'My committed changes, on to start',
     // Worked-example voice: my year, my pocket.
-    lineExample: '{n} change{s} on. By 2030 this version of my year lands at {at2030} t, down {pct}% from the {bau2030} t on the do-nothing line',
+    lineExample: '{n} change{s} on. My year would have come to {t} t instead of {base} t, down {pct}%',
     savesExample: 'about ${n} a year back in my pocket',
-    none: 'Nothing switched on yet. Flip a change and watch the line pull away from "if nothing changes".',
-    line: '{n} change{s} on. By 2030 this version of you lands at {at2030} t, down {pct}% from the {bau2030} t on the do-nothing line',
+    none: 'Nothing switched on yet. Flip a change and watch the year come down.',
+    line: '{n} change{s} on. Your year would have come to {t} t instead of {base} t, down {pct}%',
     over: '{gap} t over the 2.5 t benchmark',
     within: 'inside the 2.5 t benchmark',
     saves: 'about ${n} a year back in your pocket',
     costs: 'about ${n} a year net, upfront costs spread out',
     evens: 'roughly cost-neutral over the year',
   },
-  // The takeaway line under the pathway chart. The verdict clauses reuse
-  // impact.over / impact.within so the two readouts can never disagree.
-  takeaway: {
-    lead: 'By {year} your choices land you at',
-    leadExample: 'By {year} these choices land me at',
-    mid: 'next to {bau} t if nothing changes. At 2030 that reads {at2030} t,',
-    over: 'still',
-    within: 'which is',
-  },
-  // The cost curve view: each change alone, cheapest abatement first.
-  chartViewLabel: 'Chart view',
-  costTab: 'Best value first',
-  pathTab: 'Pathway',
-  costTitle: 'What each change costs',
-  costSub: 'Every change on its own, best value first: anything below the line pays for itself. Bar width is the tonnes a change saves in a year; bar height is its dollars per tonne. The pathway view sequences them; this ranks them by value.',
-  costMoneyNote: 'Indicative net annual figure across your chosen changes, savings and outlays combined. Upfront costs (an EV, solar, a heat pump) are spread over their life; the basis for each is on its card.',
 };
 
 export const ONBOARD = {
@@ -401,16 +385,9 @@ export const ONBOARD = {
     healthNote: 'Gap payments, pharmacy, physio, dental, glasses: whatever leaves your pocket after Medicare and insurance. Typically $20 to $150 a month. Not sure? $50 is a fair estimate, about one pharmacy run plus a specialist gap fee.',
     other: 'Other goods and services, $ a month',
     otherNote: 'Everything else in the trolley: furniture and homewares, personal care, haircuts, hobbies, gifts, pet food and vet bills. Rent, groceries and transport are counted elsewhere. Typically $100 to $400 a month. Not sure? $200 is a fair estimate, about a haircut, toiletries and a bit of pet care.',
-    homeQuestion: 'Did you build or buy this home brand new?',
-    homeYes: 'Yes, new build',
-    homeNo: 'No',
-    homeNoNote: 'An existing home',
-    homeNote: 'Only a home you built or bought new counts here: a new purchase is what pulled that construction into existence. Buy an existing home and you caused no new build, so it adds nothing here. Leave this off if you rent.',
-    homeArea: 'Floor area of your {type}, m²',
-    homeAreaNote: 'The upfront carbon locked in when it was built (materials, transport, construction) spread over a 50-year life and split per adult, so it lands as a small yearly share. Indicative only: real homes vary widely, so treat it as a rough screening figure.',
     skip: 'Skip this step',
     sourceSummary: 'How this is estimated',
-    sourceBody: 'Clothing counted by item uses published per-garment life-cycle factors (ADEME\'s consumer-products LCA study, the basis of the French national per-item factors), so the physical count carries the number. The spend fields come from how much you spend: dollars times a published spend-based factor (US EPA supply-chain factors, bridged into your home country\'s dollars). The home line, when you turn it on, prices the floor area at an indicative per-square-metre upfront (A1-A5) embodied-carbon figure from Australian residential studies, amortised over a 50-year life and split per adult. All of it is a screening estimate for the wider basket the simple survey leaves out. A skipped field adds exactly nothing.',
+    sourceBody: 'Clothing counted by item uses published per-garment life-cycle factors (ADEME\'s consumer-products LCA study, the basis of the French national per-item factors), so the physical count carries the number. The spend fields come from how much you spend: dollars times a published spend-based factor (US EPA supply-chain factors, bridged into your home country\'s dollars). All of it is a screening estimate for the wider basket the simple survey leaves out. A skipped field adds exactly nothing.',
   },
   finish: 'See your year',
   back: 'Back',
@@ -473,7 +450,7 @@ export const METHOD = {
     title: 'What it includes',
     paras: [
       'The calculator covers the things a person controls or pays for directly: home electricity and gas, personal travel on the ground, flights, parcel deliveries, and diet. It groups them the way companies do, translated to a person: Scope 1 is fuel you burn yourself (home gas, and petrol if you drive), Scope 2 is the electricity you buy, and Scope 3 is everything else your choices cause but that happens elsewhere.',
-      'An optional detail step adds part of the wider basket the quick survey skips. Clothing is counted by items bought by default, priced on published per-garment life-cycle factors, because a spend-based factor prices five cheap tees below one expensive coat and so misreads fast fashion; a spend option remains for someone who only knows their budget. Electronics, entertainment, health, and other goods and services are estimated from how much you spend, so they are labelled screening estimates and carry more uncertainty than a metered bill. The same step carries one home line: if you built or bought your home new, its upfront (A1-A5) embodied carbon is counted at an indicative per-square-metre figure, amortised over a 50-year life and split per adult. It is demand-side and new-build only, so a second-hand home adds nothing and buying existing reads as the lower-carbon choice; a rented home is out too. They are all off unless you fill them in, and count as Scope 3. Skipping the step adds nothing: no average-person spending is ever substituted in, so a skipped basket stays out of the total. Hotel nights are gathered in the flights step instead: each trip carries its own nights, priced per occupied room-night at the destination country\'s published factor, and nights with no flight attached use the home country\'s figure.',
+      'An optional detail step adds part of the wider basket the quick survey skips. Clothing is counted by items bought by default, priced on published per-garment life-cycle factors, because a spend-based factor prices five cheap tees below one expensive coat and so misreads fast fashion; a spend option remains for someone who only knows their budget. Electronics, entertainment, health, and other goods and services are estimated from how much you spend, so they are labelled screening estimates and carry more uncertainty than a metered bill. They are all off unless you fill them in, and count as Scope 3. Skipping the step adds nothing: no average-person spending is ever substituted in, so a skipped basket stays out of the total. Hotel nights are gathered in the flights step instead: each trip carries its own nights, priced per occupied room-night at the destination country\'s published factor, and nights with no flight attached use the home country\'s figure.',
       'Shared home energy is split evenly between the adults in the home: two adults means half of each bill counts as yours. Shared car trips are split the same way, by the average number of people in the car. Rideshare and public-transport factors are already per passenger, so they need no split.',
       'Upstream fuel supply (extracting, refining and delivering a fuel before it is burned, often called well-to-tank) is counted on some lines and not on others, because each line follows its source. It is counted for Australian electricity and gas, for petrol and diesel in all three countries (the Australian well-to-tank factors stand in for the United States and New Zealand), and for rideshare, which is priced on those fuel factors. It is not counted for flights, freight, rail or bus, which use the UK set\'s direct factors. That set publishes the well-to-tank side on separate sheets, and adding it would put about 15 to 21 per cent on an economy flight and about 25 to 29 per cent on a train or bus kilometre. Electricity in the United States and New Zealand counts network losses but no fuel supply, New Zealand gas counts network losses only, and US gas counts neither. So the lines without it read light against the lines with it, and flights, the biggest line in most years that have them, read lightest in tonnes.',
     ],
@@ -483,7 +460,7 @@ export const METHOD = {
     paras: [
       'The worked example is calendar 2026, January to December. It is built from survey answers, through the same guided audit a visitor takes, so every line in it is a survey estimate and nothing in it is beyond what the survey can ask. Your own audit runs on your last twelve complete months, or on the calendar year when the survey offers it (October to March), whichever country is home, and rolls over a year at a time from there.',
       'A calendar year audited before it ends is part forecast. The months from the current one onward have not finished, so they are flagged as forecast and carry the same weekly and quarterly rates as the months before them; a trip given a month that is still to come is counted as planned. The worked example was taken as at 1 December 2026, so its December is forecast. The year\'s label says so wherever it appears, share cards included, and the monthly chart draws those months paler.',
-      'A move between states during the year is priced where each month was lived. The survey asks which state you moved from, when, and for that home\'s household and typical bills; each home\'s electricity and gas is then counted for its own months, on its own state\'s factors, and split across the adults who lived there. The worked example moved from New South Wales to Victoria at the end of July, so January to July sits on the NSW grid and August to December on the Victorian one. The pathway model carries the year forward on that same blend of grids, so its first year equals the audited total.',
+      'A move between states during the year is priced where each month was lived. The survey asks which state you moved from, when, and for that home\'s household and typical bills; each home\'s electricity and gas is then counted for its own months, on its own state\'s factors, and split across the adults who lived there. The worked example moved from New South Wales to Victoria at the end of July, so January to July sits on the NSW grid and August to December on the Victorian one. The reductions are priced on that same blend of grids.',
       'Timing follows what is known. Dated trips land in the month they happened, bills spread across the months they cover, and rough typical-year estimates spread evenly across the year. A bill that reaches back past the start of the reporting window keeps its early share in the window\'s first month, so the monthly chart always sums to the annual total. The month-by-month chart and the worst-month reveal only appear once real dates give them something to show.',
     ],
   },
@@ -492,7 +469,7 @@ export const METHOD = {
     paras: [
       'Australian electricity, gas and road-fuel factors carry the values published in the Australian Government (DCCEEW) National Greenhouse Accounts Factors 2026, Tables 1, 5, 6 and 9, read cell for cell from DCCEEW\'s workbook. Flights, freight, hotel nights, rail and bus use the UK Government conversion factors 2026 edition, published by DESNZ and still widely known as the DEFRA factors, because they are the most complete public source for aviation by distance and cabin. Those numbers match the 2026 workbook cell for cell.',
       'The calculator also runs a United States or New Zealand audit, with the home country picked in the first step. US electricity is priced from the state you live in: every state, the District of Columbia and Puerto Rico carries its own factor from the EPA eGRID2023 workbook, read cell for cell. The American grid runs from 0.02 kg CO₂-e per kWh in Vermont to 0.89 in West Virginia, a spread of about 38 times, so a national average would overstate half the country and understate the other half. US gas and road fuels use the EPA GHG Emission Factors Hub defaults. New Zealand electricity, gas, road fuels and hotel nights come from the MfE Measuring Emissions Catalogue 2026, including its separate transmission-loss factor. One New Zealand line still rides a proxy: the fuel-cycle (scope 3) side of petrol and diesel, where the catalogue publishes no equivalent, so the Australian well-to-tank factors stand in and the table says so.',
-      'Diet is a coarse estimate: it uses published UK per-day values by diet type, chosen because they separate the six diet patterns cleanly. Australian studies find the same direction (CSIRO and Ridoutt), but on different accounting boundaries, so they anchor the size of the figure. Public transport uses a UK rail factor as a stand-in until a published Australian per-passenger figure is available. On the physical NSW grid the real rail figure is higher than this proxy, because the grid is coal-heavy; measured against Sydney Trains renewable electricity contracts it is close to zero. Public transport is a small line, so the choice barely moves a total. The optional detail is the coarsest part: clothing counted by item uses the ADEME consumer-products LCA study (2018, the basis of the French Base Empreinte per-item textile factors), cross-checked against the Mistra Future Fashion per-garment assessments and the WRAP UK aggregate; the remaining goods and services are a spend-based screening estimate from the US EPA Supply Chain factors converted to Australian dollars; and hotel nights use the UK Government (DEFRA) per-room-night factors by country, priced at the destination country of the trip they belong to. The optional home line uses indicative per-square-metre upfront embodied-carbon figures for Australian dwellings (detached houses from Illankoon et al. 2023; apartments anchored on the GBCA and thinkstep-anz 2021 report), amortised over 50 years; residential figures span a wide range, so it is a screening estimate. All are labelled that way. Every factor and its source is in the tables below.',
+      'Diet is a coarse estimate: it uses published UK per-day values by diet type, chosen because they separate the six diet patterns cleanly. Australian studies find the same direction (CSIRO and Ridoutt), but on different accounting boundaries, so they anchor the size of the figure. Public transport uses a UK rail factor as a stand-in until a published Australian per-passenger figure is available. On the physical NSW grid the real rail figure is higher than this proxy, because the grid is coal-heavy; measured against Sydney Trains renewable electricity contracts it is close to zero. Public transport is a small line, so the choice barely moves a total. The optional detail is the coarsest part: clothing counted by item uses the ADEME consumer-products LCA study (2018, the basis of the French Base Empreinte per-item textile factors), cross-checked against the Mistra Future Fashion per-garment assessments and the WRAP UK aggregate; the remaining goods and services are a spend-based screening estimate from the US EPA Supply Chain factors converted to Australian dollars; and hotel nights use the UK Government (DEFRA) per-room-night factors by country, priced at the destination country of the trip they belong to. All are labelled that way. Every factor and its source is in the tables below.',
     ],
   },
   scope3: {
@@ -521,9 +498,9 @@ export const METHOD = {
   plan: {
     title: 'How the reductions are modelled',
     paras: [
-      'Each reduction is worked out against your own numbers, so the estimate fits your year. When you choose several, the calculator applies them in order (behaviour first, then switching to electric, then rooftop solar on the load that remains) so they add up without double-counting. Bigger changes take a year or two to fully phase in. Indicative costs sit on the same boundary as the reductions: a whole-household outlay like solar or electrifying the gas is split across the adults at home, the same way the bills are, and running-cost savings scale with your own audited use.',
+      'Each reduction is worked out against your own numbers, so the estimate fits your year. When you choose several, the calculator applies them in order (behaviour first, then switching to electric, then rooftop solar on the load that remains) so they add up without double-counting. Indicative costs sit on the same boundary as the reductions: a whole-household outlay like solar or electrifying the gas is split across the adults at home, the same way the bills are, and running-cost savings scale with your own audited use.',
       'The flight changes work on trips, not on individual flight records. Flights logged as one trip (a return, or a multi-leg circuit) count together, a rough count of several returns counts as that many separate trips, and hotel nights recorded on a trip go with it. Dropping the biggest overseas trip removes all of its flights and its hotel nights. Taking it somewhere closer keeps the hotel nights and re-prices the flights as one economy return at the representative 2,400 km short overseas sector, with the altitude effect. Both act on the same trip, so switching both on counts the larger cut once; combining two trips then draws from the trips that are left.',
-      'The background grid keeps getting cleaner in both lines, because that happens whether or not you act. Offsets and green-power products are left out of the reductions on purpose: they retire certificates; the activity still happens.',
+      'The figure in the bar above the changes is this year replayed with them in place, at this year\'s factors and fully phased in. Offsets and green-power products are left out of the reductions on purpose: they retire certificates; the activity still happens.',
       'The plan can save a reminder to your calendar for the day after next year\'s audit window closes, listing the changes you switched on. The file is built in your browser and saved by it. So is your guess: it stays with the audit in this browser, and when the year closes it is kept with that year so the next reveal can show how it went.',
     ],
   },
@@ -554,6 +531,7 @@ export const METHOD = {
         items: [
           'Employer emissions (your office, work systems) belong to your employer\'s footprint. Work flights you book yourself are still counted.',
           'Anything owned but rented to others (for example an investment property\'s energy) sits in the tenant\'s footprint.',
+          'The carbon of building your home or making your car. Both are real, but neither splits fairly into one person\'s year: it is a one-off at construction, shared by everyone who lives in or drives it over decades, and the published per-square-metre and per-vehicle figures span a wide range.',
         ],
       },
       {
@@ -568,7 +546,7 @@ export const METHOD = {
         items: [
           'Accommodation other than hotels (short-stay rentals, hostels, staying with friends). Hotel nights are counted at a country-average factor, so the specific hotel makes no difference.',
           'Financial and professional services, and any spending the screening factors above do not cover. The goods estimate is a screening tool, so it catches the shape of the basket.',
-          'Still queued, because the numbers could not be verified to this page\'s standard in this edition: household waste to landfill, pets (dog and cat food), the embodied emissions of building or buying a car, mains water supply, an Australian spend-based factor set to replace the US one, and published Australian rail and bus figures to replace the UK proxies. Each stays out until its source can be read, and is recorded in the research trail for the next refresh.',
+          'Still queued, because the numbers could not be verified to this page\'s standard in this edition: household waste to landfill, pets (dog and cat food), mains water supply, an Australian spend-based factor set to replace the US one, and published Australian rail and bus figures to replace the UK proxies. Each stays out until its source can be read, and is recorded in the research trail for the next refresh.',
           'What is still a stated proxy, and where each one bites: the fuel-cycle (scope 3) side of New Zealand petrol and diesel uses Australian well-to-tank factors, because no New Zealand equivalent is published. US gas fuel-cycle is not counted at all, so that line understates. The electricity fuel cycle is not counted in the United States or New Zealand either; that is a difference in convention rather than a proxy, and the scope 3 section above sets it out. Rideshare and public transport outside Australia keep the Australian and UK per-kilometre figures. Flights, freight, rail and bus leave out the upstream fuel supply their source publishes separately, as the boundary section sets out. Flights are the largest line in most years that have them, so that is the largest gap left on this page.',
         ],
       },
@@ -579,6 +557,8 @@ export const METHOD = {
   changes: {
     title: 'Changes in this edition',
     items: [
+      'The optional question on a newly built home, and the construction carbon it added, is gone. It charged only the first owner, every year they lived there and never anyone after them, left renters of the same home out, and rested on a wide per-square-metre range. Construction carbon of homes and cars is now named in the exclusions instead. A saved audit that carried the line drops it on load.',
+      'The plan no longer draws a ten-year pathway or a cost curve. The changes you switch on are now read as this year replayed with them in place, which is the part the audit can stand behind; a decade of assumed grid decline and phase-in added little to it.',
       'The Australian average is now the government\'s own figure, 16.3 t a person for the year to June 2026 from DCCEEW\'s quarterly inventory update, in place of the EDGAR / JRC figure of 22.3 t for 2024. The government\'s figure nets off the land sector, which EDGAR leaves out, so it reads lower; the American, New Zealand and world averages stay on EDGAR.',
       'The method now says which lines count upstream fuel supply and which do not, and how much the UK-sourced lines would add with it. A note on the freight factors had claimed they matched the rest of the table on this; they did not.',
       'The altitude effect on flights is now stated as about 1.7 times the figure without it, where it used to say "a little higher".',
@@ -617,10 +597,6 @@ export const EFFORT_LABELS = { low: 'Easy', med: 'Moderate', high: 'Harder' };
 
 // Chart furniture previously inline in charts.jsx.
 export const CHART_UI = {
-  maccEmpty: 'Nothing applicable to plot yet. Add some entries first.',
-  maccHint: 'Tap, hover or tab across the bars. Width is tonnes; below the line pays you.',
-  maccCapNote: 'Axis capped at -${cap}/t, MACC convention; marked bars run further and carry their true figure.',
-  maccEffortSuffix: 'difficulty',
   monthTotal: 'Month total: {t} t',
 };
 

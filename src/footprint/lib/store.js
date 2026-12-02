@@ -8,13 +8,24 @@ const KEY = 'cw-footprint-v1';
 // Schema history: cw-footprint/1 was single-year; /2 adds pastYears (closed
 // reporting periods, archived verbatim). Old saves migrate on read; nothing
 // in a v1 profile is rewritten.
+// Categories the audit no longer prices. The home-embodied line (a new build's
+// construction carbon) was retired in December 2026; a save that still
+// carries one drops it on read, because the engine and charts no longer know
+// the category.
+const RETIRED = new Set(['dwelling']);
+const live = (entries) => entries.filter((e) => !(e && RETIRED.has(e.category)));
+const dropRetired = (p) => ({
+  ...p,
+  entries: live(p.entries),
+  pastYears: p.pastYears.map((y) => (y && Array.isArray(y.entries) ? { ...y, entries: live(y.entries) } : y)),
+});
 const migrate = (p) => {
   if (!p || !Array.isArray(p.entries)) return null;
   if (p.schema === 'cw-footprint/2') {
-    return Array.isArray(p.pastYears) ? p : { ...p, pastYears: [] };
+    return dropRetired(Array.isArray(p.pastYears) ? p : { ...p, pastYears: [] });
   }
   if (p.schema === 'cw-footprint/1') {
-    return { ...p, schema: 'cw-footprint/2', pastYears: [] };
+    return dropRetired({ ...p, schema: 'cw-footprint/2', pastYears: [] });
   }
   return null;
 };
@@ -110,6 +121,7 @@ export function exportProfile(profile) {
 const numOr0 = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 const sanitiseEntry = (e) => {
   if (!e || typeof e !== 'object' || typeof e.date !== 'string' || typeof e.category !== 'string') return null;
+  if (RETIRED.has(e.category)) return null;
   return {
     ...e,
     tco2e: numOr0(e.tco2e),

@@ -1178,8 +1178,12 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
     transparent 0, transparent calc(var(--rng-gap) - 1px),
     var(--rng-tick) calc(var(--rng-gap) - 1px), var(--rng-tick) var(--rng-gap));
 }
+/* The native track is exactly one thumb tall and centred in the wrapper.
+   Safari pins the thumb to the top of a taller track (Chrome centres it), so
+   any spare height there left the thumb sitting above the painted line. */
 .rng-input{
-  position:relative; z-index:1; display:block; width:100%; height:100%;
+  position:absolute; z-index:1; left:0; top:50%; transform:translateY(-50%);
+  display:block; width:100%; height:var(--rng-thumb);
   margin:0; padding:0; background:transparent; cursor:pointer;
   -webkit-appearance:none; appearance:none;
 }
