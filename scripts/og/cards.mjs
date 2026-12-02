@@ -29,6 +29,9 @@ export const CARDS = [
     kind: 'wrapped',
     badge: '2026 Carbon Wrapped',
     headline: ["What's your", 'year in carbon?'],
+    // The one card with a line under its headline (my call, December 2026):
+    // it says what the page is for someone who has never heard of it.
+    sub: 'A three-minute guided audit of your carbon emissions',
     chips: ['Flights', 'Driving', 'Home', 'Food', 'Freight', 'Stuff'],
     meshSeed: 20260722,
   },

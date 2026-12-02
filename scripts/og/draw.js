@@ -129,25 +129,33 @@
     const tag = card.badge.toUpperCase();
     const tw = ctx.measureText(tag).width;
     ctx.fillStyle = '#D0F055';
-    ctx.beginPath(); ctx.roundRect(72, 118, tw + 32, 46, 8); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(72, 100, tw + 32, 46, 8); ctx.fill();
     ctx.fillStyle = '#12120E';
-    ctx.fillText(tag, 88, 150);
+    ctx.fillText(tag, 88, 132);
     // The headline, the second line in lime naming the page.
     ctx.font = `400 68px ${WIDE}`;
     ctx.fillStyle = INK;
-    ctx.fillText(card.headline[0], 68, 268);
+    ctx.fillText(card.headline[0], 68, 250);
     ctx.fillStyle = '#D0F055';
-    ctx.fillText(card.headline[1], 68, 350);
+    ctx.fillText(card.headline[1], 68, 332);
+    // The one line under the headline: what the page is.
+    let chipY = 420;
+    if (card.sub) {
+      ctx.font = `400 26px ${SANS}`;
+      ctx.fillStyle = DIM;
+      ctx.fillText(card.sub, 70, 412);
+      chipY = 452;
+    }
     // Pill chips, as the reveal's chips are.
     ctx.font = `600 22px ${SANS}`;
     let x = 72;
     card.chips.forEach((label, i) => {
       const w = ctx.measureText(label).width + 50;
       ctx.strokeStyle = 'rgba(244,246,238,0.3)'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.roundRect(x, 420, w, 44, 22); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(x, chipY, w, 44, 22); ctx.stroke();
       ctx.fillStyle = PAL[i % PAL.length];
-      ctx.beginPath(); ctx.arc(x + 20, 442, 5.5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = INK; ctx.fillText(label, x + 33, 450);
+      ctx.beginPath(); ctx.arc(x + 20, chipY + 22, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = INK; ctx.fillText(label, x + 33, chipY + 30);
       x += w + 10;
     });
   }
