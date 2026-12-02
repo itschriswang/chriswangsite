@@ -139,6 +139,10 @@ export default function Hero() {
           <RoleCycle roles={HERO.roles} still={still} />
           <div className="hero-meta">
             <span>{HERO.location}</span>
+            {/* On a phone the year tiles give way to this one line (global.css). */}
+            <span className="hero-years">
+              {HERO.instruments.map((it) => yearsSince(it.start) + ' ' + it.short).join(' · ')}
+            </span>
           </div>
         </div>
       </div>

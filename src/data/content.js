@@ -38,8 +38,8 @@ export const HERO = {
   // Animated counters: the start date drives the live figure, rounded to the
   // nearest whole year by yearsSince above.
   instruments: [
-    { id: 'years-sustainability', label: ['Years in', 'sustainability'], start: SUSTAINABILITY_START, suffix: '' },
-    { id: 'years-professional', label: ['Years of professional', 'experience'], start: PROFESSIONAL_START, suffix: '' },
+    { id: 'years-sustainability', label: ['Years in', 'sustainability'], short: 'years in sustainability', start: SUSTAINABILITY_START, suffix: '' },
+    { id: 'years-professional', label: ['Years of professional', 'experience'], short: "years' professional experience", start: PROFESSIONAL_START, suffix: '' },
   ],
 };
 

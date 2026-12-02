@@ -28,7 +28,6 @@ export default function ToolCard({ tool, index }) {
       custom={index} variants={reveal} initial={still ? false : 'hidden'} whileInView="visible" viewport={{ once: true, margin: '-60px' }}
     >
       <div className="tool-top">
-        <span className="tool-n">{tool.n}</span>
         <span className="tool-arrow" aria-hidden="true">↗</span>
       </div>
       <h3 className="tool-name">{tool.name}</h3>

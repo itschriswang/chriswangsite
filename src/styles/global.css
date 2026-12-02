@@ -357,7 +357,7 @@ section { position:relative; }
   .nav-hamburger{ display:flex; margin-left:auto; }
   .nav-links{ display:none; flex-direction:column; width:100%; order:4; border-top:1px solid var(--rule-lt); padding:0.4rem 0; gap:0; }
   .nav-links.open{ display:flex; animation:navMenuIn 180ms var(--ease); }
-  .nav-links a{ padding:0.75rem 0; border-bottom:1px solid var(--rule-lt); letter-spacing:0.15em; justify-content:flex-start; }
+  .nav-links a{ display:flex; align-items:center; min-height:48px; padding:0.5rem 0; font-size:1rem; color:var(--slate); border-bottom:1px solid var(--rule-lt); letter-spacing:0; justify-content:flex-start; }
   .nav-links a:last-child{ border-bottom:none; }
   /* Stacked, the two groups part with a gap and a full-strength rule instead. */
   .nav-links a:not(.nav-page) + a.nav-page{ margin-left:0; margin-top:0.6rem; border-top:1px solid var(--rule-dk); }
@@ -375,9 +375,7 @@ section { position:relative; }
    BodyTea hub proved.
    Tokens are local so nothing else on the page picks them up. */
 #about{ --hero-ink:var(--night); --hero-line:rgba(255,255,255,0.14);
-  background:
-    radial-gradient(55% 70% at 0% 0%, rgba(232,83,152,0.16), transparent 65%),
-    var(--hero-ink);
+  background:var(--hero-ink);
   color:#fff; border-bottom:1px solid var(--hero-line); padding:0 0 clamp(3rem,7vw,6rem); overflow:hidden; }
 .bloom-wrap{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
 .bloom{ position:absolute; border-radius:50%; filter:blur(90px); mix-blend-mode:multiply; }
@@ -552,7 +550,7 @@ section { position:relative; }
 @media(max-width:560px){
   .pipe-step{ gap:0.6rem; }
   .pipe-step > .fpi{ display:none; }
-  .pipe-label{ letter-spacing:0.04em; }
+  .pipe-label{ letter-spacing:0; }
 }
 .pipe-step.open .pipe-badge{ color:var(--accent-ink); }
 @media(hover:hover) and (pointer:fine){ .pipe-step:hover .pipe-badge{ color:var(--accent-ink); } }
@@ -785,10 +783,7 @@ section { position:relative; }
    never appears here: it fails on dark.
    ============================================================================ */
 #tools, .tools-band{
-  background:
-    radial-gradient(ellipse 60% 55% at 100% 100%,rgba(208,240,85,0.09) 0%,transparent 62%),
-    radial-gradient(ellipse 50% 45% at 0% 0%,rgba(208,240,85,0.05) 0%,transparent 60%),
-    var(--night);
+  background:var(--night);
   padding:clamp(4.5rem,10vw,7.5rem) 0 clamp(5rem,11vw,8rem);
   overflow:hidden;
 }
@@ -962,7 +957,7 @@ section { position:relative; }
    to the next. The flat fill here only shows before that first paint. */
 .exp-rail-fill{ position:absolute; left:17px; top:4px; bottom:4px; width:2px; background:var(--subtle); transform-origin:top; }
 .exp-node{ position:absolute; left:18px; transform:translateX(-50%); width:38px; height:38px; border-radius:50%; background:var(--bg); border:2px solid var(--rule-dk); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:8px; font-weight:700; letter-spacing:0.05em; color:var(--subtle); transition:border-color 0.45s var(--ease),color 0.45s var(--ease),transform 0.45s var(--ease); z-index:1; }
-.exp-node.lit{ border-color:var(--nclr); color:var(--nclr); transform:translateX(-50%) scale(1.08); }
+.exp-node.lit{ border-color:var(--nclr); color:var(--nclr); }
 @media(max-width:699px){
   .exp-timeline{ padding-left:1.6rem; }
   .exp-timeline::before{ left:5px; }
@@ -1369,7 +1364,15 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
   #about .instr-stack{ margin-top:auto; padding-top:clamp(5rem, 14svh, 7rem); }
   #about[data-pace="one"]{ min-height:calc(100svh - var(--nav-h, 53px)); }
   #about[data-pace="one"] .instr-stack{ padding-top:3rem; }
+  /* Mobile pass, December 2026: the year tiles and their rings give way to one
+     line under the location, and the band takes only the height its words
+     need, so the profile starts on the first screen. */
+  #about, #about[data-pace="one"]{ min-height:0; padding-bottom:2.5rem; }
+  #about .instr-stack{ display:none; }
+  #about .hero-lower{ flex:none; }
 }
+.hero-years{ display:none; }
+@media (max-width:680px){ #about .hero-years{ display:block; color:rgba(255,255,255,0.86); } }
 
 /* The track record's timeline sits on its own: the tree-ring figure beside it
    was removed in December 2026. */
@@ -1392,7 +1395,7 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
   .btn:active, .seg-btn:active, .footer-cta-btn:active, .copybtn:active, .tool-card:active{ transform:none; }
   .nav-links.open{ animation:none; }
 }
-@media (pointer: coarse){
+@media (pointer: coarse), (max-width:680px){
   .seg-btn{ min-height:44px; }
   .copybtn{ min-height:44px; }
   .nav-logo, .footer-mark{ min-width:44px; min-height:44px; }
@@ -1423,3 +1426,78 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
    label. */
 .sec-tag[data-idx=""]::before{ content:none; }
 .sec-tag{ gap:0; }
+
+
+/* ============================================================================
+   PHONE PASS, December 2026
+   One audit of the home page at 390px against the design skills: the decarb
+   model kept its result off screen while the levers moved, controls ran to two
+   rows each, labels dropped to 11px, and the sections took uneven gaps. The
+   rules below answer those, at phone width only; desktop is unchanged.
+   ============================================================================ */
+.scn-readout{ display:none; }
+@media (max-width:1023px){
+  /* The result travels with the levers: a sticky line at the foot of the
+     controls, so each tap shows what it changed without scrolling away. */
+  .scn-readout{
+    display:flex; justify-content:space-between; gap:1rem;
+    position:sticky; bottom:0; z-index:3; margin-top:1rem;
+    background:var(--bg); border-top:1px solid var(--rule-dk);
+    padding:0.7rem 0 calc(0.7rem + env(safe-area-inset-bottom));
+  }
+  .scn-readout-item{ display:flex; flex-direction:column; gap:0.1rem; min-width:0; }
+  .scn-readout-l{ font-size:0.8125rem; color:var(--mid); }
+  .scn-readout-v{ font-family:var(--mono); font-size:1.15rem; font-weight:700; color:var(--slate); }
+  .scn-readout-c{ font-family:var(--mono); font-size:0.8125rem; }
+}
+@media (max-width:680px){
+  /* One rhythm for the light sections. */
+  #bio, #scenario, #tools{ padding:3.5rem 0; }
+  #experience{ padding:3.5rem 0 4rem; }
+
+  /* Profiles: one row that scrolls sideways, not a grid with an orphan. */
+  .seg-profiles{
+    display:flex; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none;
+    gap:0.4rem; padding:0; background:none; border:0; border-radius:0;
+    margin-inline:calc(-1 * var(--gut)); padding-inline:var(--gut);
+  }
+  .seg-profiles::-webkit-scrollbar{ display:none; }
+  .seg-profiles .seg-btn{
+    flex:0 0 auto; width:auto; white-space:nowrap; scroll-snap-align:start;
+    font-size:0.875rem; padding:0.6rem 0.95rem; border:1px solid var(--rule-dk); background:var(--white);
+  }
+  .seg-profiles .seg-btn:last-child:nth-child(odd){ grid-column:auto; }
+
+  /* Each lever's options on one row. */
+  .seg-sm{ grid-template-columns:repeat(calc(var(--seg-alt, 2) + 1), minmax(0,1fr)); }
+  .seg-sm .seg-btn:first-child{ grid-column:auto; }
+  .seg-sm .seg-btn{ font-size:0.8125rem; padding-inline:0.3rem; }
+  .lever-card{ padding:1rem 1.1rem; }
+
+  /* The result once, not three times: the takeaway, then the two live figures. */
+  .scn-frame{ display:none; }
+  .kpi:not(.live){ display:none; }
+  .kpi-strip{ grid-template-columns:1fr 1fr; }
+  .chart-legend{ display:grid; grid-template-columns:1fr 1fr; gap:0.45rem 0.8rem; }
+
+  /* The basis note reads as a note, not a second hero. */
+  .basis-strip{ background:var(--lime-wash); border-color:var(--rule-dk); }
+  .basis-text{ color:var(--ink-2); }
+  .basis-badge{ color:var(--accent-ink); }
+  .basis-meta{ color:var(--accent-ink); letter-spacing:0; }
+
+  /* The tools band: the cards carry it. */
+  .tools-rules{ display:none; }
+  .tool-tags{ display:none; }
+  .tool-card{ padding:1.25rem; }
+
+  /* Nothing a reader needs below 12px in the mono or 13px in the sans. */
+  .pipe-badge, .lever-src, .kpi-l, .kpi-chg, .chart-sub, .basis-meta, .basis-badge,
+  .exp-date, .tool-scope, .footer-legal{ font-size:12px; }
+  .footer-legal{ letter-spacing:0; }
+  .takeaway .tk-note, .kpi-base, .kpi-note, .cl-item, .cbar-name, .scn-frame-chip{ font-size:0.8125rem; }
+  .pipe-step{ min-height:48px; }
+
+  /* The footer ends where the card ends. */
+  .site-footer{ padding-bottom:max(1.5rem, env(safe-area-inset-bottom)); }
+}

@@ -101,8 +101,8 @@ export default function Scenario() {
         },
         scales: {
           x: { grid: { color: 'rgba(23,25,13,0.05)' }, ticks: { font: { family: "'JetBrains Mono',monospace", size: 11 }, color: '#626557', maxRotation: 0, minRotation: 0, autoSkip: false,
-            // A phone has room for a label every ten years, in the short form; wider screens take one every five.
-            callback: (v, i) => (window.innerWidth < 560 ? (i % 10 === 0 ? 'FY' + String(2020 + i).slice(2) : '') : (i % 5 === 0 ? 'FY' + (2020 + i) : '')) } },
+            // A narrow chart has room for a label every ten years, in the short form; a wider one takes one every five.
+            callback(v, i) { return this.chart.width < 480 ? (i % 10 === 0 ? 'FY' + String(2020 + i).slice(2) : '') : (i % 5 === 0 ? 'FY' + (2020 + i) : ''); } } },
           y: { grid: { color: 'rgba(23,25,13,0.05)' }, title: { display: true, text: 'tCO₂-e', font: { size: 11 }, color: '#626557' }, ticks: { font: { family: "'JetBrains Mono',monospace", size: 11 }, color: '#626557', callback: (v) => (v / 1000).toFixed(0) + 'k' } },
         },
       },
@@ -224,6 +224,18 @@ export default function Scenario() {
                   <Seg value={scn.rev} options={REV_OPTS} onChange={(v) => set('rev', v)} sc="var(--comms-light)" small label={SCENARIO_UI.growth.name} />
                 </div>
               </div>
+            </div>
+            {/* On a phone the result sits below every lever, so a sticky line at
+                the foot of the controls shows what each tap changed. Hidden from
+                1024px, where the results column sits beside the levers. */}
+            <div className="scn-readout" aria-hidden="true">
+              {result.kpis.filter((k) => k.live).map((k) => (
+                <span className="scn-readout-item" key={k.key}>
+                  <span className="scn-readout-l">{k.label}</span>
+                  <span className="scn-readout-v">{k.value}</span>
+                  {k.change && <span className={'scn-readout-c kpi-chg-' + k.dir}>{k.change[k.change.length - 1]}</span>}
+                </span>
+              ))}
             </div>
           </div>
 
