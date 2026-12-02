@@ -129,9 +129,9 @@ html { scroll-behavior: smooth; overflow-x: clip; color-scheme: light; }
      then the platform's own face. */
   /* Two typefaces. IBM Plex Sans (--sans) is everything: running text, labels,
      source lines, sub-headings, small and big figures alike (figures take
-     tabular numerals where they must line up). CW Chisel (--hand), my own
-     lettering, is the display face only: page and section titles and the
-     wordmark. There is no monospace face and no third sans. */
+     tabular numerals where they must line up). Titles are Plex Sans bold. CW
+     Chisel (--hand), my own lettering, sets the Chris Wang wordmark and
+     nothing else. There is no monospace face and no third sans. */
   --sans:'IBM Plex Sans','IBM Plex Sans Fallback',system-ui,sans-serif;
   --hand:'CW Chisel','IBM Plex Sans','IBM Plex Sans Fallback',system-ui,sans-serif;
   --ease:cubic-bezier(0.25,1,0.5,1);
@@ -1503,21 +1503,23 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
 }
 
 /* ============================================================================
-   HANDWRITTEN HEADLINES
+   HEADLINES AND THE WORDMARK
    Last in the file so it wins over each headline's own rule above.
    ============================================================================ */
-/* Headlines in my own lettering, on headings only. .display also marks the
-   big figures on the Year in Carbon page (tallies, totals, percentages), and
-   figures stay in the number faces, so the hand is matched on h1 to h3, not on
-   the class alone. Matching on the element also outranks each page's own
-   headline rule, which sets tight tracking and line-height for the old face.
-   CW Chisel has one weight, so these ask for 400 and never let the browser
-   fake a bold. Large type only: sub-headings (the model's step titles) and
-   smaller lines like the footer's message stay in the sans. */
-:is(h1,h2,h3).display, .nav-wordmark, .footer-wordmark{
+/* Every title is IBM Plex Sans bold. Matching on the element outranks each
+   page's own headline rule, which still carries the tight tracking and
+   line-height written for the retired display face. .display also marks the
+   big figures on the Year in Carbon page, so the heading rule is matched on
+   h1 to h3, not on the class alone. */
+:is(h1,h2,h3).display{ line-height:1.04; letter-spacing:-0.018em; }
+
+/* CW Chisel, my own lettering, sets one thing: my name. The hero, the nav and
+   the footer show it at three sizes from one fitted file (fonts.css), whose
+   spacing is built into the letters, so no tracking is applied on top. It has
+   one weight, so these ask for 400 and never let the browser fake a bold. */
+h1.hero-name.display, .nav-wordmark, .footer-wordmark{
   font-family:var(--hand); font-weight:400; letter-spacing:0; font-synthesis:none;
 }
-:is(h1,h2,h3).display{ line-height:1; }
 h1.hero-name.display{ line-height:0.92; }
 .footer-wordmark{ line-height:0.95; }
 @media(max-width:680px){ h1.hero-name.display{ line-height:0.98; } }

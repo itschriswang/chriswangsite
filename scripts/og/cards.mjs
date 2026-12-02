@@ -10,8 +10,9 @@
 // Home (/) and Work (/work/) intentionally share the profile card
 // (public/og-image.png, `kind: 'profile'`); they are about Chris, not a
 // single tool, so that card carries only my name, my role and what I work on,
-// on the same ground and mesh as the rest. Headlines and the name are
-// set in CW Chisel, my own lettering.
+// on the same ground and mesh as the rest. Page headlines are set in
+// IBM Plex Sans bold, like the site's titles; only my name is set in CW Chisel,
+// my own lettering.
 
 export const CARDS = [
   {

@@ -10,7 +10,7 @@
    site's own origin.
 
    Two typefaces: IBM Plex Sans (300 to 700, plus 400 italic) for everything,
-   and CW Chisel, my own lettering, for page and section titles. CSS elsewhere
+   and CW Chisel, my own lettering, for the Chris Wang wordmark only. CSS elsewhere
    asks for weights the browser resolves to the nearest loaded face, so adding
    a heavier file would change how that text renders. Each Plex import carries
    every unicode subset with its unicode-range, the same split Google serves,
@@ -26,13 +26,16 @@
 @import '@fontsource/ibm-plex-sans/700.css';
 @import '@fontsource/ibm-plex-sans/400-italic.css';
 
-/* CW Chisel, my own lettering. Its sources stay out of this public repository.
-   One weight, Regular, for the name and the section headlines only: body
-   copy and every figure stay in the faces above. Shipped from the build like
-   the rest, so it loads from the site's own origin. */
+/* CW Chisel, my own lettering, for the wordmark and nothing else. The file
+   holds only the letters of "Chris Wang", fitted to that word by
+   scripts/wordmark/fit.py: every letter sits on shared lines and every gap is
+   built into the letters' own widths, so the name spaces the same at every
+   size and in every browser. Anything outside those letters falls through to
+   Plex. Its sources stay out of this public repository. */
 @font-face {
   font-family:'CW Chisel'; font-style:normal; font-weight:400; font-display:swap;
-  src:url('../assets/fonts/CWChisel-Regular.woff2') format('woff2');
+  src:url('../assets/fonts/CWChisel-Wordmark.woff2') format('woff2');
+  unicode-range:U+0020, U+0043, U+0057, U+0061, U+0067, U+0068, U+0069, U+006E, U+0072, U+0073;
 }
 
 /* Metric-matched fallbacks. While a face is still loading (font-display:
