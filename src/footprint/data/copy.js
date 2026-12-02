@@ -513,7 +513,7 @@ export const METHOD = {
   interpret: {
     title: 'How to read the result',
     paras: [
-      'The total is compared against three published benchmarks: your home country\'s per-person average (Australian, American or New Zealand), the world average, and a 1.5°C-aligned lifestyle benchmark of 2.5 t a person by 2030. The two averages are national figures that count whole economies, mining, farming and industry included, so they are broader than a personal footprint, and most personal totals land under them. The 2.5 t figure is a lifestyle benchmark of the same kind this calculator estimates. Before you guess your own number, the guess slider marks all three, plus my worked example\'s total, priced live on this same calculator, as the one bearing on exactly your boundary.',
+      'The total is compared against three published benchmarks: your home country\'s per-person average (Australian, American or New Zealand), the world average, and a 1.5°C-aligned lifestyle benchmark of 2.5 t a person by 2030. The two averages are national figures that count whole economies, mining, farming and industry included, so they are broader than a personal footprint, and most personal totals land under them. The Australian average is the government\'s own inventory figure, which nets off the land sector; the American, New Zealand and world averages are EDGAR figures that leave it out. None of them counts international flights, which a personal footprint does. The 2.5 t figure is a lifestyle benchmark of the same kind this calculator estimates. Before you guess your own number, the guess slider marks all three, plus my worked example\'s total, priced live on this same calculator, as the one bearing on exactly your boundary.',
       'The reveal\'s decisions moment adds up your trips (flights, the hotel nights recorded on them, and taxis taken abroad) against everything else in the year. The split by scope sits in the detail below the reveal.',
       'By default this calculator leaves out the wider basket of goods and services, so a core total understates a full consumption footprint. The optional detail step adds a screening estimate of that basket (clothing, electronics, entertainment, health, other); even with it switched on a few things stay out, so the gap to the benchmark is if anything larger than it looks.',
     ],
@@ -530,7 +530,7 @@ export const METHOD = {
   character: {
     title: 'How the "result" label is worked out',
     paras: [
-      'The playful result at the end is read from three things: how big the year is (small, medium or large, split at the 6.6 t world average and 16 t, roughly Australia\'s per-person emissions once the land sink is counted), how much sits in one category (40% or more in one is "focused"), and whether it came in spikes (a worst month at least twice an average month). That gives twelve labels. A year at or under the 2.5 t benchmark also earns a rare bonus label.',
+      'The playful result at the end is read from three things: how big the year is (small, medium or large, split at the 6.6 t world average and 16 t, about Australia\'s national inventory emissions per capita), how much sits in one category (40% or more in one is "focused"), and whether it came in spikes (a worst month at least twice an average month). That gives twelve labels. A year at or under the 2.5 t benchmark also earns a rare bonus label.',
       'The 40% and 2× cut-offs are editorial choices for the labels only. They never change any number.',
     ],
   },
@@ -579,6 +579,7 @@ export const METHOD = {
   changes: {
     title: 'Changes in this edition',
     items: [
+      'The Australian average is now the government\'s own figure, 16.3 t a person for the year to June 2026 from DCCEEW\'s quarterly inventory update, in place of the EDGAR / JRC figure of 22.3 t for 2024. The government\'s figure nets off the land sector, which EDGAR leaves out, so it reads lower; the American, New Zealand and world averages stay on EDGAR.',
       'The method now says which lines count upstream fuel supply and which do not, and how much the UK-sourced lines would add with it. A note on the freight factors had claimed they matched the rest of the table on this; they did not.',
       'The altitude effect on flights is now stated as about 1.7 times the figure without it, where it used to say "a little higher".',
       'A leftover line in the exclusions still called the Australian factors 2025 values checked against a mirrored copy. They have been read from DCCEEW\'s 2026 workbook throughout this edition, and the line is gone.',

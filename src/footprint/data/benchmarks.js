@@ -30,9 +30,9 @@ export const BENCHMARKS = [
     short: 'Australian average',
     kind: 'national',
     country: 'AU',
-    tco2e: 22.3,
-    basis: 'National per-capita emissions of all greenhouse gases, Australia, 2024: 22.258 t CO2-e (EDGAR / JRC 2025 report, Annex 6 Australia fact sheet, printed page 79, verified August 2026; excludes land use, large-scale biomass burning and international transport). Including the land sink, the national inventory works out nearer 16 t a person. Territorial accounting across the whole economy, so it counts far more than a personal footprint.',
-    url: 'https://edgar.jrc.ec.europa.eu/report_2025',
+    tco2e: 16.3,
+    basis: 'The Australian Government\'s own figure: national inventory emissions per capita of 16.3 t CO2-e per person in the year to June 2026 (DCCEEW, Quarterly Update of Australia\'s National Greenhouse Gas Inventory: June 2026, section 3, page 16; down 46.2% from 30.3 t in the year to June 2005). It covers every sector of the economy, mining, gas exports, farming and industry included, and nets off the land sector (LULUCF); international flights and shipping sit outside it. Territorial accounting, so it is not a consumption footprint like the one this calculator builds. It replaced the EDGAR / JRC 2025 figure of 22.258 t for 2024 in December 2026, which excluded the land sector; the American, New Zealand and world rows stay on EDGAR, so the Australian row alone counts the land sink.',
+    url: 'https://www.dcceew.gov.au/sites/default/files/documents/nggi-quarterly-update-june-2026.pdf',
   },
   {
     id: 'us',

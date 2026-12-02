@@ -2,6 +2,10 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { SPECIMENS } from '../data/specimens';
 import { prefersReducedMotion } from '../utils/media';
+// The reveal's wide face, for the Year in Carbon card's total only. A font
+// face downloads when text uses it, so this costs nothing until that card
+// draws, and then the one latin file (about 25 kB).
+import '@fontsource/special-gothic-expanded-one/latin-400.css';
 
 // ---------------------------------------------------------------------------
 // The live specimen inside each home page tool card. One small chart per tool,
@@ -287,47 +291,91 @@ function Factors({ d, w, h, still }) {
 }
 
 // ---------------------------------------------------------------------------
-// 06 · Life Footprint: one year, priced by category. Flights take the accent
-// because in this year flights are close to two thirds of the whole total.
+// 06 · Year in Carbon: the card wears the reveal's look, because the page is
+// a Carbon Wrapped parody and the card should read as a still from it. The
+// lime badge, the total in the story's wide face, and the year split into
+// rounded pills in the story's headline inks, with a legend of dot chips.
+// This is the one specimen that steps outside the shared palette below, on
+// purpose, as Year in Carbon's share card does.
 // ---------------------------------------------------------------------------
-function Stack({ d, w, h, still }) {
-  const X0 = 2, W = w - 4, BH = Math.min(30, Math.max(18, h * 0.3)), BY = (h - BH) / 2 + 8;
+// The story's headline inks (--st-* in src/footprint/story/story.css, which
+// this page does not load), lifted to read on --night. Keep them in step.
+const WRAP_INK = {
+  lime: '#D0F055', peri: '#A9A9FF', pink: '#FF9CC8', gold: '#F7CC5E',
+  mid: 'rgba(216,221,202,0.5)', rest: 'rgba(216,221,202,0.26)',
+};
+// Same stack as --st-wide in story.css. The face is imported at the top.
+const WIDE = "'Special Gothic Expanded One','Arial Black','Helvetica Neue',Arial,sans-serif";
+
+function Wrapped({ d, w, h, still }) {
+  const X0 = 1, W = w - 2;
+  const tall = h >= 130;
+  // Badge: Plex bold at 10px advances about 0.6em a glyph, plus padding.
+  const BADGE_H = tall ? 18 : 16;
+  const badgeW = d.badge.length * 10 * 0.6 + 14;
+  const figSize = tall ? 40 : 30;
+  const figY = BADGE_H + 8 + figSize * 0.8;
+  const BH = tall ? 14 : 11, BY = figY + (tall ? 14 : 11);
+  const GAP = 3;
+  const usable = W - GAP * (d.parts.length - 1);
   let run = X0;
   const segs = d.parts.map((p, i) => {
-    const sw = (p.pct / 100) * W;
+    const sw = Math.max(BH * 0.6, (p.pct / 100) * usable);
     const s = { ...p, x: run, w: sw, i };
-    run += sw;
+    run += sw + GAP;
     return s;
   });
-  // Three labels share one baseline: the first segment's at the left edge,
-  // the second's at its own segment, the last end-anchored at the right. On a
-  // narrow plate the middle one runs into its neighbours ("DiEverything
-  // else"), so it is only drawn when it clears both by 8px. The mono face
-  // advances 0.6em a glyph, so the widths are known without measuring.
-  const labelW = (t) => String(t).length * 9 * 0.6;
-  const secondL = segs[1].x;
-  const secondR = secondL + labelW(d.parts[1].label);
-  const showSecond =
-    secondL >= X0 + labelW(d.parts[0].label) + 8 &&
-    secondR + 8 <= X0 + W - labelW(d.parts[5].label);
+  // Pills are drawn at their share and the minimum width is borrowed back from
+  // the first, so the row still ends at the plate's edge.
+  const over = run - GAP - (X0 + W);
+  if (over > 0) { segs[0].w -= over; segs.slice(1).forEach((s) => { s.x -= over; }); }
+
+  // Legend chips laid left to right, dropping any that would not fit whole.
+  const LY = BY + BH + (tall ? 24 : 20);
+  const chipW = (p) => 12 + (p.label.length + String(p.pct).length + 2) * 9.5 * 0.56 + 12;
+  let lx = X0;
+  const chips = [];
+  for (const p of d.parts.slice(0, 4)) {
+    const cw = chipW(p);
+    if (lx + cw > X0 + W + 4) break;
+    chips.push({ ...p, x: lx });
+    lx += cw;
+  }
+
+  // Centre the whole drawing in the plate, so a taller plate does not leave
+  // a hole under the legend.
+  const top = Math.max(0, Math.round((h - (LY + 4)) / 2));
   return (
-    <>
-      <Figure x={X0} y={20} value={`${d.totalT} t`} label="CO2e, one real year" />
+    <g transform={`translate(0 ${top})`}>
+      <rect x={X0} y={0} width={badgeW} height={BADGE_H} rx="3" fill={WRAP_INK.lime} />
+      <T x={X0 + 7} y={BADGE_H / 2 + 3.6} size={10} fill={FOREST} weight={700}>{d.badge}</T>
+
+      <text x={X0} y={figY} fontFamily={WIDE} fontSize={figSize} fill={WRAP_INK.lime} letterSpacing="-0.01em">
+        {d.totalT}
+        <tspan dx="8" fontFamily={SANS} fontSize="11" fill={LBL} fontWeight={600} letterSpacing="0">{d.unit}</tspan>
+      </text>
+
       {segs.map((s) => (
         <motion.rect
-          key={s.label} x={s.x} y={BY} height={BH} rx="3"
-          fill={s.i === 0 ? 'var(--tc)' : INK} fillOpacity={s.i === 0 ? 1 : 0.82 - s.i * 0.11}
+          key={s.label} x={s.x} y={BY} height={BH} rx={BH / 2}
+          fill={WRAP_INK[s.ink]}
           initial={still ? false : { width: 0 }}
-          whileInView={still ? false : { width: Math.max(2, s.w - 2) }}
+          whileInView={still ? false : { width: s.w }}
           viewport={VIEW} transition={{ duration: 0.55, ease: EASE, delay: s.i * 0.07 }}
-          width={still ? Math.max(2, s.w - 2) : undefined}
+          width={still ? s.w : undefined}
         />
       ))}
-      <T x={X0 + 8} y={BY + BH / 2 + 5} size={13} fill={FOREST} weight={700} font={SANS}>{d.parts[0].pct}%</T>
-      <T x={X0} y={BY + BH + 15} size={9} fill="var(--tc)">{d.parts[0].label}</T>
-      {showSecond && <T x={segs[1].x} y={BY + BH + 15} size={10} fill={INK_TEXT}>{d.parts[1].label}</T>}
-      <T x={X0 + W} y={BY + BH + 15} size={10} anchor="end" fill={INK_TEXT}>{d.parts[5].label}</T>
-    </>
+
+      {chips.map((c) => (
+        <g key={c.label}>
+          <circle cx={c.x + 4} cy={LY - 3.5} r="3.5" fill={WRAP_INK[c.ink]} />
+          <T x={c.x + 12} y={LY} size={9.5} fill={LBL} weight={600}>
+            {c.label}
+            <tspan dx="4" fill={INK_TEXT} fontWeight={500}>{c.pct}%</tspan>
+          </T>
+        </g>
+      ))}
+    </g>
   );
 }
 
@@ -400,7 +448,7 @@ const KINDS = {
   histogram: Histogram,
   matrix: Matrix,
   factors: Factors,
-  stack: Stack,
+  wrapped: Wrapped,
   gap: Gap,
   scale: Scale,
 };
@@ -444,7 +492,7 @@ export default function ToolSpecimen({ id }) {
   const Chart = KINDS[d.kind];
   if (!Chart) return null;
   return (
-    <figure className="tool-spec">
+    <figure className={`tool-spec${d.kind === 'wrapped' ? ' tool-spec-wrapped' : ''}`}>
       <div className={`spec-plate${d.kind === 'trajectory' ? ' spec-plate-tall' : ''}`} ref={ref}>
         {w > 0 && h > 0 && (
           <svg
