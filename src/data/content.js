@@ -69,7 +69,7 @@ export const PIPELINE = [
     desc: 'Collection templates and automated uploads that replace manual sorting each quarter, and checks that catch bad data before it reaches the inventory.',
     examples: [
       { title: 'Monthly data review controls', body: 'Wrote the controls agreed at the monthly emissions data review into a governed control set, with business units signing off proposed data changes before they are loaded, and updated the Group emissions reporting procedure.', outcome: 'Sign-off gate before data moves, Downer Group' },
-      { title: 'Subcontractor diesel reporting templates', body: 'Replaced the manual supplier sorting and survey matching behind three business units\' quarterly reporting with Excel templates that generate the Envizi upload.', outcome: 'Manual quarterly process retired for three business units, Downer Group' },
+      { title: 'Subcontractor diesel reporting templates', body: 'Replaced the manual supplier sorting and survey matching behind three business units\' quarterly reporting with automated templates that generate the Envizi upload.', outcome: 'Manual quarterly process retired for three business units, Downer Group' },
       { title: 'Subcontractor diesel estimate', body: 'Found the subcontractor diesel method wrong in four ways and issued corrected files with each change documented, before the figures were published and with supplier totals unchanged. Then specified the estimate\'s rebuild in Databricks and handed it to our data team in writing.', outcome: 'Double counting removed before publication, Downer Group' },
     ],
   },
@@ -78,8 +78,7 @@ export const PIPELINE = [
     desc: 'Greenhouse gas inventories and Scope 1-3 accounting under the GHG Protocol and NGER, tested against invoices and source systems to find the errors that platforms and totals hide.',
     examples: [
       { title: 'Group greenhouse gas inventory for limited assurance', body: 'Prepared the Group greenhouse gas inventory for limited assurance with my manager and a colleague, and reconciled my share of the interim Scope 1 and 2 samples to invoices.', outcome: 'FY26 Group inventory, Downer Group' },
-      { title: 'Emission factor error in the reporting platform', body: 'Checked the emission factors in IBM Envizi, Downer\'s emissions data platform, against an independent recalculation, and caught a wrong electricity factor before it reached the assured figures.', outcome: 'Caught before it reached the assured figures, Downer Group' },
-      { title: 'Recurring calculations in Python', body: 'Automated recurring emissions calculations in Python, including Scope 3 fuel and energy, business travel and the state split of Downer\'s diesel for NGER, and reconciled the prior year\'s fuel and energy emissions to the reporting platform.', outcome: 'Scripted, and reconciled to the platform, Downer Group' },
+      { title: 'Scripted recurring calculations', body: 'Automated recurring emissions calculations through scripting, including Scope 3 fuel and energy, business travel and the state split of Downer\'s diesel for NGER, and reconciled the prior year\'s fuel and energy emissions to the reporting platform.', outcome: 'Scripted, and reconciled to the platform, Downer Group' },
       { title: 'Life cycle assessments for high-rise developments', body: 'Delivered life cycle assessments for high-rise residential, commercial and mixed-use developments, showing developers, architects and builders what each reduction option meant for procurement. Worked with concrete suppliers on custom reference mixes and argued for a stricter reference case on cement replacement and reinforcement rates. Taught myself Python and SQL and wrote tooling that cut about four hours from each study.', outcome: 'Upfront carbon from the design stage, WSP in Australia' },
     ],
   },
@@ -89,7 +88,6 @@ export const PIPELINE = [
     examples: [
       { title: 'NGER statutory report', body: 'Rebuilt Downer\'s National Greenhouse and Energy Reporting (NGER) workbook with checks that tie its totals to the assured data and test the NGER facility and aggregation rules. Loaded the Clean Energy Regulator\'s system from it, as data manager and reviewer, for my manager\'s review and submission.', outcome: 'FY26 NGER report, Downer Group' },
       { title: 'CDP 2026 and the S&P Corporate Sustainability Assessment', body: 'Submitted Downer\'s CDP 2026 response and the S&P Corporate Sustainability Assessment, from first draft to submission, and built the sign-off pack that laid out the CDP response\'s open points for decision.', outcome: 'Two investor questionnaires submitted, Downer Group' },
-      { title: 'AASB S2 climate statement: physical risk', body: 'Management adopted the method I recommended for the physical risk analysis behind Downer\'s AASB S2 climate statement, from three ready-to-adopt options I set out. I developed the analysis across three SSP scenarios and drafted the basis of preparation paragraphs for its method.', outcome: 'FY26 climate statement under AASB S2, Downer Group' },
       { title: 'GRESB Infrastructure Assessment', body: 'Led a GRESB Infrastructure submission for a major NSW electricity distribution network on behalf of its institutional investor, built the data collection, gap analysis and mock scoring procedures behind it, and supported every one of the client\'s submissions from its first.', outcome: 'Score up 35% and global ranking up 63%, WSP in Australia' },
       { title: 'Green Star Performance across property portfolios', body: 'Coordinated Green Star Performance submissions across more than 400 property assets for property and fund managers, and produced a water resilience assessment with more than 30 recommended measures for a major property manager. Led a team of two on a 50-property retail portfolio submission that passed in full in the Green Building Council of Australia\'s first round of assessment.', outcome: 'One client\'s 50-plus asset retail portfolio rose from two stars to three for the first time, WSP in Australia' },
       { title: 'NSW Government emissions accounting guidelines', body: 'Contributed to emissions accounting guidelines for all NSW Government entities under the State\'s emerging mandatory reporting framework, reviewing NGER, AASB S2 and the GHG Protocol and running stakeholder engagement and workshops.', outcome: 'Guidelines for every NSW Government entity, WSP in Australia' },
@@ -112,8 +110,7 @@ export const PIPELINE = [
     desc: 'Papers for Board committees and management, explainers for the business units, a climate eLearn and public disclosure.',
     examples: [
       { title: 'Climate change eLearn', body: 'Took Downer\'s all-employee climate eLearn from concept to a staged rollout plan, co-developing it with an external learning designer. It covers mitigation and adaptation, GHG emissions, decarbonisation and what each role can do.', outcome: 'First cohort from November 2026, Downer Group' },
-      { title: 'ESG Impact Report workshop', body: 'Designed and ran a workshop that drew the raw content for the environment case studies out of ten environment and sustainability managers in one session, then coordinated the report\'s section authors and reviewers through to the final Board documents.', outcome: 'FY26 ESG Impact Report, Downer Group' },
-      { title: 'Why two models give two numbers', body: 'Wrote an explainer on why the emissions budget forecast and the Net Zero pathway model give different numbers for the same year. The General Manager overseeing the cycle approved it for the business units\' environment and sustainability managers.', outcome: 'One explanation for both models, Downer Group' },
+      { title: 'CDP Supply Chain supplier programme', body: 'Designed the selection method for Downer\'s FY26 CDP Supply Chain list, narrowing 13,391 suppliers in the spend data to 153, with a written reason for each exclusion, and ran the climate disclosure webinar for the suppliers invited.', outcome: 'FY26 supplier programme, Downer Group' },
     ],
   },
 ];
@@ -153,7 +150,7 @@ export const SCENARIO_UI = {
     title: 'Abatement contribution by lever at FY30',
     sub: 'Interim target year \u00b7 tCO\u2082-e avoided vs gross pathway',
   },
-  foot: 'More of the method, shown on illustrative data: emissions baseline, decarbonisation roadmap, multi-criteria prioritisation and lifecycle carbon.',
+  foot: 'More of the method, shown on illustrative data: emissions baseline, decarbonisation roadmap and lifecycle carbon.',
   footCta: 'View work samples \u2192',
 };
 
@@ -213,10 +210,10 @@ export const TOOLS = [
   {
     n: '01', icon: 'chart', color: 'var(--lime)',
     name: 'Work samples', spec: 'work', span: 3, href: 'work/',
-    what: 'Four methods as interactive examples: emissions baseline, decarbonisation roadmap, multi-criteria prioritisation and lifecycle carbon. A composite case study runs through all four.',
-    proves: 'The method I use: boundary and data grading, quantified options, weighted screening, then a sequenced roadmap.',
-    tags: ['Scope 1-3 baseline', 'Multi-criteria analysis', 'Upfront carbon (A1-A5)'],
-    scope: '4 methods · illustrative data, not client data',
+    what: 'Three methods as interactive examples: emissions baseline, decarbonisation roadmap and lifecycle carbon. A composite case study runs from the baseline to the pathway.',
+    proves: 'The method I use: boundary and data grading, quantified options, a multi-criteria screen, then a sequenced roadmap.',
+    tags: ['Scope 1-3 baseline', 'Decarbonisation roadmap', 'Upfront carbon (A1-A5)'],
+    scope: '3 methods · illustrative data, not client data',
   },
   {
     n: '02', icon: 'house', color: 'var(--matcha)',

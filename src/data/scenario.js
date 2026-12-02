@@ -8,19 +8,21 @@
 // (Nike FY24, Hermès, LVMH) for textile. No profile tracks a single employer.
 //
 // `curve` selects the abatement decay set (F or F_TEXTILE); `levers` selects
-// the label/source set in LEVER_LABELS. SH splits Scope 1&2 (or, for textile,
+// the label/source set in LEVER_LABELS. `hvCurve: 'lease'` swaps the hv slot's
+// heavy-fleet curve for F_LEASE, because a green lease lands as leases roll
+// over, not on a vehicle-technology timeline. SH splits Scope 1&2 (or, for textile,
 // the value-chain footprint) across the four lever buckets and sums to 1.
 export const SECTOR_PROFILES = {
   property: {
     label: 'Commercial property', FY20: 123000, FY25: 98000, FY26: 92000,
     SH: { s2: 0.62, lv: 0.10, hv: 0.04, plant: 0.24 },
-    curve: 'base', levers: 'property',
+    curve: 'base', levers: 'property', hvCurve: 'lease',
     desc: 'Commercial office landlord: base-building grid electricity is the bulk of Scope 2. Renewable procurement decarbonises it fastest, all-electric retrofit removes on-site gas, and HVAC tuning plus green leases reach the tenant-influenced load.',
   },
   retail: {
     label: 'Retail · shopping centres', FY20: 105000, FY25: 84000, FY26: 79000,
     SH: { s2: 0.58, lv: 0.12, hv: 0.06, plant: 0.24 },
-    curve: 'base', levers: 'retail',
+    curve: 'base', levers: 'retail', hvCurve: 'lease',
     desc: 'Shopping-centre owner: common-area electricity dominates Scope 2 and refrigeration is the stubborn Scope 1 source. Renewable procurement and a low-GWP refrigerant transition are the big levers; retailer engagement reaches sub-metered tenant load.',
   },
   logistics: {
@@ -71,6 +73,20 @@ export const F = {
     off: Array(25).fill(1.0),
   },
 };
+
+// Green leases and tenant engagement (property and retail hv slot). Clauses
+// take effect as leases roll over, so uptake ramps in a straight line over
+// six years (FY27 to FY32, about one office weighted average lease expiry)
+// and then holds. At full uptake the tenant-influenced base-building load
+// (after-hours HVAC, shared plant, sub-metered supply) falls by 60%, so the
+// curve floors at 0.40: a lease shapes how a tenant uses the building, it
+// does not remove the load. Illustrative, like every curve in this model.
+// Faster and slower shift the ramp a year either way.
+export const F_LEASE = (() => {
+  const ramp = (years) => Array.from({ length: 25 }, (_, i) =>
+    +Math.max(0.40, 1 - 0.60 * (i + 1) / years).toFixed(3));
+  return { base: ramp(6), faster: ramp(5), slower: ramp(7) };
+})();
 
 export const REV = { flat: 1.000, moderate: 1.015, high: 1.030 };
 
@@ -123,7 +139,7 @@ export const LEVER_LABELS = {
   property: {
     grid: { name: 'Renewable electricity procurement', src: 'PPA + GreenPower · market-based Scope 2' },
     lv: { name: 'HVAC and plant efficiency', src: 'NABERS-rated base-building tuning' },
-    hv: { name: 'Green leases and tenant engagement', src: 'Better Buildings Partnership green-lease pathway' },
+    hv: { name: 'Green leases and tenant engagement', src: 'Better Buildings Partnership green leases · lands as leases roll over' },
     plant: { name: 'All-electric retrofit', src: 'Gas heating & hot-water electrification' },
     cbar: { grid: 'Renewable electricity', lv: 'HVAC efficiency', hv: 'Green leases', plant: 'All-electric retrofit' },
     sub: 'Adjust the levers to see how a commercial office portfolio reaches net-zero Scope 1 and 2. Assumptions draw on the DCCEEW 2025 grid emission-factor trajectory, NABERS base-building performance, and published property-sector electrification pathways.',
@@ -131,7 +147,7 @@ export const LEVER_LABELS = {
   retail: {
     grid: { name: 'Renewable electricity procurement', src: 'PPA + GreenPower · market-based Scope 2' },
     lv: { name: 'Refrigeration and HVAC efficiency', src: 'Common-area plant optimisation' },
-    hv: { name: 'Retailer and tenant engagement', src: 'Green-lease + sub-metering pathway' },
+    hv: { name: 'Retailer and tenant engagement', src: 'Green leases + sub-metering · lands as leases roll over' },
     plant: { name: 'Low-GWP refrigerant transition', src: 'HFC phase-down · Kigali / Montreal Protocol' },
     cbar: { grid: 'Renewable electricity', lv: 'Refrigeration efficiency', hv: 'Tenant engagement', plant: 'Refrigerant transition' },
     sub: 'Model how a shopping-centre portfolio decarbonises. Common-area electricity follows the DCCEEW grid trajectory and renewable procurement; refrigeration efficiency and a low-GWP refrigerant transition track the HFC phase-down; tenant engagement reaches sub-metered retail load.',
@@ -187,6 +203,7 @@ export function resolveSector(sectorKey) {
     levers: prof.levers,
     FY20: prof.FY20, FY25: prof.FY25, FY26: prof.FY26,
     SH: prof.SH,
+    hvCurve: prof.hvCurve,
     // FY20 to FY25 from the generic shape, then the profile's FY26 actual.
     HIST: [...HIST_SHAPE.map((h) => Math.round(h * prof.FY25)), prof.FY26],
     desc: prof.desc,
@@ -198,8 +215,9 @@ export function resolveSector(sectorKey) {
 // KPI values, the dynamic takeaway, and per-lever FY30 contribution bars.
 export function runModel(scn) {
   const { grid: gk, lv: lk, hv: hk, plant: pk, rev: rk } = scn;
-  const { mode, levers, FY20, FY26, SH, HIST, label } = resolveSector(scn.sector);
+  const { mode, levers, FY20, FY26, SH, HIST, label, hvCurve } = resolveSector(scn.sector);
   const FT = mode === 'textile' ? F_TEXTILE : F;
+  const HV = hvCurve === 'lease' ? F_LEASE : FT.hv;
 
   const net = [], gridLayer = [], lvLayer = [], hvLayer = [], plantLayer = [], bau = [], actuals = [];
   let net30 = 0, bau30 = 0;
@@ -222,7 +240,7 @@ export function runModel(scn) {
       bau.push(g);
       const gFac = fi < 25 ? FT.grid[gk][fi] : 0.10;
       const lvFac = fi < 25 ? FT.lv[lk][fi] : 0.01;
-      const hvFac = fi < 25 ? FT.hv[hk][fi] : 0.00;
+      const hvFac = fi < 25 ? HV[hk][fi] : HV[hk][24];
       const pFac = fi < 25 ? FT.plant[pk][fi] : 0.00;
       const s2gross = FY26 * SH.s2 * gf;
       const lvGross = FY26 * SH.lv * gf;
@@ -312,7 +330,7 @@ export function runModel(scn) {
   const fi30 = 2030 - 2027, gf30 = Math.pow(REV[rk], 2030 - 2026);
   const sv_g = FY26 * SH.s2 * gf30 * (1 - FT.grid[gk][fi30]);
   const sv_lv = FY26 * SH.lv * gf30 * (1 - FT.lv[lk][fi30]);
-  const sv_hv = FY26 * SH.hv * gf30 * (1 - FT.hv[hk][fi30]);
+  const sv_hv = FY26 * SH.hv * gf30 * (1 - HV[hk][fi30]);
   const sv_pl = FY26 * SH.plant * gf30 * (1 - FT.plant[pk][fi30]);
   const maxSv = Math.max(sv_g, sv_lv, sv_hv, sv_pl, 1);
   const bar = (s) => ({ width: Math.max(0, s / maxSv * 100), label: s > 0 ? Math.round(s / 1000) + 'k t' : '0' });
