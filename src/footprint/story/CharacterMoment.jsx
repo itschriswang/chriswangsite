@@ -8,6 +8,7 @@ import {
   GLOBAL_T, HEAVY_T, SPECIALIST_SHARE, SPIKE_MULTIPLE,
 } from '../data/characters';
 import { lighten } from '../lib/emblem';
+import { useIsPhone } from './moments';
 
 // Reduced motion: the hidden state is already the visible one.
 const RM = prefersReducedMotion();
@@ -97,6 +98,9 @@ export default function CharacterMoment({ d, voice, tags, character }) {
       ticks: [{ at: SPIKE_MULTIPLE / SPIKE_CAP, label: CHARACTER_ST.axes.rhythm.tickLabel }],
     },
   ];
+  // On a phone the twelve-card matrix folds into a closed disclosure, so the
+  // visitor's own result is the one card on screen.
+  const phone = useIsPhone();
   const verdict = meters.map((m) => CHARACTER_ST.axes[m.axisKey].levels[m.level]).join(' · ');
   const metersAria = fill(CHARACTER_ST.metersAria, {
     weight: CHARACTER_ST.axes.weight.levels[ax.weight.level],
@@ -159,6 +163,8 @@ export default function CharacterMoment({ d, voice, tags, character }) {
 
         <motion.div className="st-char-others" variants={rise} custom={7}>
           <div className="st-kicker">{CHARACTER_ST.matrixTitle}</div>
+          <details className="st-matrix-details" key={phone ? 'phone' : 'wide'} open={!phone}>
+          <summary className="st-matrix-summary">{CHARACTER_ST.matrixSummary}</summary>
           <div className="st-matrix-scroll">
             <div
               className="st-matrix"
@@ -194,6 +200,7 @@ export default function CharacterMoment({ d, voice, tags, character }) {
               ])}
             </div>
           </div>
+          </details>
           <p className="st-caveat">{CHARACTER_ST.othersNote}</p>
         </motion.div>
       </motion.div>

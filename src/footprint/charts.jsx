@@ -131,7 +131,7 @@ export function PathwayChart({ pathway, budget, labels }) {
           },
         },
         scales: {
-          x: { grid: GRID, ticks: AXIS_TICKS },
+          x: { grid: GRID, ticks: { ...AXIS_TICKS, maxRotation: 0, minRotation: 0, autoSkip: true, autoSkipPadding: 8, maxTicksLimit: 6 } },
           y: { grid: GRID, beginAtZero: true, ticks: AXIS_TICKS, title: { display: true, text: 'tCO₂-e / year', font: { size: 11 }, color: '#65695B' } },
         },
       },

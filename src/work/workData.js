@@ -119,9 +119,9 @@ export const BASELINE_SECTORS = {
 // site's warm tokens rather than hard-coded slate hex.
 const esc = (t) => t.replace(/&/g, '&amp;');
 const CATS = [
-  ['CAT 1', 'Purchased goods & services'],
-  ['CAT 4', 'Transport & distribution'],
-  ['CAT 13', 'Downstream leased assets'],
+  ['Cat 1', 'Purchased goods & services'],
+  ['Cat 4', 'Transport & distribution'],
+  ['Cat 13', 'Downstream leased assets'],
 ];
 
 function sankeyLabel(s1p, s2p, s3p, cat1p, cat4p, cat13p) {
@@ -186,22 +186,21 @@ function wideSankey(s1p, s2p, s3p, cat, width, label) {
   s += rect(480, cy[0], 16, ch[0], 'sk-ink', 0.34);
   s += rect(480, cy[1], 16, ch[1], 'sk-ink', 0.26);
   s += rect(480, cy[2], 16, ch[2], 'sk-ink', 0.18);
-  const ls = ' letter-spacing="0.08em"';
-  s += text(240, s1y + s1h / 2 + 3, f(9), 'sk-t-acc', 'SCOPE 1', ls);
-  s += text(330, s1y + s1h / 2 + 3, f(9), 'sk-t-acc', s1p.toFixed(1) + '%', ' text-anchor="end"');
-  s += text(240, s2y + s2h / 2 + 3, f(9), 'sk-t-acc', 'SCOPE 2', ls);
-  s += text(330, s2y + s2h / 2 + 3, f(9), 'sk-t-acc', s2p.toFixed(1) + '%', ' text-anchor="end"');
+  s += text(240, s1y + s1h / 2 + 3, f(9), 'sk-t-acc', 'Scope 1');
+  s += text(330, s1y + s1h / 2 + 3, f(9), 'sk-t-acc sk-num', s1p.toFixed(1) + '%', ' text-anchor="end"');
+  s += text(240, s2y + s2h / 2 + 3, f(9), 'sk-t-acc', 'Scope 2');
+  s += text(330, s2y + s2h / 2 + 3, f(9), 'sk-t-acc sk-num', s2p.toFixed(1) + '%', ' text-anchor="end"');
   if (s3h > 30) {
-    s += text(240, s3y + 13, f(9), 'sk-t-mute', 'SCOPE 3', ls);
-    s += text(240, s3y + 33, f(20), 'sk-t-strong', s3p.toFixed(1) + '%', ' font-weight="700"');
+    s += text(240, s3y + 13, f(9), 'sk-t-mute', 'Scope 3');
+    s += text(240, s3y + 33, f(20), 'sk-t-strong sk-num', s3p.toFixed(1) + '%', ' font-weight="700"');
     if (s3h > 50) s += text(240, s3y + 49, f(8), 'sk-t-mute', 'of total footprint');
   }
   // Every category value sits in the same right-hand column, on the label line.
   CATS.forEach(([lab, desc], i) => {
     if (ch[i] < 14) return;
     const ly = cy[i] + 11;
-    s += text(500, ly, f(8), 'sk-t-mute', lab, ' letter-spacing="0.05em"');
-    s += text(700, ly, f(10), 'sk-t-strong', cat[i].toFixed(1) + '%', ' font-weight="700" text-anchor="end"');
+    s += text(500, ly, f(8), 'sk-t-mute', lab);
+    s += text(700, ly, f(10), 'sk-t-strong sk-num', cat[i].toFixed(1) + '%', ' font-weight="700" text-anchor="end"');
     if (ch[i] > 26) s += text(500, cy[i] + 21, f(7), 'sk-t-mute', desc);
   });
   return s + '</svg>';
@@ -235,19 +234,19 @@ function narrowSankey(s1p, s2p, s3p, cat, width, label) {
   s += rect(xC, cy[0], NW, ch[0], 'sk-ink', 0.34);
   s += rect(xC, cy[1], NW, ch[1], 'sk-ink', 0.26);
   s += rect(xC, cy[2], NW, ch[2], 'sk-ink', 0.18);
-  const lx = x0 + 8, rx = xC - 8, ls = ' letter-spacing="0.06em"';
-  s += text(lx, s1y + s1h / 2 + 4, 12, 'sk-t-acc', 'SCOPE 1', ls);
-  s += text(rx, s1y + s1h / 2 + 4, 13, 'sk-t-acc', s1p.toFixed(1) + '%', ' font-weight="700" text-anchor="end"');
-  s += text(lx, s2y + s2h / 2 + 4, 12, 'sk-t-acc', 'SCOPE 2', ls);
-  s += text(rx, s2y + s2h / 2 + 4, 13, 'sk-t-acc', s2p.toFixed(1) + '%', ' font-weight="700" text-anchor="end"');
-  s += text(lx, s3y + 20, 12, 'sk-t-mute', 'SCOPE 3', ls);
-  s += text(lx, s3y + 46, 24, 'sk-t-strong', s3p.toFixed(1) + '%', ' font-weight="700"');
+  const lx = x0 + 8, rx = xC - 8;
+  s += text(lx, s1y + s1h / 2 + 4, 12, 'sk-t-acc', 'Scope 1');
+  s += text(rx, s1y + s1h / 2 + 4, 13, 'sk-t-acc sk-num', s1p.toFixed(1) + '%', ' font-weight="700" text-anchor="end"');
+  s += text(lx, s2y + s2h / 2 + 4, 12, 'sk-t-acc', 'Scope 2');
+  s += text(rx, s2y + s2h / 2 + 4, 13, 'sk-t-acc sk-num', s2p.toFixed(1) + '%', ' font-weight="700" text-anchor="end"');
+  s += text(lx, s3y + 20, 12, 'sk-t-mute', 'Scope 3');
+  s += text(lx, s3y + 46, 24, 'sk-t-strong sk-num', s3p.toFixed(1) + '%', ' font-weight="700"');
   if (s3h > 80) s += text(lx, s3y + 66, 12, 'sk-t-mute', 'of total footprint');
   const cx = xC + NW + 8, perLine = Math.floor((W - cx) / 7.3);
   CATS.forEach(([lab, desc], i) => {
     const top = cy[i];
-    s += text(cx, top + 15, 12, 'sk-t-mute', lab, ' letter-spacing="0.05em"');
-    s += text(W, top + 15, 13, 'sk-t-strong', cat[i].toFixed(1) + '%', ' font-weight="700" text-anchor="end"');
+    s += text(cx, top + 15, 12, 'sk-t-mute', lab);
+    s += text(W, top + 15, 13, 'sk-t-strong sk-num', cat[i].toFixed(1) + '%', ' font-weight="700" text-anchor="end"');
     // The description shows whole or not at all: half a phrase reads as a
     // different category.
     const lines = wrap(desc, perLine);
@@ -406,7 +405,7 @@ export const LCA = {
 
 export const CASE_HEAD = { tag: 'Case study', title: 'Baseline to pathway' };
 
-export const CASE_INTRO = 'A composite walk-through of how the work runs, from raw fuel invoices to a costed, sequenced pathway. The numbers are illustrative. Scroll through the four phases; the graphic changes with each one.';
+export const CASE_INTRO = 'A composite walk-through of how the work runs, from raw fuel invoices to a costed, sequenced pathway. The numbers are illustrative, and each of the four phases has its own figure.';
 
 export const CASE_STEPS = [
   { num: '01', title: 'Establish the baseline', body: 'Fuel invoices, meter reads and subcontractor spend vary in quality, so the first job is grading them: metered, estimated, or missing entirely. Then I set the boundaries under operational control and screen the Scope 3 categories for materiality. I write down every exclusion with its reason.', src: 'GHG Protocol · NGER · operational control' },
@@ -434,7 +433,7 @@ export const CASE_FIGS = {
     ],
   },
   pathway: {
-    start: 'FY25', end: 'FY50', bau: 'BAU', net: 'NET PATHWAY',
+    start: 'FY25', end: 'FY50', bau: 'BAU', net: 'Net pathway',
     cap: 'Toggle-based levers, each tied to a published source',
   },
   repeat: {

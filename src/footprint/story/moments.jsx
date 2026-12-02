@@ -29,6 +29,24 @@ const rise = {
 };
 const inView = { once: true, margin: '-18% 0px' };
 
+// Phones get the pinned moments as plain, static screens: a pinned stage is
+// one viewport tall, and on a phone the year, the total and the hotspots all
+// run taller than that, so a pin cropped them and left blank screens behind.
+export const PHONE_MQ = '(max-width: 680px)';
+const phoneNow = () => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(PHONE_MQ).matches;
+export function useIsPhone() {
+  const [phone, setPhone] = useState(phoneNow);
+  useEffect(() => {
+    if (!window.matchMedia) return undefined;
+    const mq = window.matchMedia(PHONE_MQ);
+    const on = () => setPhone(mq.matches);
+    on();
+    if (mq.addEventListener) mq.addEventListener('change', on); else mq.addListener(on);
+    return () => { if (mq.removeEventListener) mq.removeEventListener('change', on); else mq.removeListener(on); };
+  }, []);
+  return phone;
+}
+
 // ---------------------------------------------------------------------------
 // A shareable card in the outro gallery: the card itself is drawn up front as
 // a thumbnail (square-post format), so the gallery shows what you would be
@@ -101,7 +119,7 @@ export function GalleryCard({ kind, data, fy, fyNote, linkedIn, label }) {
 // ---------------------------------------------------------------------------
 // 0 · Cover
 // ---------------------------------------------------------------------------
-export function Cover({ d, voice, onStart, reduced }) {
+export function Cover({ d, voice, onStart, onSkip, reduced }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const ghostY = useTransform(scrollYProgress, [0, 1], ['0%', reduced ? '0%' : '34%']);
@@ -142,18 +160,23 @@ export function Cover({ d, voice, onStart, reduced }) {
           <SplitText text={COVER.h1a[voice]} /> <SplitText text={COVER.h1b} accentIndex={1} />
         </h1>
         <p className="st-cover-sub">{COVER.sub[voice]}</p>
-        {voice === 'example' && (
-          <div className="st-cover-cta">
+        {/* One button: the way in. Skipping is a quiet link under it, and the
+            chrome's Skip pill only appears for a visitor's own audit, once the
+            cover has gone, so the two never sit side by side. */}
+        <div className="st-cover-cta">
+          {voice === 'example' && (
             <button type="button" className="btn btn-primary fp-btn" onClick={onStart}>{COVER.start} →</button>
-          </div>
-        )}
-        {/* The legend for the field behind the words; no field, no legend. */}
-        {!reduced && (
-          <p className="st-cover-note">
-            <span className="st-cover-note-dot" aria-hidden="true" />{COVER.startNote}
-          </p>
-        )}
+          )}
+          {onSkip && <button type="button" className="st-quiet st-cover-skip" onClick={onSkip}>{COVER.skip} ↓</button>}
+        </div>
       </motion.div>
+      {/* The legend for the field behind the words; no field, no legend. It
+          sits at the foot of the cover, clear of the button. */}
+      {!reduced && (
+        <p className="st-cover-note">
+          <span className="st-cover-note-dot" aria-hidden="true" />{COVER.startNote}
+        </p>
+      )}
     </section>
   );
 }
@@ -163,7 +186,8 @@ export function Cover({ d, voice, onStart, reduced }) {
 // completes, and never shows under reduced motion (those moments are static).
 export function ScrollHint({ progress, fadeEnd = 0.45, label = CHROME.keepScrolling, tone }) {
   const opacity = useTransform(progress, [0, fadeEnd * 0.35, fadeEnd], [0.9, 0.9, 0]);
-  if (prefersReducedMotion()) return null;
+  const phone = useIsPhone();
+  if (prefersReducedMotion() || phone) return null;
   return (
     <motion.div className={'st-scrollhint' + (tone === 'dark' ? ' dark' : '')} style={{ opacity }} aria-hidden="true">
       <span>{label}</span>
@@ -196,7 +220,7 @@ function useAnimatedNumber(value) {
   return disp;
 }
 
-export function YearTicker({ d, voice, tags, reduced }) {
+export function YearTicker({ d, voice, tags, reduced, still }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const rows = [[], [], []];
@@ -207,7 +231,7 @@ export function YearTicker({ d, voice, tags, reduced }) {
   const xs = [x0, x1, x2];
 
   return (
-    <section className="st-moment st-year" id="st-year" ref={ref} aria-label="The year in entries">
+    <section className={'st-moment st-year' + (reduced || still ? ' st-static' : '')} id="st-year" ref={ref} aria-label="The year in entries">
       <div className="st-sticky">
         <div className="st-ghost st-ghost-year" aria-hidden="true">{d.fy}</div>
         <motion.div className="st-center" initial="hidden" whileInView="visible" viewport={inView}>
@@ -235,7 +259,7 @@ export function YearTicker({ d, voice, tags, reduced }) {
                 {row.map((e, i) => (
                   <span className="st-tick-chip" key={i} style={{ borderColor: e.hex + '66' }}>
                     <span className="fp-leg-dot" style={{ background: e.hex }} aria-hidden="true" />
-                    {e.label} · <strong>{fmtT(e.t, 2)} t</strong>
+                    {e.label} <strong>{fmtT(e.t, 2)} t</strong>
                   </span>
                 ))}
               </div>
@@ -366,7 +390,7 @@ export function LockIn({ tags, goTo, guess, setGuess, locked, onLock, onSkip, ma
 // category pulls its share of the particles into that category's silhouette:
 // the flights become a plane, dinner becomes a drumstick, a fish or a leaf.
 // ---------------------------------------------------------------------------
-export function TotalReveal({ d, voice, guess, onCopyLink, reduced }) {
+export function TotalReveal({ d, voice, guess, onCopyLink, reduced, still }) {
   // One everyday anchor in the same breath as the number: the familiar
   // domestic return, from the same table the equivalences moment counts with.
   const anchorEq = EQUIVALENCES.find((e) => e.id === 'flight');
@@ -398,7 +422,7 @@ export function TotalReveal({ d, voice, guess, onCopyLink, reduced }) {
   const ghostY = useTransform(scrollYProgress, [0, 1], ['16%', '-16%']);
 
   return (
-    <section className={'st-moment st-total' + (reduced ? ' st-static' : '')} id="st-total" ref={ref} aria-label="The total">
+    <section className={'st-moment st-total' + (reduced || still ? ' st-static' : '')} id="st-total" ref={ref} aria-label="The total">
       <div className="st-sticky">
         <motion.div className="st-ghost st-ghost-unit" style={reduced ? undefined : { y: ghostY }} aria-hidden="true">tCO₂e</motion.div>
         <div className="st-total-grid">
@@ -462,7 +486,7 @@ export function TotalReveal({ d, voice, guess, onCopyLink, reduced }) {
                   onClick={() => setPinnedCat((f) => (f === c.id ? null : c.id))}
                 >
                   <span className="fp-leg-dot" style={{ background: c.hex }} aria-hidden="true" />
-                  {c.label} · {fmtT(c.t)} t
+                  <span className="st-chip-l">{c.label}</span> <span className="st-fig">{fmtT(c.t)} t</span>
                 </button>
               ))}
             </div>
@@ -487,6 +511,22 @@ export function Equivalences({ d, voice, tags }) {
   const { count, dots, per } = useMemo(() => equivCount(d.total, eq), [d.total, eq]);
   const disp = useAnimatedNumber(count);
   const unit = count >= 1.5 ? eq.unit[1] : eq.unit[0];
+  // A radio group: one tab stop, arrow keys move the choice, and the chosen
+  // chip scrolls into view in the swipeable row on a phone.
+  const onEqKey = (ev) => {
+    const ids = EQUIVALENCES.map((x) => x.id);
+    const i = ids.indexOf(sel);
+    let j = null;
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') j = (i + 1) % ids.length;
+    else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') j = (i - 1 + ids.length) % ids.length;
+    else if (ev.key === 'Home') j = 0;
+    else if (ev.key === 'End') j = ids.length - 1;
+    if (j == null) return;
+    ev.preventDefault();
+    setSel(ids[j]);
+    const btn = ev.currentTarget.querySelector('[data-eq="' + ids[j] + '"]');
+    if (btn) { btn.focus(); btn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  };
 
   let cadLine = EQUIV_ST.cadence.year;
   if (eq.cadence !== 'year') {
@@ -503,12 +543,15 @@ export function Equivalences({ d, voice, tags }) {
         <motion.div className="sec-tag" data-idx="" variants={rise}>{tags['st-equiv']}</motion.div>
         <motion.h2 className="st-h2 display" variants={rise} custom={1}>{EQUIV_ST.headline[voice]}</motion.h2>
         <motion.p className="st-line" variants={rise} custom={2}>{EQUIV_ST.sub[voice]}</motion.p>
-        <motion.div className="st-eq-chips" role="group" aria-label={EQUIV_ST.chipsLabel} variants={rise} custom={3}>
+        <motion.div className="st-eq-chips" role="radiogroup" aria-label={EQUIV_ST.chipsLabel} variants={rise} custom={3} onKeyDown={onEqKey}>
           {EQUIVALENCES.map((e) => (
             <button
               key={e.id} type="button"
               className={'st-eq-chip' + (sel === e.id ? ' on' : '')}
-              aria-pressed={sel === e.id}
+              role="radio"
+              aria-checked={sel === e.id}
+              tabIndex={sel === e.id ? 0 : -1}
+              data-eq={e.id}
               onClick={() => setSel(e.id)}
             >
               {e.label}
@@ -733,7 +776,7 @@ export function Bench({ d, voice, tags }) {
         )}
         <div className="st-bench-tiles">
           {tiles.map((t, i) => (
-            <motion.div className="st-bench-tile" key={t.key} variants={rise} custom={1.5 + i * 0.5}>
+            <motion.div className={'st-bench-tile st-bench-tile-' + t.key} key={t.key} variants={rise} custom={1.5 + i * 0.5}>
               <span className="st-bench-tile-v display">{ratioLabel(d.total, t.base.t)}</span>
               <span className="st-bench-tile-l">
                 {(() => {
@@ -1030,9 +1073,9 @@ export function Outro({ d, voice, character, tags, onStart, onExplore, onReplay,
           {onCopyLink && <CopyButton className="btn btn-secondary" onCopy={onCopyLink} label={SHARE_ST.copyLink} doneLabel={SHARE_ST.copyLinkDone} iconSize={16} />}
           <button type="button" className="fp-linkbtn" onClick={onExplore}>{OUTRO.explore} ↓</button>
           {voice === 'example' && (
-            <button type="button" className="fp-linkbtn" onClick={onStart}>{OUTRO.start}</button>
+            <button type="button" className="fp-linkbtn st-outro-start" onClick={onStart}>{OUTRO.start}</button>
           )}
-          <button type="button" className="st-quiet" onClick={onReplay}>{OUTRO.again}</button>
+          <button type="button" className="st-quiet st-outro-again" onClick={onReplay}>{OUTRO.again}</button>
         </motion.div>
       </motion.div>
     </section>

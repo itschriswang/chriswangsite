@@ -41,9 +41,11 @@ function FTable({ caption, head, rows, source }) {
       {/* Scrolls sideways on a phone, so it takes focus (arrow keys scroll it)
           and is named by its caption. */}
       <div className="fp-scroll-x" tabIndex={0} role="region" aria-labelledby={capId}>
-        <table className={'fp-table' + (head.length <= 3 ? ' fp-table-narrow' : '')}>
+        {/* Four columns or more stack into labelled rows on a phone; each
+            cell carries its column name for that layout. */}
+        <table className={'fp-table' + (head.length <= 3 ? ' fp-table-narrow' : ' fp-table-stack')}>
           <thead><tr>{head.map((h, i) => <th key={i} className={numCol[i] ? 'num' : undefined}>{h}</th>)}</tr></thead>
-          <tbody id={bodyId}>{shown.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className={numCol[j] ? 'num' : undefined}>{c}</td>)}</tr>)}</tbody>
+          <tbody id={bodyId}>{shown.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className={numCol[j] ? 'num' : undefined} data-label={head[j]}>{c}</td>)}</tr>)}</tbody>
         </table>
       </div>
       {long && (
