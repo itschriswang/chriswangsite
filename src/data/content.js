@@ -211,7 +211,7 @@ export const TOOLS = [
     n: '01', icon: 'chart', color: 'var(--lime)',
     name: 'Work samples', spec: 'work', span: 3, href: 'work/',
     what: 'Three methods as interactive examples: emissions baseline, decarbonisation roadmap and lifecycle carbon. A composite case study runs from the baseline to the pathway.',
-    proves: 'The method I use: boundary and data grading, quantified options, then a sequenced roadmap.',
+    proves: 'The method I use: boundary and data grading, quantified options, a multi-criteria screen, then a sequenced roadmap.',
     tags: ['Scope 1-3 baseline', 'Decarbonisation roadmap', 'Upfront carbon (A1-A5)'],
     scope: '3 methods · illustrative data, not client data',
   },

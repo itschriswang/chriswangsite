@@ -281,7 +281,7 @@ export const ROADMAP_STAGES = [
   },
   {
     n: 'Stage 03', title: 'Screen options and build the roadmap', obj: 'Objective: narrow options into a sequenced plan',
-    pts: ['Short-list options with stakeholders against agreed criteria', 'Build sequenced roadmap with CAPEX implications by year', 'Set interim targets aligned to SBTi or AASB S2 scenarios', 'Define governance, ownership, and monitoring cadence'],
+    pts: ['Short-list options with stakeholders through a multi-criteria analysis', 'Build sequenced roadmap with CAPEX implications by year', 'Set interim targets aligned to SBTi or AASB S2 scenarios', 'Define governance, ownership, and monitoring cadence'],
     note: 'Output: a pathway model whose toggles show how lever choices move the trajectory, gross and net, by scope and business unit.',
   },
 ];
@@ -386,7 +386,7 @@ export const CASE_INTRO = 'A composite walk-through of how the work runs, from r
 
 export const CASE_STEPS = [
   { num: '01', title: 'Establish the baseline', body: 'Fuel invoices, meter reads and subcontractor spend vary in quality, so the first job is grading them: metered, estimated, or missing entirely. Then I set the boundaries under operational control and screen the Scope 3 categories for materiality. I write down every exclusion with its reason.', src: 'GHG Protocol · NGER · operational control' },
-  { num: '02', title: 'Build the roadmap', body: 'A long-list runs to dozens of initiatives, most of which will not survive contact with a cost. Each one gets an abatement figure, a cost, and the year it becomes feasible. Stakeholders weight the criteria, the multi-criteria screen ranks what is left, and the survivors are sequenced against the capital plan so the CAPEX lands where the business can carry it.', src: 'Weighted screening · marginal abatement cost · capital planning alignment' },
+  { num: '02', title: 'Build the roadmap', body: 'A long-list runs to dozens of initiatives, most of which will not survive contact with a cost. Each one gets an abatement figure, a cost, and the year it becomes feasible. Stakeholders weight the criteria, the multi-criteria screen ranks what is left, and the survivors are sequenced against the capital plan so the CAPEX lands where the business can carry it.', src: 'Multi-criteria analysis · marginal abatement cost · capital planning alignment' },
   { num: '03', title: 'Model the pathway', body: 'A toggle-based scenario model in which each lever (grid trajectory, fleet transition, plant electrification) carries its assumption and the source behind it. Leaders can switch levers on and off and see what each one does to the target year.', src: 'DCCEEW 2025 · NVES Act 2024 · CSIRO Net Zero Pathways' },
   { num: '04', title: 'Make it repeatable', body: 'I write the method down before the numbers go anywhere: data sources, boundary decisions, factors and exclusions, each with its reason. Repetitive steps such as supplier matching and fuel sorting move into scripts and templates, so the next reporting cycle reruns the same logic.', src: 'Excel · Python · Envizi' },
 ];
@@ -405,7 +405,7 @@ export const CASE_FIGS = {
     cap: 'illustrative count: initiatives long-listed, quantified, then screened with stakeholders into a sequenced roadmap',
     bars: [
       { label: 'Long-list', n: 27 },
-      { label: 'Screened', n: 15 },
+      { label: 'Multi-criteria screen', n: 15 },
       { label: 'Roadmap', n: 9 },
     ],
   },
