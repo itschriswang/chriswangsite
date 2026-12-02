@@ -95,15 +95,15 @@ export default function Scenario() {
           tooltip: {
             callbacks: { label: (c) => c.dataset.label + ': ' + Math.round(c.raw).toLocaleString() + ' tCO₂-e' },
             backgroundColor: 'rgba(23,25,13,0.96)', titleColor: '#F9FAF6', bodyColor: 'rgba(249,250,246,0.85)',
-            titleFont: { family: "'JetBrains Mono',monospace", size: 11 }, bodyFont: { family: "'JetBrains Mono',monospace", size: 11 },
+            titleFont: { family: "'IBM Plex Sans',system-ui,sans-serif", size: 11 }, bodyFont: { family: "'IBM Plex Sans',system-ui,sans-serif", size: 11 },
             borderColor: 'rgba(181,196,43,0.5)', borderWidth: 1,
           },
         },
         scales: {
-          x: { grid: { color: 'rgba(23,25,13,0.05)' }, ticks: { font: { family: "'JetBrains Mono',monospace", size: 11 }, color: '#626557', maxRotation: 0, minRotation: 0, autoSkip: false,
+          x: { grid: { color: 'rgba(23,25,13,0.05)' }, ticks: { font: { family: "'IBM Plex Sans',system-ui,sans-serif", size: 11 }, color: '#626557', maxRotation: 0, minRotation: 0, autoSkip: false,
             // A narrow chart has room for a label every ten years, in the short form; a wider one takes one every five.
             callback(v, i) { return this.chart.width < 480 ? (i % 10 === 0 ? 'FY' + String(2020 + i).slice(2) : '') : (i % 5 === 0 ? 'FY' + (2020 + i) : ''); } } },
-          y: { grid: { color: 'rgba(23,25,13,0.05)' }, title: { display: true, text: 'tCO₂-e', font: { size: 11 }, color: '#626557' }, ticks: { font: { family: "'JetBrains Mono',monospace", size: 11 }, color: '#626557', callback: (v) => (v / 1000).toFixed(0) + 'k' } },
+          y: { grid: { color: 'rgba(23,25,13,0.05)' }, title: { display: true, text: 'tCO₂-e', font: { size: 11 }, color: '#626557' }, ticks: { font: { family: "'IBM Plex Sans',system-ui,sans-serif", size: 11 }, color: '#626557', callback: (v) => (v / 1000).toFixed(0) + 'k' } },
         },
       },
     });

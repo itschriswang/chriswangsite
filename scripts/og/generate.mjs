@@ -35,7 +35,7 @@ function curl(url) {
 function ensureFonts() {
   if (fs.existsSync(FONTS)) return fs.readFileSync(FONTS, 'utf8');
   console.log('· fetching fonts (first run)…');
-  const css = curl('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=block').toString();
+  const css = curl('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=block').toString();
   const re = /\/\*\s*([\w-]+)\s*\*\/\s*@font-face\s*{([^}]*)}/g;
   const faces = [];
   let m;

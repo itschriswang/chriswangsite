@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Renderer, Program, Geometry, Mesh } from 'ogl';
 import { prefersReducedMotion } from '../../utils/media';
 import { stencilCells, stencilPoints, drawEmblemDots, lighten } from '../lib/emblem';
@@ -7,20 +7,31 @@ import { stencilCells, stencilPoints, drawEmblemDots, lighten } from '../lib/emb
 // CO2-e, so the audited year is literally on screen as matter. Two modes:
 // 'swarm' drifts behind the total reveal, coloured by category, repelled by
 // the pointer, and clusters a category when the visitor focuses its chip;
-// 'emblem' pulls every particle into the character's stencil. Follows the
-// Aurora house rules: RAF pauses off-screen, reduced motion never mounts a
-// loop, context is released on unmount.
+// 'emblem' pulls every particle into the character's stencil. `pulse` (swarm
+// only, off by default) adds a slow heartbeat for the hero: a ripple that
+// spreads from the centre, swelling and brightening the dots as it passes,
+// with the whole disc breathing a few percent. Follows the Aurora house
+// rules: RAF pauses off-screen, reduced motion never mounts a loop, context
+// is released on unmount.
 
 const VERT = `#version 300 es
 in vec2 position;
 in vec3 color;
 in float size;
+in float phase;
 uniform vec2 uScale;
 uniform float uDpr;
+uniform float uTime;
+uniform float uPulse;
 out vec3 vColor;
+out float vPulse;
 void main() {
   vColor = color;
-  gl_PointSize = size * uDpr;
+  // One slow wave out from the centre (phase is the dot's distance from it).
+  // With uPulse at 0 the factors are exactly 1, so the story's field is untouched.
+  float w = sin(uTime * 1.6 - phase * 5.0);
+  vPulse = 1.0 + uPulse * 0.3 * w;
+  gl_PointSize = size * uDpr * (1.0 + uPulse * 0.55 * w);
   gl_Position = vec4(position * uScale, 0.0, 1.0);
 }
 `;
@@ -28,12 +39,13 @@ void main() {
 const FRAG = `#version 300 es
 precision highp float;
 in vec3 vColor;
+in float vPulse;
 uniform float uAlpha;
 out vec4 fragColor;
 void main() {
   float d = distance(gl_PointCoord, vec2(0.5));
   if (d > 0.5) discard;
-  float a = smoothstep(0.5, 0.32, d) * uAlpha;
+  float a = min(1.0, smoothstep(0.5, 0.32, d) * uAlpha * vPulse);
   fragColor = vec4(vColor * a, a);
 }
 `;
@@ -75,11 +87,11 @@ function shapePoints(stencil, n) {
 
 export default function CarbonField({
   mode, total, categories = [], stencil = null, hex = '#B5C42B',
-  focus = null, shapes = null, alpha = 1, className, fallback = null,
+  focus = null, shapes = null, alpha = 1, pulse = false, className, fallback = null,
 }) {
   const ctnRef = useRef(null);
-  const stateRef = useRef({ mode, focus, stencil, hex, shapes });
-  stateRef.current = { mode, focus, stencil, hex, shapes };
+  const stateRef = useRef({ mode, focus, stencil, hex, shapes, pulse });
+  stateRef.current = { mode, focus, stencil, hex, shapes, pulse };
   const [failed, setFailed] = useState(false);
   const reduced = prefersReducedMotion();
 
@@ -121,6 +133,7 @@ export default function CarbonField({
     const colors = new Float32Array(N * 3);
     const sizes = new Float32Array(N);
     const seeds = new Float32Array(N);
+    const phases = new Float32Array(N);
 
     const setColors = (m) => {
       for (let i = 0; i < N; i++) {
@@ -190,6 +203,10 @@ export default function CarbonField({
       pos[i * 2] = Math.cos(a) * (1.4 + seeds[i]);
       pos[i * 2 + 1] = Math.sin(a) * (1.4 + ((i * 0.754877) % 1));
       sizes[i] = 2.2 + seeds[i] * 2.6;
+      // Distance from the disc's centre (0 to 1) sets when the pulse reaches
+      // the dot; a little of its seed breaks the rings up.
+      const bx = base[i * 2], by = base[i * 2 + 1];
+      phases[i] = (Math.sqrt(bx * bx + by * by) / 0.72) * 0.85 + seeds[i] * 0.15;
     }
     setColors(mode);
     rebuildTargets();
@@ -200,6 +217,7 @@ export default function CarbonField({
       position: { size: 2, data: pos, usage: gl.DYNAMIC_DRAW },
       color: { size: 3, data: colors },
       size: { size: 1, data: sizes },
+      phase: { size: 1, data: phases },
     });
     program = new Program(gl, {
       vertex: VERT, fragment: FRAG,
@@ -207,6 +225,8 @@ export default function CarbonField({
         uScale: { value: [1, 1] },
         uDpr: { value: Math.min(2, window.devicePixelRatio || 1) },
         uAlpha: { value: alpha },
+        uTime: { value: 0 },
+        uPulse: { value: 0 },
       },
       transparent: true, depthTest: false,
     });
@@ -263,7 +283,7 @@ export default function CarbonField({
       raf = inView ? requestAnimationFrame(tick) : 0;
       const dt = Math.min(0.05, (t - lastT) / 1000 || 0.016);
       lastT = t;
-      const { mode: m, focus: f, hex: hx } = stateRef.current;
+      const { mode: m, focus: f, hex: hx, pulse: pl } = stateRef.current;
       const sig = m + '|' + (f || '') + '|' + hx;
       if (sig !== lastSig) { lastSig = sig; rebuildTargets(); setColors(m); geometry.attributes.color.needsUpdate = true; }
 
@@ -274,12 +294,18 @@ export default function CarbonField({
       const fr = dt * 60;
       const damp = Math.pow(m === 'emblem' ? 0.86 : 0.92, fr);
       const time = t * 0.001;
+      const beat = pl && m !== 'emblem' && !f;
+      program.uniforms.uTime.value = time;
+      program.uniforms.uPulse.value = beat ? 1 : 0;
+      // The disc breathes with the ripple: a few percent, in step with it.
+      const breathe = beat ? 1 + 0.04 * Math.sin(time * 1.6) : 1;
       for (let i = 0; i < N; i++) {
         const ix = i * 2, iy = ix + 1;
-        let ax = (target[ix] - pos[ix]) * spring;
-        let ay = (target[iy] - pos[iy]) * spring;
+        let ax = (target[ix] * breathe - pos[ix]) * spring;
+        let ay = (target[iy] * breathe - pos[iy]) * spring;
         // Gentle organic wobble, calmer once an emblem or a shape has formed.
-        const w = m === 'emblem' ? 0.05 : f ? 0.08 : 0.22;
+        // The pulsing hero field drifts least, so it holds its disc and the ripple does the moving.
+        const w = m === 'emblem' ? 0.05 : f ? 0.08 : pl ? 0.05 : 0.22;
         ax += Math.sin(time * (0.6 + seeds[i]) + seeds[i] * 40) * w;
         ay += Math.cos(time * (0.5 + seeds[i]) + seeds[i] * 60) * w;
         if (pointer.on) {
@@ -367,5 +393,32 @@ export function EmblemDots({ stencil, hex, size = 120, className, label }) {
       aria-label={label}
       aria-hidden={label ? undefined : 'true'}
     />
+  );
+}
+
+// The still face of the swarm for reduced motion and for browsers without
+// WebGL: the same golden-angle disc, category by category in contiguous
+// blocks, so the arcs read the same way the live field's do.
+export function SwarmDots({ categories, count = 260, className }) {
+  const dots = useMemo(() => {
+    const cats = categories.length ? categories : [{ hex: '#B5C42B', share: 1 }];
+    const totalShare = cats.reduce((sum, c) => sum + (c.share || 1), 0);
+    const GA = Math.PI * (3 - Math.sqrt(5));
+    const out = [];
+    let ci = 0, left = Math.round(((cats[0].share || 1) / totalShare) * count);
+    for (let i = 0; i < count; i++) {
+      while (left <= 0 && ci < cats.length - 1) { ci++; left = Math.round(((cats[ci].share || 1) / totalShare) * count); }
+      left--;
+      const r = 36 * Math.sqrt((i + 0.5) / count);
+      const a = i * GA;
+      const seed = (i * 0.618033) % 1;
+      out.push({ x: 50 + Math.cos(a) * r, y: 50 + Math.sin(a) * r, r: 0.5 + seed * 0.6, hex: lighten(cats[ci].hex, 0.35) });
+    }
+    return out;
+  }, [categories, count]);
+  return (
+    <svg className={className} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      {dots.map((d, i) => <circle key={i} cx={d.x.toFixed(2)} cy={d.y.toFixed(2)} r={d.r.toFixed(2)} fill={d.hex} opacity="0.8" />)}
+    </svg>
   );
 }

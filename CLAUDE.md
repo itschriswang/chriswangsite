@@ -8,9 +8,11 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
 - React 18 + Vite 5, `framer-motion` for motion, `chart.js` for the scenario
   model, `ogl` for the hero aurora (WebGL), plus a hand-written canvas renderer
   (contour field).
-- Fonts are self-hosted from `@fontsource` (Space Grotesk, IBM Plex Sans,
-  JetBrains Mono), imported once in `src/styles/fonts.css` with metric-matched Arial
-  fallbacks. No page requests Google Fonts except the out-of-build `404.html`.
+- Fonts are self-hosted from `@fontsource` (Space Grotesk and IBM Plex Sans),
+  imported once in `src/styles/fonts.css` with metric-matched Arial
+  fallbacks. There is no monospace face (removed in December 2026: three
+  typefaces and my lettering are enough); small figures and source lines are
+  set in IBM Plex Sans with tabular numerals. No page requests Google Fonts except the out-of-build `404.html`.
   Import only the weights already listed there: CSS asks for heavier weights
   that currently resolve to the nearest loaded face, and adding one changes
   how that text renders. The one face that is not from `@fontsource` is CW
@@ -39,7 +41,7 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
 |---|---|
 | `src/components/` | Main-page sections (Hero, Bio, Scenario, Tools + its `ToolSpecimen` charts, Experience, Contact) plus the shared SiteFooter (big lime card with signup + link columns, used by the home and work pages), shared Chrome (nav, skip link), the shared hand-drawn `Icons` set (round line art, one matcha accent shape per glyph, used beside sec-tags on every page), `TreeRings` (a seeded, generated vector cross-section drawn under the home hero's year tiles and cropped into the band's bottom-right corner, lime line-work on the dark hero ground, decoration only; the hero opens the home page on the `--night` ground in `:root`, the one dark the site uses, shared with the tools band and the work page's intro), and the hero backdrops: `ContourField` (canvas) on the home, work, footprint and fashion intros, `Aurora` (WebGL) on the footprint and fashion intros only. `ToolNav.jsx` carries the shared nav + compact footer for the standalone tool pages, all of them drafts now (`/grid/`, `/super/`, `/targets/`, `/fashion/`, `/progress/`, `/daily/`). `ToolCard.jsx` is the one tool tile, used by the home page's Tools band and by the drafts index. `Gate.jsx` is the passphrase screen in front of the drafts. Two shared controls sit alongside them: `Range.jsx` (every slider on the site, see the convention below) and `CopyButton.jsx` (every copy-to-clipboard action). |
 | `src/work/` | Work-samples page: `WorkApp`, `Baseline`, `CaseStudy`, data in `workData.js`, styles in `work.css`. Its intro is the same dark `--night` opening as the home hero (contour field only; the tree rings stay on the home page). |
-| `src/footprint/` | Year in Carbon page (called Life Footprint until December 2026, and still `footprint` in code and in its `/footprint/` address, so existing links keep working): calculation engine and factor data in `lib/` and `data/` (keep rigorous; every factor cites its source), the Wrapped-style reveal in `story/` (WebGL carbon field, carbon characters, share cards; its dark sections stand on `--night`, and the cover takes the site's lime-bright accent and pill button while the rest of the story keeps its matcha), guided audit in `Onboarding.jsx`, dashboard sections alongside. Copy lives in `data/copy.js` and `data/storyCopy.js`. |
+| `src/footprint/` | Year in Carbon page (called Life Footprint until December 2026, and still `footprint` in code and in its `/footprint/` address, so existing links keep working): calculation engine and factor data in `lib/` and `data/` (keep rigorous; every factor cites its source), the Wrapped-style reveal in `story/` (WebGL carbon field, carbon characters, share cards; its dark sections stand on `--night`, and the cover takes the site's lime-bright accent and pill button while the rest of the story keeps its matcha), the intro, which opens like the home hero (the `--night` ground, the contour field, the headline in CW Chisel) with the worked example's year as a pulsing `CarbonField` on the right (`pulse`; `SwarmDots` is its still face), guided audit in `Onboarding.jsx`, dashboard sections alongside. Copy lives in `data/copy.js` and `data/storyCopy.js`. |
 | `src/footprint/method/` | The basis of preparation page (`/footprint/method/`): the written method plus the live factor tables, rendered from the same factor set the engine prices from. |
 | `src/fashion/` | Cost Per Wear (`/fashion/`): fashion brand transparency lookup. `FashionApp.jsx` holds the page spine: lookup, compare, the personal lens ("what you can't know": user-picked concerns read against a brand's disclosure statuses, never a brand ranking), directory, the ownership-map treemap in the dark spotlight band, the tabbed field guide (materials, certifications, regulation, claim check), the signals explainer, and the backlog with its dated change log. Between the directory and the field guide sits the Garment Studio (`Studio.jsx`: carbon footprint estimator with live CO2e particle streams, fabric comparator, supply chain mapper over the dot-matrix world map, circularity scorecard; all studio factors are indicative published-LCA estimates and the UI says so once, plainly). All brand data, studio factors, lens concerns, changelog and editorial copy in `data.js`, styles in `fashion.css` (layered on `global.css` tokens like the footprint pages), intent in `design-notes.md`. Every company shows its real logo via `BrandLogo` (walked through the keyless `LOGO_SOURCES` provider chain by `BRAND_DOMAIN` in `data.js`), with a generated woven-label monogram (`deriveMonogram`/`SEGMENT_STYLE`) as the automatic fallback. |
 | `src/grid/` | Grid Intensity (`/grid/`): live NEM emissions-intensity view ("run it now or wait") plus the Scope 2 explorer (location-based vs market-based factors with GreenPower/PPA and LGC toggles). Copy and factors in `data.js`, styles in `grid.css` (`gi-` prefix). |
@@ -145,11 +147,13 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   `DRAFT_PAGES` to `PUBLIC_PAGES` (and its static files out of `DRAFT_STATIC`)
   in `vite.config.js`, and its entry from `PRIVATE_TOOLS` to `TOOLS`.
 - **Two motifs, one meaning each.** Tree rings mean time: decoration in the
-  hero's corner only. The Track record's ring figure (`CareerRings.jsx`, with
+  hero's corner only. The experience timeline's ring figure (`CareerRings.jsx`, with
   its geometry and tests) was removed in December 2026, so the timeline stands
   on its own. Dots mean carbon:
   the Life Footprint carbon field, and nowhere else (the ambient dot field
-  behind the decarbonisation model was removed in December 2026). Do not scatter
+  behind the decarbonisation model was removed in December 2026). The one
+  other place is the Year in Carbon intro, which carries the same field as a
+  pulsing disc of the worked example's year (one dot to 10 kg). Do not scatter
   either motif onto pages where it would not carry its meaning.
 - **Every tool card draws a chart from that tool's real data.** The specimens
   (`src/components/ToolSpecimen.jsx`, data in `src/data/specimens.js`) are small
@@ -256,8 +260,8 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   sight (December 2026), and the audit traced it to the shell, not the words.
   So: no numbered section labels (`00 / Profile`), no small capital-letter
   tracked labels, and no eyebrow above a section that already has a title.
-  Labels are sentence case in the sans face; mono is for figures and source
-  lines only. Numbers stay only where the order is real (the five pipeline
+  Labels are sentence case in the sans face, and so are figures and source
+  lines. Numbers stay only where the order is real (the five pipeline
   stages, the model's three steps). No film grain, scroll progress bar or
   ambient background effects, no big-number outcome tiles, and no rotating
   headline. Corners are small (the radius tokens top out at 14px, and
@@ -269,13 +273,16 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   entry points call `holdStill()` (`src/utils/media.js`) and set framer's
   `MotionGlobalConfig.skipAnimations`, so no reveals, counters, magnetic pulls
   or drifting canvases; headings no longer split into letters. The footprint
-  page keeps motion only in its reveal story and the survey. No decorative
+  page keeps motion only in its reveal story, the survey and the pulsing dots
+  in its intro (the one ambient element, kept on purpose: it pauses off-screen
+  and is a still disc under reduced motion). No decorative
   icons beside labels or headings (the `Icons` set is kept for controls such
   as copy), no drop shadows (the shadow tokens are `none` and a final rule
   removes any other), and the five stages are plain rows between hairlines.
   The body face is IBM Plex Sans (`--sans`) for running text, labels and
   controls; headings (h1 to h3 marked `.display`, plus the wordmarks) are in CW
-  Chisel, my own lettering, and figures stay in Space Grotesk and the mono. Do not
+  Chisel, my own lettering, while sub-headings (the model's step titles) and
+  big figures stay in Space Grotesk. Do not
   reintroduce any of these.
 - **Unslop runs in polish mode here.** `.claude/skills/unslop` (CC BY 4.0,
   Damir Sokolovsky; keep the credit) is for auditing a page against its slop
@@ -317,7 +324,7 @@ images or anything personal to the root: every commit here is public for good.
 ## Content rules
 
 - Every figure and claim on the site must trace to Chris's own record, and must match his current CV. When a claim changes in one, check the other: the stage examples (`PIPELINE`) and the bio in `src/data/content.js`.
-- The track record (`EXPERIENCE`, `EDUCATION`) lists employer, team, titles and dates only, plus a credential held in a role as its `note` (Green Star AP while at WSP; not current, so never shown as held now). Per-job outcomes are left off on purpose, so each CV can be tailored without the site contradicting it. Do not add bullets back.
+- The experience section, headed Work experience (`EXPERIENCE`, `EDUCATION`), lists employer, team, titles and dates only, plus a credential held in a role as its `note` (Green Star AP while at WSP; not current, so never shown as held now). Per-job outcomes are left off on purpose, so each CV can be tailored without the site contradicting it. Do not add bullets back.
 - Describe work in progress by role, not by result. Do not write "lodged", "launched" or "resolved" before it is true.
 - Past consulting clients stay anonymised.
 - No side-stripe borders: no coloured `border-left` accents on cards, callouts or lead paragraphs (see `.claude/skills/impeccable`). Use a full hairline border, a tint, or nothing.

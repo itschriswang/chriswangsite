@@ -7,7 +7,6 @@ export const META = {
 };
 
 export const INTRO = {
-  tag: 'Year in Carbon',
   h1a: 'Calculate your year of',
   h1b: 'carbon emissions',
   paras: [

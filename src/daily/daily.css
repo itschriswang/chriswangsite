@@ -30,7 +30,7 @@
 .dy-intro-p { font-size: clamp(0.92rem, 1.3vw, 1.06rem); font-weight: 400; color: #3f5133; max-width: 64ch; line-height: 1.75; margin-bottom: 1rem; }
 .dy-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.4rem; }
 .dy-chip {
-  font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
   font-weight: 600; color: #3F4A3C; background: rgba(181, 196, 43, 0.16);
   border: 1px solid rgba(94, 107, 30, 0.32); padding: 0.35rem 0.7rem; border-radius: var(--r-pill);
 }
@@ -52,14 +52,14 @@
 }
 .dy-card-head { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.2rem; }
 .dy-card-head .fpi { color: var(--forest); }
-.dy-card-eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); font-weight: 600; }
+.dy-card-eyebrow { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); font-weight: 600; }
 .dy-card-title { font-family: var(--disp); font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; letter-spacing: -0.03em; color: var(--slate); line-height: 1; margin: 0.35rem 0 0.6rem; }
 .dy-card-blurb { font-size: 0.85rem; color: var(--ink-2); line-height: 1.7; margin-bottom: 1.1rem; max-width: 52ch; }
 
 /* Stats strip: streak / best / played */
 .dy-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule-dk); border: 1px solid var(--rule-dk); border-radius: var(--r-md); overflow: hidden; margin-bottom: 1.2rem; }
 .dy-stat { background: var(--bg); padding: 0.7rem 0.85rem; }
-.dy-stat-l { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); font-weight: 600; margin-bottom: 0.25rem; }
+.dy-stat-l { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); font-weight: 600; margin-bottom: 0.25rem; }
 .dy-stat-v { font-family: var(--disp); font-size: 1.35rem; font-weight: 700; color: var(--slate); line-height: 1; font-variant-numeric: tabular-nums; }
 /* Milestone: from a week unbroken the streak cell takes the lime wash. A
    still mark: a streak is a count, not something live, so nothing here turns
@@ -72,8 +72,8 @@
    calendar with arrows: there is nothing here to navigate to. */
 .dy-grid-wrap { margin-bottom: 1.2rem; }
 .dy-grid-head, .dy-grid-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
-.dy-grid-l { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); font-weight: 600; }
-.dy-grid-n { font-family: var(--mono); font-size: 9px; letter-spacing: 0.04em; color: var(--subtle); font-variant-numeric: tabular-nums; }
+.dy-grid-l { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); font-weight: 600; }
+.dy-grid-n { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 9px; letter-spacing: 0.04em; color: var(--subtle); font-variant-numeric: tabular-nums; }
 .dy-grid { display: grid; grid-template-columns: repeat(28, minmax(0, 1fr)); gap: 2px; margin: 0.4rem 0 0.3rem; }
 .dy-cell { aspect-ratio: 1; border-radius: 2px; background: var(--rule-lt); }
 /* Before launch day: nothing could have been played, so nothing is claimed. */
@@ -83,34 +83,34 @@
 .dy-cell-mid { background: rgba(181, 196, 43, 0.7); }
 .dy-cell-high { background: var(--forest-ink); }
 .dy-cell.is-today { box-shadow: 0 0 0 1.5px var(--forest); }
-.dy-grid-foot span { font-family: var(--mono); font-size: 9px; letter-spacing: 0.04em; color: var(--subtle); }
+.dy-grid-foot span { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 9px; letter-spacing: 0.04em; color: var(--subtle); }
 
 /* ---- Guess: the play surface ---- */
 .dy-item {
   background: var(--forest); color: var(--lime-bright); border-radius: var(--r-lg);
   padding: 1.1rem 1.3rem; margin-bottom: 1.2rem;
 }
-.dy-item-k { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime); font-weight: 600; margin-bottom: 0.4rem; }
+.dy-item-k { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime); font-weight: 600; margin-bottom: 0.4rem; }
 .dy-item-name { font-family: var(--disp); font-size: clamp(1.3rem, 3.4vw, 1.85rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; color: var(--lime-bright); }
-.dy-item-unit { font-family: var(--mono); font-size: 10.5px; color: var(--sage); line-height: 1.55; margin-top: 0.5rem; }
+.dy-item-unit { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 10.5px; color: var(--sage); line-height: 1.55; margin-top: 0.5rem; }
 
 .dy-guessbox { margin-bottom: 0.4rem; }
 .dy-guess-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.3rem; }
-.dy-guess-lbl { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); font-weight: 600; }
+.dy-guess-lbl { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); font-weight: 600; }
 .dy-guess-val { font-family: var(--disp); font-weight: 700; font-size: 1.5rem; color: var(--slate); font-variant-numeric: tabular-nums; }
-.dy-guess-val em { font-style: normal; font-family: var(--mono); font-size: 0.55em; color: var(--mid); font-weight: 500; margin-left: 0.15rem; }
+.dy-guess-val em { font-style: normal; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 0.55em; color: var(--mid); font-weight: 500; margin-left: 0.15rem; }
 
 /* The guess slider is the shared .rng control (global.css) with a fatter thumb
    and seven notches, one per decade of the log scale, so the ruler that shows
    up in the reveal is already visible while you are choosing. */
 .dy-range { --rng-thumb: 28px; --rng-track: 6px; --rng-fill: var(--matcha); }
-.dy-range-scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9px; letter-spacing: 0.06em; color: var(--subtle); margin-top: 0.1rem; }
-.dy-hint { font-family: var(--mono); font-size: 10px; color: var(--mid); line-height: 1.6; margin-top: 0.5rem; }
+.dy-range-scale { display: flex; justify-content: space-between; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 9px; letter-spacing: 0.06em; color: var(--subtle); margin-top: 0.1rem; }
+.dy-hint { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 10px; color: var(--mid); line-height: 1.6; margin-top: 0.5rem; }
 
 /* Typed override */
 .dy-override { display: flex; align-items: flex-end; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.9rem; }
 .dy-override label { display: flex; flex-direction: column; gap: 0.3rem; }
-.dy-override span { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); font-weight: 600; }
+.dy-override span { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); font-weight: 600; }
 .dy-override input {
   font-family: var(--disp); font-weight: 700; font-size: 1.15rem; color: var(--slate);
   background: var(--bg); border: 1px solid var(--rule-dk); border-radius: var(--r-sm);
@@ -118,7 +118,7 @@
 }
 .dy-override input:focus-visible { outline: 2px solid var(--matcha); outline-offset: 1px; }
 .dy-unit { display: inline-flex; border: 1px solid var(--rule-dk); border-radius: var(--r-sm); overflow: hidden; }
-.dy-unit button { font-family: var(--mono); font-size: 11px; font-weight: 600; background: var(--white); color: var(--mid); border: none; padding: 0 0.75rem; min-height: 44px; cursor: pointer; transition: background 0.2s var(--ease), color 0.2s var(--ease); }
+.dy-unit button { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 11px; font-weight: 600; background: var(--white); color: var(--mid); border: none; padding: 0 0.75rem; min-height: 44px; cursor: pointer; transition: background 0.2s var(--ease), color 0.2s var(--ease); }
 .dy-unit button + button { border-left: 1px solid var(--rule-dk); }
 .dy-unit button.on { background: var(--forest); color: var(--lime-bright); }
 .dy-unit button:focus-visible { outline: 2px solid var(--matcha); outline-offset: -2px; }
@@ -143,7 +143,7 @@
   background: var(--band); border: 1px solid var(--rule-dk);
   border-radius: var(--r-lg); padding: 1.2rem 1.4rem; margin-bottom: 1.2rem;
 }
-.dy-claim-speaker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mid); font-weight: 600; margin-bottom: 0.5rem; }
+.dy-claim-speaker { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mid); font-weight: 600; margin-bottom: 0.5rem; }
 .dy-claim-text { font-family: var(--disp); font-size: clamp(1.15rem, 2.8vw, 1.6rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; color: var(--slate); }
 .dy-claim-text::before { content: '\201C'; }
 .dy-claim-text::after { content: '\201D'; }
@@ -155,7 +155,7 @@
   display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
   transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
-.dy-call small { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); font-weight: 500; }
+.dy-call small { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); font-weight: 500; }
 .dy-call-legit:hover { border-color: var(--dy-good); background: var(--dy-good-bg); }
 .dy-call-green:hover { border-color: var(--dy-bad); background: var(--dy-bad-bg); }
 .dy-call:focus-visible { outline: 2px solid var(--matcha); outline-offset: 2px; }
@@ -170,12 +170,12 @@
 /* The log ruler: guess vs answer on the same scale. */
 .dy-ruler { position: relative; margin: 2.2rem 0 2.6rem; }
 .dy-ruler-track { position: relative; height: 8px; border-radius: 4px; background: var(--sage-soft); }
-.dy-ruler-tick { position: absolute; top: 10px; transform: translateX(-50%); font-family: var(--mono); font-size: 9px; letter-spacing: 0.04em; color: var(--subtle); white-space: nowrap; }
+.dy-ruler-tick { position: absolute; top: 10px; transform: translateX(-50%); font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 9px; letter-spacing: 0.04em; color: var(--subtle); white-space: nowrap; }
 .dy-ruler-tick::before { content: ''; position: absolute; left: 50%; top: -10px; width: 1px; height: 8px; background: var(--rule-dk); }
 .dy-marker { position: absolute; top: -6px; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--white); box-shadow: 0 2px 6px rgba(39, 46, 9, 0.25); }
 .dy-marker-guess { background: var(--indigo); }
 .dy-marker-answer { background: var(--forest); }
-.dy-marker-lbl { position: absolute; transform: translateX(-50%); font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; }
+.dy-marker-lbl { position: absolute; transform: translateX(-50%); font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; }
 .dy-marker-lbl-guess { top: -34px; color: var(--indigo-ink); }
 .dy-marker-lbl-answer { top: 22px; color: var(--forest); }
 .dy-marker-lbl em { font-style: normal; display: block; font-weight: 500; color: var(--mid); }
@@ -189,27 +189,27 @@
 .dy-pip { width: 10px; height: 10px; border-radius: 2px; box-shadow: inset 0 0 0 1px currentColor; opacity: 0.45; }
 .dy-pip.is-on { background: currentColor; opacity: 1; }
 .dy-answer-big { font-family: var(--disp); font-weight: 700; font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: -0.03em; color: var(--forest); line-height: 1; }
-.dy-answer-big small { font-family: var(--mono); font-size: 0.9rem; font-weight: 500; letter-spacing: 0.02em; color: var(--mid); }
-.dy-answer-k { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); font-weight: 600; margin: 0.8rem 0 0.2rem; }
+.dy-answer-big small { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.02em; color: var(--mid); }
+.dy-answer-k { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); font-weight: 600; margin: 0.8rem 0 0.2rem; }
 .dy-note { font-size: 0.86rem; color: var(--ink-2); line-height: 1.7; margin-top: 0.9rem; max-width: 60ch; }
-.dy-flag { display: inline-block; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.04em; color: var(--mid); background: var(--band); border: 1px solid var(--rule-dk); border-radius: var(--r-pill); padding: 0.2rem 0.65rem; margin-top: 0.9rem; }
+.dy-flag { display: inline-block; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 9.5px; letter-spacing: 0.04em; color: var(--mid); background: var(--band); border: 1px solid var(--rule-dk); border-radius: var(--r-pill); padding: 0.2rem 0.65rem; margin-top: 0.9rem; }
 .dy-flag-est { color: var(--amber-ink); border-color: rgba(181, 106, 0, 0.4); background: rgba(255, 149, 0, 0.06); }
 
 /* Rule / principle blocks on the claim reveal */
 .dy-rulebox { margin-top: 1rem; border-top: 1px solid var(--rule-lt); padding-top: 1rem; }
-.dy-rule-k { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dy-good); font-weight: 700; margin-bottom: 0.3rem; }
+.dy-rule-k { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dy-good); font-weight: 700; margin-bottom: 0.3rem; }
 .dy-rule-principle { font-family: var(--disp); font-weight: 700; font-size: 0.95rem; color: var(--slate); margin-bottom: 0.9rem; }
-.dy-src { font-family: var(--mono); font-size: 10px; color: var(--mid); line-height: 1.6; margin-top: 0.9rem; }
+.dy-src { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 10px; color: var(--mid); line-height: 1.6; margin-top: 0.9rem; }
 .dy-src a { color: var(--dy-good); font-weight: 700; }
 
 /* Share row + played note */
 .dy-share-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.3rem; }
-.dy-played-note { font-family: var(--mono); font-size: 10px; color: var(--mid); line-height: 1.6; margin-top: 1rem; }
+.dy-played-note { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 10px; color: var(--mid); line-height: 1.6; margin-top: 1rem; }
 
 /* Toast, adapted from fp-toast */
 .dy-toast {
   position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%) translateY(8px); z-index: 90;
-  background: var(--slate); color: #F1F5EC; font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em;
+  background: var(--slate); color: #F1F5EC; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 11px; letter-spacing: 0.04em;
   padding: 0.7rem 1.1rem; border-radius: var(--r-sm); box-shadow: 0 8px 24px rgba(39, 46, 9, 0.25);
   max-width: 92vw; opacity: 0; pointer-events: none; transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
 }
@@ -228,8 +228,8 @@
 .dy-method-block h3 { font-family: var(--disp); font-size: 1rem; font-weight: 700; color: var(--slate); padding-bottom: 0.5rem; border-bottom: 2px solid var(--matcha); margin-bottom: 0.75rem; display: inline-flex; align-items: center; gap: 0.45rem; }
 .dy-method-block p { font-size: 0.82rem; color: var(--ink-2); line-height: 1.75; margin-bottom: 0.75rem; max-width: 72ch; }
 .dy-principles { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 0.5rem; }
-.dy-principle { font-family: var(--mono); font-size: 10px; letter-spacing: 0.03em; color: #3F4A3C; background: rgba(181, 196, 43, 0.12); border: 1px solid rgba(94, 107, 30, 0.28); border-radius: var(--r-pill); padding: 0.28rem 0.7rem; }
-.dy-updated { font-family: var(--mono); font-size: 10px; color: var(--mid); line-height: 1.6; margin-top: 0.4rem; }
+.dy-principle { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 10px; letter-spacing: 0.03em; color: #3F4A3C; background: rgba(181, 196, 43, 0.12); border: 1px solid rgba(94, 107, 30, 0.28); border-radius: var(--r-pill); padding: 0.28rem 0.7rem; }
+.dy-updated { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 10px; color: var(--mid); line-height: 1.6; margin-top: 0.4rem; }
 
 /* ---- Motion preferences ---- */
 @media (prefers-reduced-motion: reduce) {

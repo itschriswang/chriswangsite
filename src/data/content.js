@@ -292,9 +292,9 @@ export const GATE = {
   homeAria: 'Chris Wang, home',
 };
 
-// The track record's label and headline, and the eyebrow on the education entry.
+// The experience section's headline, and the eyebrow on the education entry.
 export const EXPERIENCE_INTRO = {
-  title: 'Track record', titleAccent: 1, education: 'Education',
+  title: 'Work experience', titleAccent: 1, education: 'Education',
 };
 
 export const EXPERIENCE = [
@@ -328,7 +328,7 @@ export const EXPERIENCE = [
 ];
 
 // Rendered with the same entry layout as EXPERIENCE so education reads as a
-// peer of the employment history. The track record lists roles only; outcomes
+// peer of the employment history. The experience section lists roles only; outcomes
 // live in the tailored CV sent with each application.
 export const EDUCATION = {
   mark: 'UNSW', clr: 'unsw',
