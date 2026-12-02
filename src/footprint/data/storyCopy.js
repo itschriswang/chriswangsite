@@ -56,6 +56,8 @@ export const COVER = {
   start: 'Calculate your own',
   // The field behind the words, explained: one dot is ten kilograms.
   startNote: 'Every dot is 10 kg of carbon',
+  // The quiet way past the story, under the cover's one button.
+  skip: 'Skip to the dashboard',
 };
 
 export const YEAR = {
@@ -511,6 +513,8 @@ export const CHARACTER_ST = {
     own: 'Your biggest lever is the {label} line: changing it moves next year the most.',
   },
   matrixTitle: 'The twelve results',
+  // The phone layout folds the matrix away behind this line.
+  matrixSummary: 'Show all twelve',
   matrixCols: [
     ['One category', 'in spikes'],
     ['One category', 'even'],

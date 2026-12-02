@@ -13,7 +13,7 @@ import {
 } from '../data/storyCopy';
 import { classifyCharacter } from '../data/characters';
 import {
-  Cover, YearTicker, ReferencePoints, LockIn, TotalReveal, Equivalences,
+  useIsPhone, Cover, YearTicker, ReferencePoints, LockIn, TotalReveal, Equivalences,
   Trips, Hotspots, GridSwap, WorstMonth, Bench, Needle, Outro,
 } from './moments';
 import CharacterMoment from './CharacterMoment';
@@ -276,6 +276,8 @@ function NextChapter({ active, chapters }) {
 // dashboard reads and never touches the store.
 export default function Story({ profile, agg, macc, voice, onStart, onSkip, onEnd, onFinish, onPlan, onCopyLink, onGuessLock, lastYear }) {
   const reduced = useMemo(() => prefersReducedMotion(), []);
+  // Phones read the pinned moments as static screens (see useIsPhone).
+  const phone = useIsPhone();
   const d = useMemo(() => buildStoryData(profile, agg, macc, voice), [profile, agg, macc, voice]);
   const character = useMemo(() => classifyCharacter(agg), [agg]);
   const [active, setActive] = useState('st-cover');
@@ -361,18 +363,22 @@ export default function Story({ profile, agg, macc, voice, onStart, onSkip, onEn
           <div className="st-chrome-right">
             {/* The worked example keeps a way in on screen the whole way
                 through: motivation peaks mid-story, not at the cover. */}
-            {voice === 'example' && active !== 'st-cover' && (
+            {/* One pill at a time. The cover carries its own Skip link under
+                its button; past it, the worked example offers the way in and
+                a visitor's own audit the way out. */}
+            {active !== 'st-cover' && (voice === 'example' ? (
               <button type="button" className="st-cta-pill" onClick={onStart}>{CHROME.floatCta} →</button>
-            )}
-            <button type="button" className="st-skip" onClick={onSkip}>{CHROME.skip} ↓</button>
+            ) : (
+              <button type="button" className="st-skip" onClick={onSkip}>{CHROME.skip} ↓</button>
+            ))}
           </div>
         </header>
       )}
       {chromeOn && <ChapterRail active={active} chapters={chapters} />}
       {chromeOn && <NextChapter active={active} chapters={chapters} />}
 
-      <Cover d={d} voice={voice} onStart={onStart} reduced={reduced} />
-      <YearTicker d={d} voice={voice} tags={tags} reduced={reduced} />
+      <Cover d={d} voice={voice} onStart={onStart} onSkip={onSkip} reduced={reduced} />
+      <YearTicker d={d} voice={voice} tags={tags} reduced={reduced} still={phone} />
       <ReferencePoints d={d} voice={voice} tags={tags} goTo={goToMoment} />
       {voice === 'own' && (
         <LockIn
@@ -383,11 +389,11 @@ export default function Story({ profile, agg, macc, voice, onStart, onSkip, onEn
           onSkip={() => setGuessLocked(false)}
         />
       )}
-      <TotalReveal d={d} voice={voice} guess={guessLocked ? guess : null} onCopyLink={onCopyLink} reduced={reduced} />
+      <TotalReveal d={d} voice={voice} guess={guessLocked ? guess : null} onCopyLink={onCopyLink} reduced={reduced} still={phone} />
       <Bench d={d} voice={voice} tags={tags} />
       {d.total > 0.005 && <Equivalences d={d} voice={voice} tags={tags} />}
       <Trips d={d} voice={voice} tags={tags} />
-      <Hotspots d={d} voice={voice} tags={tags} reduced={reduced} />
+      <Hotspots d={d} voice={voice} tags={tags} reduced={reduced || phone} />
       <GridSwap d={d} tags={tags} />
       <WorstMonth d={d} voice={voice} tags={tags} />
       <CharacterMoment d={d} voice={voice} tags={tags} character={character} />

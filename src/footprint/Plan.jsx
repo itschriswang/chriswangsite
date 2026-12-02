@@ -74,7 +74,7 @@ function OptionCard({ r, on, baseline, onToggle }) {
         <>
           <div className="fp-opt-pct display">-{pctOf(r.reduction, baseline)}<span>%</span></div>
           <div className="fp-opt-meta">
-            {fmtT(r.reduction, 2)} t {PLAN.reductionLabel} · {money} · {PLAN.effortLabel}: {EFFORT_LABELS[r.effort] || EFFORT_LABELS.med}
+            <span className="fp-fig">{fmtT(r.reduction, 2)} t</span> {PLAN.reductionLabel} · {money} · {PLAN.effortLabel}: {EFFORT_LABELS[r.effort] || EFFORT_LABELS.med}
           </div>
         </>
       ) : (
