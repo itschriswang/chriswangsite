@@ -174,7 +174,10 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   headline must say what the page is (the card markets the page), all copy
   follows the writing rules below, and a card never shows personal numbers.
   Home (`/`) and Work (`/work/`) intentionally keep the profile card
-  `og-image.png`; method pages reuse their parent page's card. The drafts keep
+  `og-image.png`, drawn as a business card (a lime card with the footer's
+  folder-tab notch on `--night`: name, title, work line, and the site,
+  Melbourne and LinkedIn as the contact line) by `scripts/og/profile-card.mjs`
+  (Playwright; copy in its `CARD`, kept in step with the hero); method pages reuse their parent page's card. The drafts keep
   the cards they already have, so publishing one needs no new artwork; `/lab/`
   has no card, because nothing should be previewing it.
 - **One slider, one copy button.** Every `<input type="range">` on the site
