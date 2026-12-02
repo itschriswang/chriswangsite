@@ -356,6 +356,12 @@ html.st-snap { scroll-snap-type: y proximity; }
 /* ---- In real things ---- */
 .st-eq-readout { display: flex; flex-direction: column; align-items: center; }
 .st-eq-unit { font-size: clamp(1.2rem, 0.9rem + 1.6vw, 1.9rem); }
+/* A count can run to seven figures, so the figure shrinks with its length
+   (--chars, set from the final count) to stay inside the column. */
+.st-eq-readout .st-big {
+  font-size: min(clamp(4.2rem, 1.8rem + 13vw, 10rem), 24svh, calc(min(92vw, 36rem) / (var(--chars, 4) * 0.86)));
+  white-space: nowrap;
+}
 
 /* ---- Trips ---- */
 .st-split { display: flex; gap: 4px; width: 100%; max-width: 32rem; height: 18px; margin-top: 1.6rem; }
@@ -396,8 +402,8 @@ html.st-snap { scroll-snap-type: y proximity; }
 }
 .st-card-quip { font-family: var(--sans); font-size: 0.8125rem; line-height: 1.4; color: var(--st-dark-mid); margin-top: 0.45rem; }
 .st-card-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid rgba(244, 246, 238, 0.2); }
-.st-card-stats span { display: flex; flex-direction: column; gap: 0.15rem; }
-.st-card-stats em { font-style: normal; font-family: var(--st-tall); font-size: 0.75rem; text-transform: uppercase; color: var(--st-dark-mid); }
+.st-card-stats span { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.15rem; min-width: 0; }
+.st-card-stats em { white-space: nowrap; font-style: normal; font-family: var(--st-tall); font-size: 0.75rem; text-transform: uppercase; color: var(--st-dark-mid); }
 .st-card-stats b { font-family: var(--st-tall); font-weight: 400; font-size: 1.5rem; color: var(--st-dark-ink); font-variant-numeric: tabular-nums; }
 .st-card-strip {
   writing-mode: vertical-rl; display: flex; justify-content: space-between; align-items: center;

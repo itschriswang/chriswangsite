@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { SHARE_ST } from '../data/storyCopy';
 import { renderShare, shareCanvas, downloadCanvas, canShareImage } from '../lib/shareCard';
 
@@ -113,7 +114,9 @@ export default function ShareSheet({ kind, data, linkedIn, initialFormat, onClos
     if (ok) setStatus(SHARE_ST.sheet.saved);
   };
 
-  return (
+  // Portalled to the body: rendered inside a moment, the sheet would sit
+  // in that moment's stacking context, under the story's fixed chrome.
+  return createPortal(
     <div className="st-sheet-scrim" onClick={onClose}>
       <div
         className="st-sheet"
@@ -166,6 +169,7 @@ export default function ShareSheet({ kind, data, linkedIn, initialFormat, onClos
         <p className="st-sheet-hint">{canNativeShare ? SHARE_ST.sheet.shareHint : SHARE_ST.sheet.saveHint}</p>
         <span className="sr-only" role="status">{status}</span>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

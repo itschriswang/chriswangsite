@@ -55,7 +55,7 @@ export const COVER = {
   gate: {
     h1: 'Your year in carbon',
     sub: 'A three-minute guided audit of your year, from flights to food, played back wrapped. Nothing you enter leaves your browser.',
-    start: 'Start my audit',
+    start: 'Start your audit',
     example: 'Or see mine first',
   },
   // The field behind the words, explained. {kg} is what one dot really
@@ -319,7 +319,7 @@ export const OUTRO = {
   gate: {
     h1: 'Your year in carbon',
     sub: 'A three-minute guided audit of your year, from flights to food, played back wrapped. Nothing you enter leaves your browser.',
-    start: 'Start my audit',
+    start: 'Start your audit',
     example: 'Or see mine first',
   },
   again: 'Watch it again',

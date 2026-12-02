@@ -68,9 +68,9 @@ export default function Dashboard({ agg, period, compares = [], country }) {
             )}
           </div>
           <div className="fp-kpi">
-            <div className="fp-kpi-l">{DASH.kpis.aus}</div>
+            <div className="fp-kpi-l">{fill(DASH.kpis.aus, { short: homeAvg.short })}</div>
             <div className="fp-kpi-v">{fmtRatio(total, homeAvg.tco2e).v}<span className="fp-kpi-u">{fmtRatio(total, homeAvg.tco2e).unit}</span></div>
-            <div className="fp-kpi-n">{homeAvg.short} · {homeAvg.tco2e} t</div>
+            <div className="fp-kpi-n">{fill(DASH.kpis.ausNote, { t: homeAvg.tco2e })}</div>
           </div>
           <div className="fp-kpi">
             <div className="fp-kpi-l">{DASH.kpis.budget}</div>

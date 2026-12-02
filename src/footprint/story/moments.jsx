@@ -545,7 +545,7 @@ export function Equivalences({ d }) {
     <Moment id="st-equiv" tone="lime" label="The total in everyday things" className="st-equiv">
       <Kicker>{EQUIV_ST.kicker}</Kicker>
       <motion.div className="st-eq-readout" variants={rise} custom={1} role="status">
-        <span className="st-big">{fmtCount(disp)}</span>
+        <span className="st-big" style={{ '--chars': Math.max(4, fmtCount(count).length) }}>{fmtCount(disp)}</span>
         <span className="st-h st-eq-unit">{unit}</span>
       </motion.div>
       <motion.p className="st-p st-strong" variants={rise} custom={2}>{cadLine}</motion.p>

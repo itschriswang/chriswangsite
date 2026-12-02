@@ -51,7 +51,11 @@ export const DASH = {
   kpis: {
     total: 'total',
     range: '{low} to {high} t, allowing for estimates. Real bills tighten this range',
-    aus: 'vs your country\'s average',
+    // Names the home country's figure ({short}: Australian, American or New
+    // Zealand average) and says what it is: national emissions per head, a
+    // wider boundary than a personal footprint.
+    aus: 'vs the {short}',
+    ausNote: 'National emissions per person · {t} t',
     budget: 'vs the 1.5°C benchmark',
     largest: 'biggest single item',
   },
