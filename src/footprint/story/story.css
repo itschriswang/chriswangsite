@@ -76,10 +76,10 @@
 .st-h1 { font-size: clamp(2.6rem, 10vw, 6.8rem); line-height: 0.88; letter-spacing: -0.045em; margin: 1.1rem 0 1.4rem; }
 .st-h2 { font-size: clamp(2rem, 7vw, 4.4rem); line-height: 0.9; letter-spacing: -0.04em; margin: 1rem 0 1.1rem; }
 .st-line { font-size: clamp(0.98rem, 1.6vw, 1.18rem); font-weight: 300; color: var(--fp-ink-2); line-height: 1.7; max-width: 560px; }
-.st-line-num { font-family: var(--disp); font-weight: 700; color: var(--slate); font-size: 1.25em; }
+.st-line-num { font-family:var(--sans); font-weight: 700; color: var(--slate); font-size: 1.25em; font-variant-numeric:tabular-nums; }
 .st-total .st-line-num, .st-outro .st-line-num { color: var(--st-dark-ink); }
 .st-kicker { font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color: var(--st-dark-mid); font-weight: 600; }
-.st-punch { font-family: var(--disp); font-weight: 600; font-size: clamp(1.35rem, 3.4vw, 2.1rem); line-height: 1.25; letter-spacing: -0.02em; color: var(--slate); margin-top: 2.2rem; max-width: 640px; }
+.st-punch { font-family:var(--sans); font-weight: 600; font-size: clamp(1.35rem, 3.4vw, 2.1rem); line-height: 1.25; letter-spacing: -0.02em; color: var(--slate); margin-top: 2.2rem; max-width: 640px; }
 .st-punch-num { font-size: 1.6em; font-weight: 700; color: var(--accent-ink); }
 .st-punch-pct { font-size: 1.1em; font-weight: 700; color: var(--accent-ink); margin-right: 0.15em; }
 /* On the scopes moment the percentage IS the insight: give it the display slot. */
@@ -93,10 +93,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--disp);
+  font-family:var(--sans);
   font-weight: 700;
   font-size: clamp(9rem, 34vw, 30rem);
-  letter-spacing: -0.04em;
+  letter-spacing:-0.02em;
   color: transparent;
   -webkit-text-stroke: 1px rgba(31, 42, 30, 0.10);
   pointer-events: none;
@@ -266,7 +266,7 @@
 .st-guess .st-center { text-align: center; }
 .st-guess .st-line, .st-guess .st-h2 { margin-left: auto; margin-right: auto; }
 .st-guess-box { margin-top: 2.2rem; }
-.st-guess-num { font-family: var(--disp); font-weight: 700; font-size: clamp(4rem, 15vw, 8.5rem); line-height: 1; color: var(--slate); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.st-guess-num { font-family:var(--sans); font-weight: 700; font-size: clamp(4rem, 15vw, 8.5rem); line-height: 1; color: var(--slate); letter-spacing:-0.02em; font-variant-numeric: tabular-nums; }
 .st-guess-num span { font-size: 0.22em; color: var(--mid); font-weight: 600; letter-spacing: 0; }
 /* The lock-in guess uses the shared .rng control (global.css), sized to the
    centred guess box and re-inked for the dark stage it sits on. */
@@ -382,10 +382,10 @@
 .st-trip-legend span { display: inline-flex; align-items: baseline; gap: 0.5rem; }
 .st-trip-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; align-self: center; }
 .st-trip-legend em { font-style: normal; font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; font-weight: 700; color: var(--fp-ink-2); }
-.st-trip-legend b { font-family: var(--disp); font-size: clamp(1.1rem, 2.6vw, 1.4rem); font-weight: 700; color: var(--slate); font-variant-numeric: tabular-nums; }
+.st-trip-legend b { font-family:var(--sans); font-size: clamp(1.1rem, 2.6vw, 1.4rem); font-weight: 700; color: var(--slate); font-variant-numeric: tabular-nums; }
 .st-exchange { margin-top: 2.4rem; max-width: 640px; }
 .st-exchange-title { font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color: var(--mid); font-weight: 700; }
-.st-exchange-lead { font-family: var(--disp); font-weight: 600; font-size: clamp(1.1rem, 2.4vw, 1.35rem); color: var(--slate); margin-top: 0.5rem; }
+.st-exchange-lead { font-family:var(--sans); font-weight: 600; font-size: clamp(1.1rem, 2.4vw, 1.35rem); color: var(--slate); margin-top: 0.5rem; }
 .st-exchange-rows { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-direction: column; gap: 0.7rem; }
 .st-exchange-rows li { display: grid; grid-template-columns: 4.2rem 1fr; gap: 1rem; align-items: baseline; font-size: 1rem; color: var(--fp-ink-2); line-height: 1.45; }
 .st-exchange-n { font-weight: 700; font-size: clamp(1.8rem, 4.4vw, 2.6rem); line-height: 1; color: var(--accent-ink); font-variant-numeric: tabular-nums; text-align: right; }
@@ -491,7 +491,7 @@
 @media (hover:hover) and (pointer:fine){ .st-cat-chip:hover { border-color: var(--matcha); background: rgba(181, 196, 43, 0.12); } }
 
 /* ---- Scopes: plain labels ---- */
-.st-scope-plain { font-family: var(--disp); font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.6rem); color: var(--slate); letter-spacing: -0.02em; margin: 0.15rem 0 0.3rem; }
+.st-scope-plain { font-family:var(--sans); font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.6rem); color: var(--slate); letter-spacing: -0.02em; margin: 0.15rem 0 0.3rem; }
 .st-scopes .st-scope-name { font-size: 11px; }
 
 /* ---- Bench tiles ---- */
@@ -532,7 +532,7 @@
 .st-char-field .st-field { position: absolute; inset: 0; }
 .st-char-static { display: block; margin: auto; position: absolute; inset: 0; }
 .st-char-name { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 0.95; letter-spacing: -0.04em; margin: 0.5rem 0 0.4rem; }
-.st-char-tagline { font-family: var(--disp); font-weight: 600; font-size: clamp(1.05rem, 2.2vw, 1.35rem); color: var(--st-dark-ink); margin-bottom: 0.8rem; }
+.st-char-tagline { font-family:var(--sans); font-weight: 600; font-size: clamp(1.05rem, 2.2vw, 1.35rem); color: var(--st-dark-ink); margin-bottom: 0.8rem; }
 .st-char-line { font-size: 0.95rem; font-weight: 300; color: var(--st-dark-mid); line-height: 1.7; max-width: 480px; margin-bottom: 0.8rem; }
 .st-char-stat { font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color: var(--matcha); font-weight: 700; margin-bottom: 0.5rem; }
 .st-char-hint { font-size: 0.9rem; font-weight: 500; color: var(--st-dark-ink); max-width: 460px; margin-bottom: 0.6rem; }
@@ -573,7 +573,7 @@
 .st-axes { display: grid; gap: 0.4rem; margin: 2.2rem auto 0.4rem; max-width: 660px; text-align: left; }
 .st-axis { display: grid; grid-template-columns: minmax(92px, 120px) 1fr minmax(150px, auto); gap: 0.2rem 1.1rem; align-items: center; padding-bottom: 1.1rem; }
 .st-axis-head { display: flex; flex-direction: column; }
-.st-axis-label { font-family: var(--disp); font-weight: 600; font-size: 0.95rem; color: var(--st-dark-ink); }
+.st-axis-label { font-family:var(--sans); font-weight: 600; font-size: 0.95rem; color: var(--st-dark-ink); }
 .st-axis-gloss { font-size: 0.75rem; color: var(--st-dark-mid); }
 .st-axis-track { position: relative; height: 10px; border-radius:var(--r-pill); background: rgba(244, 246, 238, 0.1); }
 .st-axis-fill { position: absolute; top: 0; left: 0; bottom: 0; border-radius:var(--r-pill); }
@@ -581,7 +581,7 @@
 .st-axis-tick i { display: block; width: 2px; height: 18px; background: rgba(244, 246, 238, 0.35); }
 .st-axis-tick em { position: absolute; top: 20px; left: 0; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 11px; letter-spacing:0; color: var(--st-dark-mid); }
 .st-axis-out { display: flex; flex-direction: column; align-items: flex-start; }
-.st-axis-level { font-family: var(--disp); font-weight: 700; font-size: 1rem; line-height: 1.2; }
+.st-axis-level { font-family:var(--sans); font-weight: 700; font-size: 1rem; line-height: 1.2; }
 .st-axis-reading { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 11px; letter-spacing:0; color: var(--st-dark-mid); }
 @media (max-width: 559px) {
   .st-axis { grid-template-columns: 1fr; gap: 0.45rem; }
@@ -619,7 +619,7 @@
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
 }
 .st-sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-.st-sheet-title { font-family: var(--disp); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; }
+.st-sheet-title { font-family:var(--sans); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; }
 .st-sheet-sub { font-size: 0.82rem; color: var(--st-dark-mid); line-height: 1.5; margin-top: 0.25rem; max-width: 34ch; }
 .st-sheet-x {
   flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
@@ -675,7 +675,7 @@
 /* The figure and its unit hold one line ("22.3 t"); nothing wraps inside it. */
 .st-ref-v { font-size: clamp(3rem, 7.5vw, 4.4rem); font-weight: 700; line-height: 1; color: var(--slate); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .st-ref-unit { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 0.4em; font-weight: 500; color: var(--mid); letter-spacing: 0.04em; }
-.st-ref-label { font-family: var(--disp); font-weight: 600; font-size: 1.1rem; color: var(--slate); }
+.st-ref-label { font-family:var(--sans); font-weight: 600; font-size: 1.1rem; color: var(--slate); }
 .st-ref-note { font-size: 0.85rem; color: var(--fp-ink-2); line-height: 1.5; }
 
 /* Total moment: instant everyday anchor beside the number */
@@ -801,7 +801,7 @@
   letter-spacing: -0.04em; color: var(--slate); font-variant-numeric: tabular-nums;
 }
 .st-eq-unit { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: clamp(0.72rem, 1.4vw, 0.9rem); letter-spacing:0; color: var(--mid); font-weight: 600; max-width: 220px; text-align: left; line-height: 1.5; }
-.st-eq-cad { font-family: var(--disp); font-weight: 600; font-size: clamp(1.05rem, 2.2vw, 1.4rem); color: var(--accent-ink); margin-top: 0.7rem; }
+.st-eq-cad { font-family:var(--sans); font-weight: 600; font-size: clamp(1.05rem, 2.2vw, 1.4rem); color: var(--accent-ink); margin-top: 0.7rem; }
 .st-eq-dots { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin: 1.5rem auto 0.6rem; max-width: 560px; min-height: 44px; }
 .st-eq-dots i {
   width: 9px; height: 9px; border-radius: 50%; background: var(--matcha);

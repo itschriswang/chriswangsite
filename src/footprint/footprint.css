@@ -95,7 +95,7 @@
    wash here read as grey-green and pulled the label under 4.5:1. */
 .fp-kpi.live{ background:color-mix(in srgb, #B5C42B 10%, #FFFFFF); }
 .fp-kpi-l{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0; color:var(--mid); margin-bottom:0.4rem; font-weight:600; }
-.fp-kpi-v{ font-family:var(--disp); font-size:clamp(1.5rem,3vw,2.1rem); font-weight:700; line-height:1; color:var(--slate); font-variant-numeric:tabular-nums; }
+.fp-kpi-v{ font-family:var(--sans); font-size:clamp(1.5rem,3vw,2.1rem); font-weight:700; line-height:1; color:var(--slate); font-variant-numeric:tabular-nums; }
 /* The unit only: the figure itself is a CountUp, whose own spans must keep the
    figure's size (a bare `span` selector shrank the total to unit size). */
 .fp-kpi-u{ font-size:0.7em; color:var(--mid); font-weight:600; }
@@ -108,7 +108,7 @@
 @media(min-width:640px){ .fp-scopes{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
 .fp-scope{ background:var(--white); padding:1.25rem 1.5rem; }
 .fp-scope-tag{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--mid); font-weight:700; margin-bottom:0.5rem; }
-.fp-scope-v{ font-family:var(--disp); font-size:1.7rem; font-weight:700; color:var(--slate); margin-bottom:0.5rem; }
+.fp-scope-v{ font-family:var(--sans); font-size:1.7rem; font-weight:700; color:var(--slate); margin-bottom:0.5rem; font-variant-numeric:tabular-nums; }
 .fp-scope-v span{ font-size:0.65em; color:var(--mid); }
 .fp-scope-v em{ font-style:normal; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:0.5em; color:var(--accent-ink); font-weight:600; }
 .fp-scope-b{ font-size:0.78rem; font-weight:400; color:var(--fp-ink-2); line-height:1.65; }
@@ -250,6 +250,7 @@
 .fp-opt-src{ font-family:var(--sans); font-size:0.8125rem; color:var(--fp-ink-2); line-height:1.5; }
 .fp-opt-toggle{ width:100%; justify-content:center; display:inline-flex; padding:0.6rem 0.7rem; font-size:11.5px; margin-top:0.15rem; min-height:40px; }
 .fp-car-btn{
+  font-family:var(--sans);
   width:38px; height:38px; border-radius:50%; border:1px solid var(--rule-dk); flex-shrink:0;
   background:var(--white); color:var(--slate); font-size:1.25rem; line-height:1; cursor:pointer;
   transition:color 0.2s var(--ease),border-color 0.2s var(--ease),opacity 0.2s var(--ease);
@@ -380,7 +381,7 @@
 .ob-scrim{ position:fixed; inset:0; background:var(--bg); z-index:80; display:flex; flex-direction:column; overflow:hidden; }
 .ob-head{ display:flex; justify-content:space-between; align-items:center; padding-top:0.9rem; padding-bottom:0.9rem; border-bottom:1px solid var(--rule-lt); flex-shrink:0; }
 .ob-head-left{ display:flex; align-items:center; gap:1.1rem; flex-wrap:wrap; }
-.ob-title{ font-family:var(--disp); font-weight:700; font-size:1.05rem; color:var(--slate); }
+.ob-title{ font-family:var(--sans); font-weight:700; font-size:1.05rem; color:var(--slate); }
 .ob-progress{ display:flex; gap:0.3rem; }
 .ob-seg{ width:26px; height:3px; background:var(--rule-dk); border-radius:2px; transition:background 0.3s var(--ease); }
 .ob-seg.on{ background:var(--slate); }
@@ -393,7 +394,7 @@
 .ob-body{ flex:1; overflow-y:auto; overscroll-behavior:contain; padding-top:clamp(1.4rem,4vh,3rem); padding-bottom:2rem; }
 .ob-pane{ max-width:640px; }
 .ob-intro{ font-size:0.95rem; color:var(--fp-ink-2); line-height:1.7; max-width:560px; margin-bottom:1.4rem; }
-.ob-pane h3{ font-family:var(--disp); font-size:clamp(1.5rem,3.5vw,2.1rem); font-weight:700; color:var(--slate); letter-spacing:-0.03em; margin-bottom:0.5rem; outline:none; }
+.ob-pane h3{ font-family:var(--sans); font-size:clamp(1.5rem,3.5vw,2.1rem); font-weight:700; color:var(--slate); letter-spacing:-0.02em; margin-bottom:0.5rem; outline:none; }
 .ob-pane > div > p{ font-size:0.95rem; color:var(--fp-ink-2); line-height:1.7; margin-bottom:1.6rem; max-width:520px; }
 
 /* ---- Hand-drawn icons ---- */
@@ -426,13 +427,13 @@
 .ob-stepper button{ width:40px; height:40px; border:1px solid var(--rule-dk); background:var(--white); color:var(--slate); font-size:1.15rem; cursor:pointer; border-radius:50%; transition:color 0.18s var(--ease),border-color 0.18s var(--ease),transform 120ms var(--ease); line-height:1; }
 @media (hover:hover) and (pointer:fine){ .ob-stepper button:hover{ border-color:var(--matcha); color:var(--accent-ink); } }
 .ob-stepper button:active{ transform:scale(0.96); }
-.ob-stepper input{ font-family:var(--disp); font-weight:700; font-size:1.3rem; color:var(--slate); background:transparent; border:none; border-bottom:2px solid var(--rule-dk); width:76px; text-align:center; padding:0.25rem 0; -moz-appearance:textfield; }
+.ob-stepper input{ font-family:var(--sans); font-weight:700; font-size:1.3rem; color:var(--slate); background:transparent; border:none; border-bottom:2px solid var(--rule-dk); width:76px; text-align:center; padding:0.25rem 0; -moz-appearance:textfield; }
 .ob-stepper input::-webkit-outer-spin-button, .ob-stepper input::-webkit-inner-spin-button{ -webkit-appearance:none; }
 .ob-stepper input:focus{ border-color:var(--matcha); }
 .ob-stepper input:focus-visible{ outline:2px solid var(--matcha); outline-offset:3px; }
 
 .ob-slider-head{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem; }
-.ob-value{ display:inline-flex; align-items:baseline; gap:0.25rem; font-family:var(--disp); font-weight:700; font-size:1.25rem; color:var(--slate); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.ob-value{ display:inline-flex; align-items:baseline; gap:0.25rem; font-family:var(--sans); font-weight:700; font-size:1.25rem; color:var(--slate); font-variant-numeric:tabular-nums; white-space:nowrap; }
 .ob-value em{ font-style:normal; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:0.6em; color:var(--mid); font-weight:500; }
 /* The value is a real input: type an exact figure, or use the slider below. */
 .ob-value-input{
@@ -493,7 +494,7 @@
 .fp-method-block{ background:var(--white); padding:1.4rem 1.5rem; }
 .fp-method-wide{ grid-column:1 / -1; border:1px solid var(--rule-dk); margin-bottom:1.5rem; }
 .fp-method-grid .fp-method-wide{ border:none; margin-bottom:0; }
-.fp-method-block h2{ font-family:var(--disp); font-size:1rem; font-weight:700; color:var(--slate); padding-bottom:0.5rem; border-bottom:2px solid var(--matcha); margin-bottom:0.75rem; display:inline-block; }
+.fp-method-block h2{ font-family:var(--sans); font-size:1rem; font-weight:700; color:var(--slate); padding-bottom:0.5rem; border-bottom:2px solid var(--matcha); margin-bottom:0.75rem; display:inline-block; }
 .fp-method-block p{ font-size:0.95rem; color:var(--fp-ink-2); line-height:1.7; margin-bottom:0.85rem; max-width:68ch; }
 .fp-ftable{ margin:1.4rem 0; }
 .fp-ftable-cap{ font-family:var(--sans); font-size:0.875rem; color:var(--slate); font-weight:700; line-height:1.45; margin-bottom:0.5rem; max-width:78ch; text-wrap:pretty; }
@@ -592,7 +593,7 @@
 .ob-choice{ text-align:left; border:1px solid var(--rule-dk); background:var(--white); padding:1.1rem 1.2rem; cursor:pointer; transition:border-color 0.25s var(--ease); }
 @media (hover:hover) and (pointer:fine){ .ob-choice:hover{ border-color:var(--matcha); } }
 .ob-choice:focus-visible{ outline:2px solid var(--matcha); outline-offset:3px; }
-.ob-choice strong{ display:block; font-family:var(--disp); font-size:1.05rem; color:var(--slate); margin-bottom:0.3rem; }
+.ob-choice strong{ display:block; font-family:var(--sans); font-size:1.05rem; color:var(--slate); margin-bottom:0.3rem; }
 .ob-choice span{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--mid); }
 /* Quick-add chips under the add-a-flight button. */
 .ob-quickadd{ display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-top:0.7rem; }
@@ -622,7 +623,7 @@
 @media (hover:hover) and (pointer:fine){ .fp-skim-card:hover{ background:color-mix(in srgb, #B5C42B 7%, #FFFFFF); } }
 .fp-skim-n{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11.5px; color:var(--mid); letter-spacing:0.08em; }
 .fp-skim-label{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--slate); font-weight:700; }
-.fp-skim-v{ font-family:var(--disp); font-size:clamp(1.6rem,2.6vw,2.2rem); font-weight:700; line-height:1; color:var(--slate); }
+.fp-skim-v{ font-family:var(--sans); font-size:clamp(1.6rem,2.6vw,2.2rem); font-weight:700; line-height:1; color:var(--slate); font-variant-numeric:tabular-nums; }
 .fp-skim-v span{ font-size:0.8rem; font-family:var(--sans); font-variant-numeric:tabular-nums; font-weight:400; color:var(--mid); margin-left:0.3rem; }
 .fp-skim-v.fp-skim-mono{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:1.05rem; letter-spacing:0.04em; padding-top:0.45rem; }
 .fp-skim-s{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11.5px; color:var(--mid); line-height:1.5; }
@@ -701,7 +702,7 @@
 }
 .fp-snaphero-u { font-family:var(--sans); font-size: clamp(0.75rem, 1.6vw, 1rem); font-weight: 500; letter-spacing:0; color: var(--matcha); }
 .fp-snaphero-char { display: flex; align-items: center; gap: 0.7rem; margin: 0.7rem 0 1rem; font-size: 0.95rem; color: #A9B4A2; }
-.fp-snaphero-char strong { color: #F4F6EE; font-family: var(--disp); font-size: 1.15rem; letter-spacing: -0.01em; }
+.fp-snaphero-char strong { color: #F4F6EE; font-family:var(--sans); font-size: 1.15rem; letter-spacing: -0.01em; }
 .fp-snaphero-cats { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
 .fp-snaphero-cat {
   display: inline-flex; align-items: center; gap: 0.45rem;
@@ -710,7 +711,7 @@
   border-radius:var(--r-pill); padding: 0.45rem 0.8rem;
 }
 .fp-snaphero-body { font-size: 0.95rem; color: #A9B4A2; line-height: 1.65; max-width: 520px; margin-bottom: 0.5rem; }
-.fp-snaphero-tease { font-family: var(--disp); font-weight: 600; font-size: clamp(1.05rem, 2.2vw, 1.35rem); color: #F4F6EE; margin-bottom: 1.2rem; }
+.fp-snaphero-tease { font-family:var(--sans); font-weight: 600; font-size: clamp(1.05rem, 2.2vw, 1.35rem); color: #F4F6EE; margin-bottom: 1.2rem; }
 .fp-snaphero-quiet { color: #F4F6EE; border-color: rgba(244, 246, 238, 0.28); }
 @media (hover:hover) and (pointer:fine){ .fp-snaphero-quiet:hover { color: var(--matcha); border-color: var(--matcha); } }
 .fp-snaphero-note { color: #A9B4A2; margin-top: 1.1rem; }

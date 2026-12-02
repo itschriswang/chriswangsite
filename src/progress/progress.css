@@ -53,10 +53,9 @@
   text-transform: uppercase; color: var(--mid); font-weight: 600;
 }
 .pr-updated-date {
-  font-family: var(--disp); font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  font-family:var(--sans); font-size: clamp(1.2rem, 2.4vw, 1.6rem);
   font-weight: 700; color: var(--slate); letter-spacing: -0.02em;
-  white-space: nowrap;
-}
+  white-space: nowrap; font-variant-numeric:tabular-nums; }
 .pr-updated-cadence {
   flex: 1 1 100%; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 10.5px;
   color: var(--mid); line-height: 1.6; margin-top: 0.2rem;
@@ -79,7 +78,7 @@
   text-transform: uppercase; color: var(--forest-2); font-weight: 600;
 }
 .pr-live-val { font-size: 0.82rem; color: #3f5133; }
-.pr-live-val strong { font-family: var(--disp); color: var(--forest); font-weight: 700; }
+.pr-live-val strong { font-family:var(--sans); color: var(--forest); font-weight: 700; }
 .pr-live-asof { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 10px; color: var(--mid); }
 .pr-live-note {
   font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 10px; color: var(--mid);
@@ -112,10 +111,9 @@
   margin-bottom: 0.5rem;
 }
 .pr-ref-value {
-  font-family: var(--disp); font-weight: 600;
+  font-family:var(--sans); font-weight: 600;
   font-size: clamp(1.4rem, 3.2vw, 2.1rem); letter-spacing: -0.02em;
-  color: var(--mid); line-height: 1.1;
-}
+  color: var(--mid); line-height: 1.1; font-variant-numeric:tabular-nums; }
 .pr-ref-note {
   font-size: 0.9rem; font-weight: 400; color: var(--mid); line-height: 1.7;
   max-width: 58ch; margin-top: 0.7rem;
@@ -131,9 +129,9 @@
   transition: opacity 0.7s var(--ease) 0.12s, transform 0.7s var(--ease) 0.12s;
 }
 .pr-reveal-num {
-  font-family: var(--disp); font-weight: 700;
+  font-family:var(--sans); font-weight: 700;
   font-size: clamp(3.6rem, 15vw, 10rem); line-height: 0.86;
-  letter-spacing: -0.05em; color: var(--forest); font-variant-numeric: tabular-nums;
+  letter-spacing:-0.02em; color: var(--forest); font-variant-numeric: tabular-nums;
 }
 .pr-reveal-label {
   font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 500; color: var(--slate);
@@ -148,7 +146,7 @@
    readings run to a paragraph, so the size stays below the reveal label's
    loudness and the measure opens up rather than stacking a dozen lines. */
 .pr-gap {
-  font-family: var(--disp); font-weight: 500;
+  font-family:var(--sans); font-weight: 500;
   font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.45;
   letter-spacing: -0.01em; color: var(--slate);
   max-width: 52ch; margin-top: clamp(2rem, 5vw, 3.2rem);
@@ -246,7 +244,7 @@
 .pr-method-block { background: var(--white); padding: 1.5rem 1.6rem; }
 .pr-method-wide { border: 1px solid var(--rule-dk); border-radius: var(--r-lg); margin-top: 1.5rem; }
 .pr-method-block h3 {
-  font-family: var(--disp); font-size: 1rem; font-weight: 700; color: var(--slate);
+  font-family:var(--sans); font-size: 1rem; font-weight: 700; color: var(--slate);
   padding-bottom: 0.5rem; border-bottom: 2px solid var(--matcha);
   margin-bottom: 0.85rem; display: inline-flex; align-items: center;
 }
@@ -263,7 +261,7 @@
   padding-bottom: 1rem; border-bottom: 1px solid var(--rule-lt);
 }
 .pr-src-item:last-child { border-bottom: none; padding-bottom: 0; }
-.pr-src-name { font-family: var(--disp); font-weight: 700; font-size: 0.92rem; color: var(--slate); }
+.pr-src-name { font-family:var(--sans); font-weight: 700; font-size: 0.92rem; color: var(--slate); }
 .pr-src-detail { font-size: 0.82rem; color: var(--ink-2); line-height: 1.65; max-width: 78ch; }
 .pr-src-meta { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 10.5px; color: var(--mid); margin-top: 0.15rem; }
 .pr-src-meta a { color: var(--accent-ink); text-decoration: none; font-weight: 600; }

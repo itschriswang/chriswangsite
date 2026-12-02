@@ -50,7 +50,7 @@
 .tab{ font-family:var(--sans); font-size:12px; letter-spacing:0; border:none; background:transparent; color:var(--w-ink2); cursor:pointer; white-space:nowrap; transition:color 0.3s var(--ease),background 0.3s var(--ease); font-weight:600; padding:0.6rem 1.15rem; border-radius:var(--r-pill); display:inline-flex; align-items:center; }
 .tab.on{ color:var(--lime-bright); background:var(--forest); }
 @media (hover:hover){ .tab:hover:not(.on){ color:var(--forest); background:rgba(255,255,255,0.6); } }
-.tab-lt{ font-family:var(--disp); font-size:0.95rem; font-weight:700; color:var(--forest-ink); margin-right:0.4rem; transition:color 0.2s; }
+.tab-lt{ font-family:var(--sans); font-size:0.95rem; font-weight:700; color:var(--forest-ink); margin-right:0.4rem; transition:color 0.2s; }
 .tab.on .tab-lt{ color:var(--lime-bright); }
 @media(max-width:559px){ .tabs{ border-radius:var(--r-lg); } }
 
@@ -84,7 +84,7 @@
 .baseline-tool .scope-grid{ border:none; border-radius:0; margin-bottom:0; }
 .scope-cell{ background:var(--white); padding:1.35rem 1.5rem; }
 .scope-tag{ font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--w-ink2); margin-bottom:0.4rem; font-weight:600; }
-.scope-pct{ font-family:var(--disp); font-size:2.6rem; font-weight:700; line-height:1; margin-bottom:0.4rem; color:var(--forest); }
+.scope-pct{ font-family:var(--sans); font-size:2.6rem; font-weight:700; line-height:1; margin-bottom:0.4rem; color:var(--forest); font-variant-numeric:tabular-nums; }
 /* LCA panel: first system (structural frame) is the hotspot and stays forest. */
 .scope-cell:nth-child(2) .scope-pct, .scope-cell:nth-child(3) .scope-pct{ color:var(--mid); }
 /* Baseline tool: the value chain (Scope 3) is the dominant cell, so it carries
@@ -98,7 +98,7 @@
 .sankey-band::before{ content:''; position:absolute; inset:0; opacity:0.05; background-image:repeating-linear-gradient(0deg,transparent,transparent 40px,var(--slate) 40px,var(--slate) 41px),repeating-linear-gradient(90deg,transparent,transparent 40px,var(--slate) 40px,var(--slate) 41px); pointer-events:none; }
 .sankey-band-inner{ position:relative; }
 .sk-kicker{ font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--forest-ink); margin-bottom:1rem; font-weight:600; }
-.sk-head{ font-family:var(--disp); font-size:clamp(1.8rem,5vw,3.4rem); font-weight:700; letter-spacing:-0.03em; line-height:0.95; color:var(--slate); margin-bottom:0.9rem; }
+.sk-head{ font-size:clamp(1.8rem,5vw,3.4rem); color:var(--slate); margin-bottom:0.9rem; }
 .sk-head em{ font-style:normal; color:var(--forest-ink); }
 .sk-sub{ font-size:0.85rem; font-weight:400; color:var(--w-ink2); line-height:1.7; max-width:560px; margin-bottom:1.5rem; }
 .sankey-wrap{ margin-top:1rem; }
@@ -258,7 +258,7 @@
   .sstep-fig .sfig-cap{ margin-bottom:1rem; }
 }
 .sfig-kick{ font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--w-ink2); margin-bottom:0.9rem; font-weight:600; }
-.sfig-big{ font-family:var(--disp); font-weight:700; font-size:clamp(3.6rem,7.4vw,5.6rem); line-height:0.88; letter-spacing:-0.045em; color:var(--forest); margin-bottom:0.5rem; }
+.sfig-big{ font-family:var(--sans); font-weight:700; font-size:clamp(3.6rem,7.4vw,5.6rem); line-height:0.88; letter-spacing:-0.02em; color:var(--forest); margin-bottom:0.5rem; }
 .sfig-cap{ font-family:var(--sans); font-size:14px; color:var(--w-ink2); letter-spacing:0; line-height:1.6; margin-bottom:1.4rem; max-width:340px; }
 .sfig-bars{ display:flex; flex-direction:column; gap:0.55rem; }
 .sfig-bar-row{ display:grid; grid-template-columns:88px minmax(0,1fr) 48px; gap:0.6rem; align-items:center; }
@@ -283,8 +283,8 @@
 @media(max-width:879px){ .sstep{ min-height:0; padding:1.5rem 0; } .sstep:first-child{ padding-top:0; } }
 /* Solid numerals: the old hollow outline was a 1.25px stroke that failed
    contrast and read as decoration. */
-.sstep-num{ font-family:var(--disp); font-weight:500; font-size:2rem; line-height:1; color:var(--mid); margin-bottom:0.8rem; letter-spacing:-0.03em; font-variant-numeric:tabular-nums; }
-.sstep-title{ font-family:var(--disp); font-size:clamp(1.15rem,2.5vw,1.5rem); font-weight:700; color:var(--slate); margin-bottom:0.75rem; line-height:1.2; }
+.sstep-num{ font-family:var(--sans); font-weight:500; font-size:2rem; line-height:1; color:var(--mid); margin-bottom:0.8rem; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
+.sstep-title{ font-family:var(--sans); font-size:clamp(1.15rem,2.5vw,1.5rem); font-weight:700; color:var(--slate); margin-bottom:0.75rem; line-height:1.2; }
 .sstep-body{ font-size:0.88rem; font-weight:400; color:var(--w-ink2); line-height:1.8; max-width:480px; }
 .sstep-src{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:12px; line-height:1.5; color:var(--accent-ink); letter-spacing:0; margin-top:0.9rem; font-weight:600; }
 

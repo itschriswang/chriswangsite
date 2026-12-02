@@ -70,9 +70,8 @@
   text-transform: uppercase; color: var(--mid); font-weight: 600;
 }
 .tt-updated-date {
-  font-family: var(--disp); font-size: clamp(1.2rem, 2.4vw, 1.6rem);
-  font-weight: 700; color: var(--slate); letter-spacing: -0.02em;
-}
+  font-family:var(--sans); font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  font-weight: 700; color: var(--slate); letter-spacing: -0.02em; font-variant-numeric:tabular-nums; }
 .tt-updated-cadence {
   flex-basis: 100%; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 11px;
   color: var(--mid); line-height: 1.6; margin-top: 0.2rem; max-width: 60ch;
@@ -99,9 +98,9 @@
 @media (min-width: 1000px) { .tt-score-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .tt-score-item { background: var(--white); padding: 1.5rem 1.4rem 1.6rem; }
 .tt-score-num {
-  font-family: var(--disp); font-weight: 700; color: var(--forest);
+  font-family:var(--sans); font-weight: 700; color: var(--forest);
   font-size: clamp(2.8rem, 7vw, 4.2rem); line-height: 0.9;
-  letter-spacing: -0.05em; font-variant-numeric: tabular-nums;
+  letter-spacing:-0.02em; font-variant-numeric: tabular-nums;
 }
 .tt-score-label {
   font-size: 0.86rem; font-weight: 400; color: var(--ink-2); line-height: 1.65;
@@ -246,7 +245,7 @@
   border-radius: var(--r-sm); padding: 0.2rem 0.45rem;
 }
 .tt-name {
-  font-family: var(--disp); font-size: 1.05rem; font-weight: 700;
+  font-family:var(--sans); font-size: 1.05rem; font-weight: 700;
   color: var(--slate); letter-spacing: -0.02em; line-height: 1.2;
 }
 .tt-sector {
@@ -254,8 +253,8 @@
   text-transform: uppercase; color: var(--mid); margin-left: auto;
 }
 .tt-target {
-  font-family: var(--disp); font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 700;
-  color: var(--forest); letter-spacing: -0.03em; line-height: 1;
+  font-family:var(--sans); font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 700;
+  color: var(--forest); letter-spacing:-0.02em; line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 .tt-target-pre {
@@ -359,10 +358,9 @@
   border-color: rgba(181, 196, 43, 0.38);
 }
 .tt-spot-name {
-  font-family: var(--disp); font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  font-family:var(--sans); font-size: clamp(1.1rem, 2.2vw, 1.45rem);
   font-weight: 700; color: #F4F6EE; letter-spacing: -0.02em; line-height: 1.15;
-  flex: 1 1 12ch;
-}
+  flex: 1 1 12ch; font-variant-numeric:tabular-nums; }
 .tt-spot-chart { padding: 0.4rem 0; }
 /* The same chart markup, re-inked for the dark band. */
 .tt-dark .tt-chart {
@@ -422,7 +420,7 @@
 .tt-method-block { background: var(--white); padding: 1.5rem 1.6rem; }
 .tt-method-wide { border: 1px solid var(--rule-dk); border-radius: var(--r-lg); margin-top: 1.5rem; }
 .tt-method-block h3 {
-  font-family: var(--disp); font-size: 1rem; font-weight: 700; color: var(--slate);
+  font-family:var(--sans); font-size: 1rem; font-weight: 700; color: var(--slate);
   padding-bottom: 0.5rem; border-bottom: 2px solid var(--matcha);
   margin-bottom: 0.85rem; display: inline-flex; align-items: center;
 }
@@ -438,7 +436,7 @@
   padding-bottom: 1rem; border-bottom: 1px solid var(--rule-lt);
 }
 .tt-src-item:last-child { border-bottom: none; padding-bottom: 0; }
-.tt-src-name { font-family: var(--disp); font-weight: 700; font-size: 0.92rem; color: var(--slate); overflow-wrap: anywhere; }
+.tt-src-name { font-family:var(--sans); font-weight: 700; font-size: 0.92rem; color: var(--slate); overflow-wrap: anywhere; }
 .tt-src-detail { font-size: 0.82rem; color: var(--ink-2); line-height: 1.65; max-width: 78ch; }
 .tt-src-meta { font-family:var(--sans); font-variant-numeric:tabular-nums; font-size: 11px; color: var(--mid); margin-top: 0.15rem; }
 .tt-src-meta a { color: var(--accent-ink); text-decoration: none; font-weight: 600; }
@@ -458,7 +456,7 @@
 }
 .tt-percomp-name {
   display: flex; align-items: baseline; gap: 0.5rem;
-  font-family: var(--disp); font-weight: 700; font-size: 0.92rem; color: var(--slate);
+  font-family:var(--sans); font-weight: 700; font-size: 0.92rem; color: var(--slate);
 }
 
 /* ---- Mobile form controls: 16px so iOS Safari does not zoom the page in on

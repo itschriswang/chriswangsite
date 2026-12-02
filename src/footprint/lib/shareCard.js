@@ -16,14 +16,13 @@ const MATCHA = '#B5C42B';
 const BG = '#12120E'; // --night
 const RULE = 'rgba(244,246,238,0.16)';
 
-const DISP = '"Space Grotesk", sans-serif';
 const SANS = '"IBM Plex Sans", sans-serif';
 
 async function ensureFonts() {
   if (!document.fonts || !document.fonts.load) return;
   try {
     await Promise.all([
-      document.fonts.load(`700 300px ${DISP}`),
+      document.fonts.load(`700 300px ${SANS}`),
       document.fonts.load(`500 30px ${SANS}`),
       document.fonts.load(`400 34px ${SANS}`),
     ]);
@@ -98,12 +97,12 @@ function footer(ctx) {
 
 function bigNumber(ctx, value, unit, y, size = 320) {
   ctx.fillStyle = INK;
-  ctx.font = `700 ${size}px ${DISP}`;
+  ctx.font = `700 ${size}px ${SANS}`;
   const num = String(value);
   ctx.fillText(num, 78, y);
   const w = ctx.measureText(num).width;
   ctx.fillStyle = MATCHA;
-  ctx.font = `700 52px ${DISP}`;
+  ctx.font = `700 52px ${SANS}`;
   ctx.fillText(unit, 78 + w + 26, y - 14);
 }
 
@@ -156,7 +155,7 @@ const PAINTERS = {
   character(ctx, d) {
     drawEmblemDots(ctx, d.stencil, { x: 84, y: 280, size: 380, color: d.hex });
     ctx.fillStyle = INK;
-    ctx.font = `700 230px ${DISP}`;
+    ctx.font = `700 230px ${SANS}`;
     ctx.fillText(d.total, 520, 450);
     ctx.fillStyle = MID;
     ctx.font = `500 28px ${SANS}`;
@@ -168,9 +167,9 @@ const PAINTERS = {
       ctx.fillText(BADGE.name.toUpperCase(), 608, 598);
     }
     ctx.fillStyle = INK;
-    fitText(ctx, d.name, 78, 820, W - 156, 700, DISP, 96);
+    fitText(ctx, d.name, 78, 820, W - 156, 700, SANS, 96);
     ctx.fillStyle = d.hex;
-    ctx.font = `600 40px ${DISP}`;
+    ctx.font = `600 40px ${SANS}`;
     ctx.fillText(d.tagline, 80, 884);
     // The three-axis read-out that produced the verdict.
     (d.axes || []).forEach((a, i) => {
@@ -199,7 +198,7 @@ const PAINTERS = {
     ctx.font = `500 34px ${SANS}`;
     ctx.fillText('№' + d.rank, 84, 360);
     ctx.fillStyle = INK;
-    ctx.font = `700 120px ${DISP}`;
+    ctx.font = `700 120px ${SANS}`;
     ctx.fillText(d.label, 78, 480);
     bigNumber(ctx, d.t, 't', 850, 300);
     ctx.fillStyle = MATCHA;
@@ -219,7 +218,7 @@ const PAINTERS = {
     d.actions.slice(0, 3).forEach((a, i) => {
       const y = 430 + i * 220;
       ctx.fillStyle = MATCHA;
-      ctx.font = `700 84px ${DISP}`;
+      ctx.font = `700 84px ${SANS}`;
       ctx.fillText('-' + a.pct + '%', 84, y);
       ctx.fillStyle = INK;
       ctx.font = `600 36px ${SANS}`;
@@ -351,13 +350,13 @@ export async function drawLinkedInCard(d) {
   drawEmblemDots(ctx, d.stencil, { x: 60, y: 128, size: 330, color: d.hex });
 
   ctx.fillStyle = INK;
-  fitText(ctx, d.name, 428, 248, LW - 428 - 72, 700, DISP, 84);
+  fitText(ctx, d.name, 428, 248, LW - 428 - 72, 700, SANS, 84);
   ctx.fillStyle = d.hex;
-  ctx.font = `600 32px ${DISP}`;
+  ctx.font = `600 32px ${SANS}`;
   ctx.fillText(d.tagline, 430, 300);
 
   ctx.fillStyle = INK;
-  ctx.font = `700 108px ${DISP}`;
+  ctx.font = `700 108px ${SANS}`;
   ctx.fillText(d.total + ' t', 428, 448);
   ctx.fillStyle = MID;
   ctx.font = `500 24px ${SANS}`;

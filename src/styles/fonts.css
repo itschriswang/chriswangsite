@@ -9,19 +9,16 @@
    using DuckDuckGo), so the faces now ship with the build and load from the
    site's own origin.
 
-   The weights are exactly the ones the Google request asked for: Space
-   Grotesk 300 to 700. Each import
-   carries every unicode subset with its unicode-range, the same split Google
-   serves, so a visitor still downloads only the subsets a page uses (the
-   "No." sign, for one, comes from a Cyrillic subset).
-   The body face is IBM Plex Sans 300 to 700 plus 400 italic (December
-   2026), in place of Inter and the short-lived Source Serif body.
+   Two typefaces: IBM Plex Sans (300 to 700, plus 400 italic) for everything,
+   and CW Chisel, my own lettering, for page and section titles. CSS elsewhere
+   asks for weights the browser resolves to the nearest loaded face, so adding
+   a heavier file would change how that text renders. Each Plex import carries
+   every unicode subset with its unicode-range, the same split Google serves,
+   so a visitor still downloads only the subsets a page uses (the "No." sign,
+   for one, comes from a Cyrillic subset). Space Grotesk and the monospace face
+   were retired in December 2026: they were close enough to Plex to read as
+   inconsistency rather than contrast.
    ============================================================================ */
-@import '@fontsource/space-grotesk/300.css';
-@import '@fontsource/space-grotesk/400.css';
-@import '@fontsource/space-grotesk/500.css';
-@import '@fontsource/space-grotesk/600.css';
-@import '@fontsource/space-grotesk/700.css';
 @import '@fontsource/ibm-plex-sans/300.css';
 @import '@fontsource/ibm-plex-sans/400.css';
 @import '@fontsource/ibm-plex-sans/500.css';
@@ -47,16 +44,6 @@
    and bold Arial differ in width, so each family carries a regular face for
    300 to 500 and a bold face for 600 up. Where neither local font exists the
    stack moves on to system-ui. */
-@font-face {
-  font-family:'Space Grotesk Fallback'; font-weight:100 500;
-  src:local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans');
-  size-adjust:110.94%; ascent-override:88.69%; descent-override:26.32%; line-gap-override:0%;
-}
-@font-face {
-  font-family:'Space Grotesk Fallback'; font-weight:600 900;
-  src:local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold');
-  size-adjust:102.52%; ascent-override:95.99%; descent-override:28.48%; line-gap-override:0%;
-}
 @font-face {
   font-family:'IBM Plex Sans Fallback'; font-weight:100 500;
   src:local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans');

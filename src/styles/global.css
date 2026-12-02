@@ -127,13 +127,13 @@ html { scroll-behavior: smooth; overflow-x: clip; color-scheme: light; }
   --comms-light:#A77FBD;
   /* Each web font is followed by its metric-matched Arial fallback (fonts.css),
      then the platform's own face. */
-  /* Body face: IBM Plex Sans, for running text, labels, source lines and small
-     figures alike (figures take tabular numerals where they must line up).
-     Big figures stay in Space Grotesk; headlines are in CW Chisel. There is no
-     monospace face: three typefaces and my lettering are enough. */
+  /* Two typefaces. IBM Plex Sans (--sans) is everything: running text, labels,
+     source lines, sub-headings, small and big figures alike (figures take
+     tabular numerals where they must line up). CW Chisel (--hand), my own
+     lettering, is the display face only: page and section titles and the
+     wordmark. There is no monospace face and no third sans. */
   --sans:'IBM Plex Sans','IBM Plex Sans Fallback',system-ui,sans-serif;
-  --disp:'Space Grotesk','Space Grotesk Fallback',system-ui,sans-serif;
-  --hand:'CW Chisel','Space Grotesk','Space Grotesk Fallback',system-ui,sans-serif;
+  --hand:'CW Chisel','IBM Plex Sans','IBM Plex Sans Fallback',system-ui,sans-serif;
   --ease:cubic-bezier(0.25,1,0.5,1);
   /* Employer brand colours — timeline rail + nodes match each logo */
   --downer:#8DC63F;
@@ -291,8 +291,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible{
 .sec-rule { height:1px; background:var(--rule-dk); flex:1; }
 
 .display {
-  font-family:var(--disp); font-weight:700;
-  line-height:0.85; letter-spacing:-0.04em; color:var(--slate);
+  font-family:var(--sans); font-weight:700; font-variant-numeric:tabular-nums;
+  line-height:0.85; letter-spacing:-0.02em; color:var(--slate);
 }
 /* One headline size for every numbered section on the home page (My practice,
    Decarb model, Tools, Experience), so no section reads louder or quieter than
@@ -318,7 +318,7 @@ section { position:relative; }
 .nav-inner{ display:flex; justify-content:space-between; align-items:center; min-height:52px; gap:0.5rem; padding-top:0.3rem; padding-bottom:0.3rem; flex-wrap:wrap; }
 .nav-logo{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:1rem; font-weight:500; color:var(--accent-ink); text-decoration:none; letter-spacing:-0.02em; flex-shrink:0; transition:opacity 0.25s; order:1; display:inline-flex; align-items:center; padding:2px; margin:-2px; }
 .nav-logo:hover{ opacity:0.55; }
-.nav-wordmark{ font-family:var(--disp); font-weight:700; font-size:1.05rem; letter-spacing:-0.02em; color:var(--slate); white-space:nowrap; }
+.nav-wordmark{ font-family:var(--sans); font-weight:700; font-size:1.05rem; letter-spacing:-0.02em; color:var(--slate); white-space:nowrap; }
 /* The site mark ("The Segmented Split"): a square ring cut into two hemispheres.
    Sized in em so it tracks each host link's font-size; colour via currentColor. */
 .nav-logo svg, .footer-mark svg, .fp-footer-home svg, .st-home svg{ width:1.3em; height:1.3em; display:block; }
@@ -429,8 +429,8 @@ section { position:relative; }
   .hero-side{ grid-column:1 / 5; margin-top:1.2rem; }
 }
 .role-cycle{
-  font-family:var(--disp); font-size:clamp(1.35rem,3.4vw,2.5rem); font-weight:700;
-  letter-spacing:-0.035em; color:rgba(255,255,255,0.62); line-height:1.02; display:inline-block;
+  font-family:var(--sans); font-size:clamp(1.35rem,3.4vw,2.5rem); font-weight:700;
+  letter-spacing:-0.02em; color:rgba(255,255,255,0.62); line-height:1.02; display:inline-block;
   text-align:left; max-width:100%;
 }
 @media(max-width:680px){
@@ -473,7 +473,7 @@ section { position:relative; }
 .instr + .instr{ background:rgba(22,23,16,0.66); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:inset 0 0 0 1px var(--hero-line, rgba(255,255,255,0.14)); }
 .instr-lbl{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--forest-2); line-height:1.4; margin-bottom:0.5rem; font-weight:600; }
 .instr + .instr .instr-lbl{ color:var(--lime); }
-.instr-val{ font-family:var(--disp); font-size:clamp(2rem,4vw,2.6rem); font-weight:700; color:var(--forest); line-height:1; letter-spacing:-0.02em; }
+.instr-val{ font-family:var(--sans); font-size:clamp(2rem,4vw,2.6rem); font-weight:700; color:var(--forest); line-height:1; letter-spacing:-0.02em; }
 .instr + .instr .instr-val{ color:var(--lime-bright); }
 
 /* ============================================================================
@@ -508,7 +508,7 @@ section { position:relative; }
   .outcomes-body{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(2.5rem,5vw,4.5rem); align-items:start; }
   .outcomes-body .outcome-also{ margin-top:0.4rem; }
 }
-.outcome-title{ font-family:var(--disp); font-weight:700; font-size:clamp(1.35rem,2.6vw,1.8rem); line-height:1.2; letter-spacing:-0.02em; color:var(--slate); margin:0 0 0.9rem; text-wrap:balance; }
+.outcome-title{ font-family:var(--sans); font-weight:700; font-size:clamp(1.35rem,2.6vw,1.8rem); line-height:1.2; letter-spacing:-0.02em; color:var(--slate); margin:0 0 0.9rem; text-wrap:balance; }
 .outcome-what{ font-size:1rem; color:var(--ink-2); line-height:1.75; margin:0 0 0.6rem; }
 .outcome-where{ font-size:0.8125rem; color:var(--mid); line-height:1.5; margin:0; }
 .outcome-also{ list-style:none; margin:2rem 0 0; padding:0; border-top:1px solid var(--rule-lt); max-width:68ch; }
@@ -596,7 +596,7 @@ section { position:relative; }
 
 .scn-step{ margin-top:clamp(2.5rem,6vw,3.5rem); padding-top:2rem; border-top:1px solid var(--rule-dk); }
 .scn-step-num{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--accent-ink); font-weight:700; display:block; margin-bottom:0.4rem; }
-.scn-step-title{ font-family:var(--disp); font-size:clamp(1.3rem,3vw,1.9rem); font-weight:700; letter-spacing:-0.02em; color:var(--slate); line-height:1.1; margin-bottom:0.4rem; }
+.scn-step-title{ font-family:var(--sans); font-size:clamp(1.3rem,3vw,1.9rem); font-weight:700; letter-spacing:-0.02em; color:var(--slate); line-height:1.1; margin-bottom:0.4rem; }
 .scn-step-sub{ font-size:0.92rem; font-weight:400; color:var(--mid); line-height:1.6; max-width:60ch; }
 
 .seg-row{ display:flex; flex-wrap:wrap; gap:1px; background:var(--rule-dk); border:1px solid var(--rule-dk); width:fit-content; max-width:100%; margin-top:1.25rem; border-radius:var(--r-md); overflow:hidden; }
@@ -652,7 +652,7 @@ section { position:relative; }
 /* The headline result. A full hairline and the lime wash mark it; it used to
    carry a gradient bar down its left edge as well, the side stripe the house
    rules leave off cards and callouts. */
-.takeaway{ position:relative; background:linear-gradient(150deg,var(--lime-wash),var(--white) 70%); border:1px solid var(--rule-dk); padding:1.15rem 1.5rem; margin-top:1.25rem; margin-bottom:1.5rem; font-family:var(--disp); font-size:clamp(1.05rem,2.6vw,1.4rem); font-weight:600; line-height:1.45; color:var(--slate); letter-spacing:-0.01em; border-radius:var(--r-md); box-shadow:0 6px 20px rgba(39,46,9,0.10),0 1px 2px rgba(23,25,13,0.04); }
+.takeaway{ position:relative; background:linear-gradient(150deg,var(--lime-wash),var(--white) 70%); border:1px solid var(--rule-dk); padding:1.15rem 1.5rem; margin-top:1.25rem; margin-bottom:1.5rem; font-family:var(--sans); font-size:clamp(1.05rem,2.6vw,1.4rem); font-weight:600; line-height:1.45; color:var(--slate); letter-spacing:-0.01em; border-radius:var(--r-md); box-shadow:0 6px 20px rgba(39,46,9,0.10),0 1px 2px rgba(23,25,13,0.04); }
 .takeaway em{ font-style:normal; color:var(--accent-ink); }
 .takeaway .tk-note{ display:block; font-family:var(--sans); font-size:11px; font-weight:400; color:var(--mid); margin-top:0.35rem; letter-spacing:0; line-height:1.5; }
 
@@ -675,7 +675,7 @@ section { position:relative; }
 /* Four across, a label that wraps would drop its value below its neighbours',
    so every label holds two lines and the values share one baseline. */
 @media(min-width:580px){ .kpi-l{ min-height:2.8em; } }
-.kpi-v{ font-family:var(--disp); font-size:1.55rem; font-weight:700; color:var(--slate); line-height:1; font-variant-numeric:tabular-nums; }
+.kpi-v{ font-family:var(--sans); font-size:1.55rem; font-weight:700; color:var(--slate); line-height:1; font-variant-numeric:tabular-nums; }
 .kpi.live .kpi-l{ color:var(--forest-ink); }
 .kpi.live .kpi-v{ color:var(--forest); }
 /* A value with no comparator beside it is a fact the reader then has to go and
@@ -692,7 +692,7 @@ section { position:relative; }
 
 .chart-card{ background:var(--white); border:1px solid var(--rule-dk); padding:1.4rem 1.4rem 1.1rem; margin-bottom:1.5rem; border-radius:var(--r-xl); box-shadow:var(--shadow-soft); }
 .chart-head{ display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:0.4rem; }
-.chart-title{ font-family:var(--disp); font-size:1.1rem; font-weight:700; color:var(--slate); letter-spacing:-0.01em; }
+.chart-title{ font-family:var(--sans); font-size:1.1rem; font-weight:700; color:var(--slate); letter-spacing:-0.01em; }
 .chart-sub{ font-size:11px; color:var(--mid); line-height:1.55; margin-bottom:1rem; }
 .chart-wrap{ position:relative; height:260px; }
 @media(min-width:600px){ .chart-wrap{ height:340px; } }
@@ -856,8 +856,8 @@ section { position:relative; }
 .tool-card:focus-visible{ outline:2px solid var(--lime-bright); outline-offset:3px; box-shadow:none; }
 .tool-top{ display:flex; align-items:center; gap:0.8rem; margin-bottom:0.85rem; }
 .tool-n{
-  font-family:var(--disp); font-size:1.5rem; font-weight:700; line-height:1;
-  letter-spacing:-0.03em; color:var(--tc);
+  font-family:var(--sans); font-size:1.5rem; font-weight:700; line-height:1;
+  letter-spacing:-0.02em; color:var(--tc);
 }
 .tool-icon{ color:var(--sage); }
 .tool-icon .fpi-fill{ fill:var(--tc); }
@@ -868,8 +868,8 @@ section { position:relative; }
 @media(hover:hover) and (pointer:fine){ .tool-card:hover .tool-arrow{ transform:translate(3px,-3px); color:var(--lime-bright); } }
 
 .tool-name{
-  font-family:var(--disp); font-size:clamp(1.15rem,2.3vw,1.45rem); font-weight:700;
-  letter-spacing:-0.025em; line-height:1.15; color:var(--lime-soft); margin-bottom:0.55rem;
+  font-family:var(--sans); font-size:clamp(1.15rem,2.3vw,1.45rem); font-weight:700;
+  letter-spacing:-0.02em; line-height:1.15; color:var(--lime-soft); margin-bottom:0.55rem;
 }
 /* SPECIMEN — the small chart drawn from the tool's own data. It sits on a
    slightly recessed plate so it reads as an instrument panel set into the
@@ -973,7 +973,7 @@ section { position:relative; }
 @media(min-width:640px){ .exp-hd{ grid-template-columns:1fr auto; align-items:start; } }
 .exp-logo{ display:block; width:auto; object-fit:contain; object-position:left center; margin-bottom:0.75rem; height:26px; }
 .exp-logo.logo-downer{ height:30px; } .exp-logo.logo-wsp{ height:20px; } .exp-logo.logo-defence{ height:56px; margin-left:-6px; }
-.exp-org-name{ font-family:var(--disp); font-size:1.35rem; font-weight:700; color:var(--slate); line-height:1.1; margin-bottom:0.1rem; }
+.exp-org-name{ font-family:var(--sans); font-size:1.35rem; font-weight:700; color:var(--slate); line-height:1.1; margin-bottom:0.1rem; }
 .exp-dept{ font-size:0.8rem; color:var(--mid); font-weight:400; margin-bottom:0.6rem; }
 /* A credential held in the role (e.g. Green Star AP at WSP): a quiet mono line under the team. */
 .exp-note{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0.04em; color:var(--accent-ink); margin:-0.25rem 0 0.6rem; }
@@ -1056,7 +1056,7 @@ section { position:relative; }
   }
 }
 .footer-wordmark{
-  font-family:var(--disp); font-weight:700; letter-spacing:-0.05em; line-height:0.86;
+  font-family:var(--sans); font-weight:700; letter-spacing:-0.02em; line-height:0.86;
   font-size:clamp(2.8rem,11vw,7rem); color:var(--forest); margin-bottom:clamp(1.4rem,3.5vw,2.2rem);
   max-width:11ch;
 }
@@ -1065,7 +1065,7 @@ section { position:relative; }
    floating mid-card. */
 .footer-cta{ display:flex; align-items:center; justify-content:space-between; gap:1.4rem 2rem; flex-wrap:wrap; }
 .footer-cta-copy{ display:flex; flex-direction:column; gap:0.5rem; }
-.footer-cta-line{ font-family:var(--disp); font-weight:600; font-size:clamp(1.15rem,2.4vw,1.6rem); letter-spacing:-0.02em; line-height:1.2; color:var(--forest); max-width:22ch; }
+.footer-cta-line{ font-family:var(--sans); font-weight:600; font-size:clamp(1.15rem,2.4vw,1.6rem); letter-spacing:-0.02em; line-height:1.2; color:var(--forest); max-width:22ch; }
 .footer-cta-loc{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--forest-2); }
 .footer-cta-btn{
   flex:0 0 auto; display:inline-flex; align-items:center; gap:0.55rem; font-family:var(--sans); font-weight:600; font-size:0.9rem;
@@ -1513,7 +1513,7 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
    headline rule, which sets tight tracking and line-height for the old face.
    CW Chisel has one weight, so these ask for 400 and never let the browser
    fake a bold. Large type only: sub-headings (the model's step titles) and
-   smaller lines like the footer's message stay in Space Grotesk and the sans. */
+   smaller lines like the footer's message stay in the sans. */
 :is(h1,h2,h3).display, .nav-wordmark, .footer-wordmark{
   font-family:var(--hand); font-weight:400; letter-spacing:0; font-synthesis:none;
 }

@@ -31,9 +31,8 @@ const RULE = 'rgba(216,221,202,0.16)';
 const LBL = 'rgba(216,221,202,0.82)';
 // Dark type on a lime bar: the --forest token (SVG attributes cannot read CSS variables).
 const FOREST = '#272E09';
-// The same stacks as --sans and --disp in global.css, fallbacks included.
+// The same stack as --sans in global.css, fallbacks included.
 const SANS = "'IBM Plex Sans','IBM Plex Sans Fallback',system-ui,sans-serif";
-const DISP = "'Space Grotesk','Space Grotesk Fallback',system-ui,sans-serif";
 
 const VIEW = { once: true, margin: '-40px' };
 const EASE = [0.25, 1, 0.5, 1];
@@ -53,7 +52,7 @@ function T({ x, y, children, size = 10, fill = LBL, anchor = 'start', weight = 5
 // collide however wide the number renders.
 function Figure({ x, y, value, label, size = 19 }) {
   return (
-    <text x={x} y={y} fontFamily={DISP} fontSize={size} fill="var(--tc)" fontWeight={700}>
+    <text x={x} y={y} fontFamily={SANS} fontSize={size} fill="var(--tc)" fontWeight={700}>
       {value}
       <tspan dx="7" fontFamily={SANS} fontSize="9" fill={LBL} fontWeight={500}>{label}</tspan>
     </text>
@@ -163,7 +162,7 @@ function Scopes({ d, w, h, still }) {
           width={still ? Math.max(2, s.w - 2) : undefined}
         />
       ))}
-      <T x={big.x + 8} y={BY + BH / 2 + 5} size={14} fill={FOREST} weight={700} font={DISP}>{d.parts[2].pct}%</T>
+      <T x={big.x + 8} y={BY + BH / 2 + 5} size={14} fill={FOREST} weight={700} font={SANS}>{d.parts[2].pct}%</T>
       {/* The two operational scopes are only a sliver of the bar, so they share
           one label at the left rather than each pointing at a segment too
           narrow to sit under. */}
@@ -324,7 +323,7 @@ function Stack({ d, w, h, still }) {
           width={still ? Math.max(2, s.w - 2) : undefined}
         />
       ))}
-      <T x={X0 + 8} y={BY + BH / 2 + 5} size={13} fill={FOREST} weight={700} font={DISP}>{d.parts[0].pct}%</T>
+      <T x={X0 + 8} y={BY + BH / 2 + 5} size={13} fill={FOREST} weight={700} font={SANS}>{d.parts[0].pct}%</T>
       <T x={X0} y={BY + BH + 15} size={9} fill="var(--tc)">{d.parts[0].label}</T>
       {showSecond && <T x={segs[1].x} y={BY + BH + 15} size={10} fill={INK_TEXT}>{d.parts[1].label}</T>}
       <T x={X0 + W} y={BY + BH + 15} size={10} anchor="end" fill={INK_TEXT}>{d.parts[5].label}</T>

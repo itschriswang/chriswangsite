@@ -68,7 +68,7 @@ export default function Baseline() {
       <div className="sankey-band">
         <div className="sankey-band-inner">
           <div className="sk-kicker">{C.figKicker}</div>
-          <h2 className="sk-head">{C.figHead[0]} <em>{C.figHead[1]}</em></h2>
+          <h2 className="sk-head display">{C.figHead[0]} <em>{C.figHead[1]}</em></h2>
           <p className="sk-sub">{C.figSub}</p>
           <SankeyFigure key={sector} sk={d.sk} />
         </div>
