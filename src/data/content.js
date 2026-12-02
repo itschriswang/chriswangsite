@@ -49,7 +49,6 @@ export const BIO_TAG = { tag: 'Profile' };
 export const BIO_PARAS = [
   'At Downer Group I help prepare the greenhouse gas figures Downer reports to the government and investors, check them against the source data, and build the models the business uses to plan its path to net zero.',
   'Before Downer I spent four years as a sustainability consultant at WSP, working with property, water, energy and government clients. I started my career at the Department of Defence, administering $1.3 billion of capital works contracts.',
-  'In my own time I built Year in Carbon, a free calculator that shows anyone where their own emissions come from.',
 ];
 
 // The subhead inside the profile section.
@@ -60,7 +59,7 @@ export const PIPELINE_INTRO = {
 
 export const PIPELINE = [
   {
-    step: 'raw', n: '01', label: 'Raw data', icon: 'box', color: 'var(--step-raw)',
+    step: 'raw', n: '01', label: 'Raw data', icon: 'box', color: 'var(--indigo-light)',
     desc: 'Collection templates and automated uploads that replace manual sorting each quarter, and checks that catch bad data before it reaches the inventory.',
     examples: [
       { title: 'Monthly data review controls', body: 'Wrote the controls agreed at the monthly emissions data review into a governed control set, with business units signing off proposed data changes before they are loaded, and updated the Group emissions reporting procedure.', outcome: 'Sign-off gate before data moves, Downer Group' },
@@ -69,7 +68,7 @@ export const PIPELINE = [
     ],
   },
   {
-    step: 'calc', n: '02', label: 'Calculation', icon: 'calc', color: 'var(--step-calc)',
+    step: 'calc', n: '02', label: 'Calculation', icon: 'calc', color: 'var(--lime)',
     desc: 'Greenhouse gas inventories and Scope 1-3 accounting under the GHG Protocol and NGER, tested against invoices and source systems to find the errors that platforms and totals hide.',
     examples: [
       { title: 'Group greenhouse gas inventory for limited assurance', body: 'Prepared the Group greenhouse gas inventory for limited assurance with my manager and a colleague, and reconciled my share of the interim Scope 1 and 2 samples to invoices.', outcome: 'FY26 Group inventory, Downer Group' },
@@ -79,7 +78,7 @@ export const PIPELINE = [
     ],
   },
   {
-    step: 'report', n: '03', label: 'Reporting', icon: 'chart', color: 'var(--step-report)',
+    step: 'report', n: '03', label: 'Reporting', icon: 'chart', color: 'var(--amber)',
     desc: 'Statutory reporting and disclosure across NGER, AASB S2, GRESB and CDP.',
     examples: [
       { title: 'NGER statutory report', body: 'Rebuilt Downer\'s National Greenhouse and Energy Reporting (NGER) workbook with checks that tie its totals to the assured data and test the NGER facility and aggregation rules. Loaded the Clean Energy Regulator\'s system from it, as data manager and reviewer, for my manager\'s review and submission.', outcome: 'FY26 NGER report, Downer Group' },
@@ -92,7 +91,7 @@ export const PIPELINE = [
     ],
   },
   {
-    step: 'strategy', n: '04', label: 'Strategy', icon: 'target', color: 'var(--step-strategy)',
+    step: 'strategy', n: '04', label: 'Strategy', icon: 'target', color: 'var(--berry)',
     desc: 'Net zero pathway models, emissions budgets and abatement reviews behind business units\' plans and targets.',
     examples: [
       { title: 'Net Zero pathway model', body: 'Built Downer\'s Net Zero pathway model to FY2050 across 130 initiatives, with DCCEEW grid factor projections and NVES light-fleet and CSIRO heavy-fleet trajectories, then rebuilt it on FY26 actuals. The business units\' FY27 decarbonisation plans now run on it.', outcome: 'FY27 decarbonisation plans, Downer Group' },
@@ -103,7 +102,7 @@ export const PIPELINE = [
     cta: { href: '#scenario', label: '→ See the live scenario model below' },
   },
   {
-    step: 'comms', n: '05', label: 'Communication', icon: 'people', color: 'var(--step-comms)',
+    step: 'comms', n: '05', label: 'Communication', icon: 'people', color: 'var(--comms-light)',
     desc: 'Papers for Board committees and management, explainers for the business units, a climate eLearn and public disclosure.',
     examples: [
       { title: 'Climate change eLearn', body: 'Took Downer\'s all-employee climate eLearn from concept to a staged rollout plan, co-developing it with an external learning designer. It covers mitigation and adaptation, GHG emissions, decarbonisation and what each role can do.', outcome: 'First cohort from November 2026, Downer Group' },
