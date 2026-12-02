@@ -308,8 +308,8 @@ export const NEEDLE = {
 export const OUTRO = {
   headline: 'Whew, what a year',
   sub: {
-    example: 'Now go and work out yours.',
-    own: 'Now go and do something about it.',
+    example: 'Yours takes about three minutes.',
+    own: 'Share your cards, or see what would bring it down.',
   },
   galleryLabel: 'Shareable cards',
   explore: 'See the detail',
