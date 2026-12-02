@@ -3,7 +3,7 @@ import { animate, motion } from 'framer-motion';
 import { canHover, prefersReducedMotion } from '../../utils/media';
 import CopyButton from '../../components/CopyButton';
 import Range from '../../components/Range';
-import CarbonField, { swarmKgPerDot } from './CarbonField';
+import CarbonField, { SwarmDots, particleCount, swarmKgPerDot } from './CarbonField';
 import { CountUp } from './CountUp';
 import { fmtT, fmtRatio } from '../data/copy';
 import { categoryShapes } from '../data/shapes';
@@ -235,12 +235,22 @@ export function Cover({ d, voice, onStart, reduced, gated, onSeeExample }) {
   return (
     <section className="st-moment st-cover" id="st-cover" data-tone="mix" aria-label="Opening">
       <div className="st-glow" aria-hidden="true"><i /><i /><i /></div>
+      {/* Without WebGL the still disc stands in, drawn at the same count, so
+          the legend below stays true. Under reduced motion there is neither
+          field nor legend: the cover keeps its words clear. */}
       <CarbonField
         mode="swarm"
         total={d.total}
         categories={d.ranked.map((c) => ({ id: c.id, hex: c.hex, share: c.t }))}
         alpha={0.5}
         className="st-field st-cover-field"
+        fallback={reduced ? null : (
+          <SwarmDots
+            categories={d.ranked.map((c) => ({ hex: c.hex, share: c.t }))}
+            count={particleCount(d.total, 'swarm', typeof window !== 'undefined' && window.innerWidth < 700)}
+            className="st-cover-static"
+          />
+        )}
       />
       <motion.div className="st-col" initial="hidden" animate="visible">
         <motion.p className="st-brand" variants={rise}>{fill(COVER.brand, { fy: d.fy })}</motion.p>

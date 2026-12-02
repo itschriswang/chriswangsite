@@ -388,8 +388,7 @@ function SwarmMeter({ answers: a, step }) {
     + (a.hotelNightsOther > 0 ? 1 : 0)
     + (a.parcelsMonth > 0 ? 1 : 0) + (a.intlOrdersMonth > 0 ? 1 : 0)
     + [a.clothingMonth, a.electronicsMonth, a.entertainmentMonth, a.healthMonth, a.otherGoodsMonth]
-      .filter((v) => v > 0).length
-    + (a.homeNewBuild && a.homeAreaM2 > 0 ? 2 : 0);
+      .filter((v) => v > 0).length;
   const n = Math.min(64, 6 + signals * 2);
   const prevSignals = useRef(signals);
   useEffect(() => {
@@ -1003,23 +1002,6 @@ export default function Onboarding({ onDone, onBuilt, onCancel }) {
         note={ONBOARD.advanced.healthNote} onChange={(v) => set('healthMonth', v)} />
       <SliderField icon="globe" label={ONBOARD.advanced.other} value={a.otherGoodsMonth} min={0} max={1500} step={10} unit="$ / mo"
         note={ONBOARD.advanced.otherNote} onChange={(v) => set('otherGoodsMonth', v)} />
-      <Chips
-        icon="house"
-        label={ONBOARD.advanced.homeQuestion}
-        options={[
-          { value: false, label: ONBOARD.advanced.homeNo, note: ONBOARD.advanced.homeNoNote },
-          { value: true, label: ONBOARD.advanced.homeYes },
-        ]}
-        value={a.homeNewBuild} onChange={(v) => set('homeNewBuild', v)}
-        note={ONBOARD.advanced.homeNote}
-      />
-      {a.homeNewBuild && (
-        <SliderField
-          icon="building"
-          label={fill(ONBOARD.advanced.homeArea, { type: a.dwelling === 'apartment' ? 'apartment' : 'home' })}
-          value={a.homeAreaM2} min={0} max={500} step={5} unit="m²"
-          note={ONBOARD.advanced.homeAreaNote} onChange={(v) => set('homeAreaM2', v)} />
-      )}
       <details className="ob-disclose">
         <summary>{ONBOARD.advanced.sourceSummary}</summary>
         <p>{ONBOARD.advanced.sourceBody}</p>

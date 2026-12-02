@@ -164,7 +164,6 @@ test('every category prices missing or malformed activity to zero, never NaN', (
     ['other', (v) => ({ fuel: 'lpg', amount: v })],
     ['goods', (v) => ({ kind: 'clothing', spendAud: v })],
     ['hotel', (v) => ({ nights: v })],
-    ['dwelling', (v) => ({ dwelling: 'house', areaM2: v })],
   ];
 
   for (const [category, metaOf] of cases) {
@@ -182,7 +181,7 @@ test('every category prices missing or malformed activity to zero, never NaN', (
 });
 
 test('an entry with no meta at all still prices to a complete, finite entry', () => {
-  for (const category of ['electricity', 'gas', 'road', 'flight', 'freight', 'diet', 'other', 'goods', 'hotel', 'dwelling']) {
+  for (const category of ['electricity', 'gas', 'road', 'flight', 'freight', 'diet', 'other', 'goods', 'hotel']) {
     const entry = priceEntry({ category, date: '2026-01-15' }, settings());
     assert.equal(entry.tco2e, 0, `${category} with no meta`);
     assert.ok(typeof entry.unit === 'string', `${category} still reports a unit`);
@@ -199,7 +198,6 @@ test('unknown sub-types fall back rather than throwing or pricing to NaN', () =>
     { category: 'other', meta: { fuel: 'plutonium', amount: 10 } },
     { category: 'freight', meta: { mode: 'teleport', tonneKm: 100 } },
     { category: 'hotel', meta: { nights: 3, country: 'ZZ' } },
-    { category: 'dwelling', meta: { dwelling: 'yurt', areaM2: 80 } },
   ];
   for (const c of cases) {
     const entry = priceEntry({ ...c, date: '2026-01-15' }, settings());

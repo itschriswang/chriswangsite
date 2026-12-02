@@ -10,7 +10,7 @@ import {
   ROAD_FUELS, ROAD_FUELS_INTL, ROAD_MODES, ROAD_SOURCE, ROAD_SOURCE_US, ROAD_SOURCE_NZ,
   FLIGHT_FACTORS, FLIGHT_SOURCE, FREIGHT_MODES, FREIGHT_SOURCE,
   DIET_TYPES, DIET_SOURCE, GOODS, GOODS_SOURCE, CLOTHING_ITEMS, CLOTHING_ITEMS_SOURCE,
-  HOTEL, HOTEL_SOURCE, HOME, HOME_SOURCE, OTHER_FUELS, OTHER_SOURCE,
+  HOTEL, HOTEL_SOURCE, OTHER_FUELS, OTHER_SOURCE,
   QUALITY_TIERS, QUALITY_SOURCE, GRID_DECLINE, FACTOR_SET,
   regionsForCountry, electricityFor, electricitySourceFor, roadFuelFor,
 } from '../src/footprint/data/factors';
@@ -59,7 +59,7 @@ test('every source carries a name, a detail and a URL', () => {
     GAS_SOURCE, GAS_SOURCE_US, GAS_SOURCE_NZ,
     ROAD_SOURCE, ROAD_SOURCE_US, ROAD_SOURCE_NZ,
     FLIGHT_SOURCE, FREIGHT_SOURCE, DIET_SOURCE, GOODS_SOURCE,
-    CLOTHING_ITEMS_SOURCE, HOTEL_SOURCE, HOME_SOURCE, OTHER_SOURCE, QUALITY_SOURCE,
+    CLOTHING_ITEMS_SOURCE, HOTEL_SOURCE, OTHER_SOURCE, QUALITY_SOURCE,
   };
   for (const [name, src] of Object.entries(sources)) {
     assert.ok(src.name && src.name.length > 0, `${name} names its publisher`);
@@ -195,14 +195,12 @@ test('the remaining tables are positive and finite throughout', () => {
     goods: Object.values(GOODS).map((g) => g.usPerUsd),
     clothing: Object.values(CLOTHING_ITEMS).map((c) => c.perItem),
     hotels: Object.values(HOTEL.countries).map((h) => h.perNight),
-    homes: Object.values(HOME.types).map((t) => t.perM2),
     otherFuels: Object.values(OTHER_FUELS).map((f) => f.s1 + f.s3),
   };
   for (const [name, values] of Object.entries(tables)) {
     assert.ok(values.length > 0, `${name} is not empty`);
     for (const v of values) assert.ok(Number.isFinite(v) && v > 0, `${name} value ${v}`);
   }
-  assert.ok(HOME.amortiseYears > 0);
   assert.ok(HOTEL.default > 0, 'an unlisted country still prices');
 });
 

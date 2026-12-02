@@ -248,6 +248,7 @@ html.st-snap { scroll-snap-type: y proximity; }
 .st-field { position: absolute; inset: 0; z-index: 0; pointer-events: auto; }
 .st-field canvas { display: block; width: 100%; height: 100%; }
 .st-cover-field { opacity: 0.85; }
+.st-cover-static { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* A soft scrim so the words never fight the particle field behind them. */
 .st-cover .st-col::before {
   content: ''; position: absolute; inset: -18% -14%; z-index: -1; pointer-events: none;

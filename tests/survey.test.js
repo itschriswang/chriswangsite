@@ -169,3 +169,8 @@ test('the worked example is the survey\'s own output for my answers', () => {
   const homes = seed.entries.filter((e) => e.category === 'electricity').map((e) => e.meta.state);
   assert.deepEqual(homes, ['NSW', 'VIC']);
 });
+
+test('the retired new-build home line is never produced, even from an old answer set', () => {
+  const profile = buildProfileFromOnboarding({ ...DEFAULTS, homeNewBuild: true, homeAreaM2: 200 }, { today: on(2026, 12, 1) });
+  assert.ok(!profile.entries.some((e) => e.category === 'dwelling'));
+});
