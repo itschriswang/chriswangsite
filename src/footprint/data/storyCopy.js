@@ -54,7 +54,7 @@ export const COVER = {
   // mine only if they ask for it.
   gate: {
     h1: 'Your year in carbon',
-    sub: 'A three-minute guided audit of your year, from flights to food, played back wrapped. Nothing you enter leaves your browser.',
+    sub: 'Answer a few questions about your flights, driving, power and food, and get your year back in tonnes, Wrapped style. About three minutes. Your answers stay in your browser.',
     start: 'Start your audit',
     example: 'Or see mine first',
   },
@@ -318,7 +318,7 @@ export const OUTRO = {
   // mine only if they ask for it.
   gate: {
     h1: 'Your year in carbon',
-    sub: 'A three-minute guided audit of your year, from flights to food, played back wrapped. Nothing you enter leaves your browser.',
+    sub: 'Answer a few questions about your flights, driving, power and food, and get your year back in tonnes, Wrapped style. About three minutes. Your answers stay in your browser.',
     start: 'Start your audit',
     example: 'Or see mine first',
   },
@@ -372,7 +372,7 @@ export const SHARE_ST = {
     note: '1200 × 900 · LinkedIn and X',
     // Under the headline: what the tool is, and where to find it, in the
     // sharer's voice like the headline.
-    line: 'A three-minute guided audit of my carbon emissions, from flights to food.',
+    line: 'A three-minute audit of my flights, driving, power and food.',
     cta: 'I worked out mine at',
     tag: '{fy} Carbon Wrapped',
     pickLabelHead: 'Headline',
@@ -525,7 +525,7 @@ export const DASH_EXTRA = {
     note: 'Priced on the same boundary and factors. Diamonds mark the overlaid year.',
     overlaid: 'Overlaid: {label}, {t} t total.',
   },
-  replayChip: 'Replay the reveal',
+  replayChip: 'Watch the reveal again',
   characterLabel: 'Result',
 };
 

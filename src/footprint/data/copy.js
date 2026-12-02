@@ -7,21 +7,22 @@ export const META = {
 };
 
 export const INTRO = {
-  h1a: 'Calculate your year of',
-  h1b: 'carbon emissions',
+  h1a: 'Your year in',
+  h1b: 'carbon',
+  h1Accent: 0,
   paras: [
-    'I measure carbon for a living, so I ran the same maths on my own year. You can see where my 2026 went, then work out your own. No account, and nothing you enter is sent anywhere.',
+    'Answer a few questions about your flights, driving, power bills and food. Each answer is priced with a published emission factor, and the year adds up in tonnes, month by month. It takes about three minutes, and your answers stay in this browser.',
   ],
   // The reassurance chips said what the paragraph above now says in a sentence.
   chips: [],
-  ctaStart: 'Calculate your own',
-  ctaExample: 'See my worked example',
-  disc: '2026 example · built from the same survey you can take · December is forecast',
+  ctaStart: 'Start your audit',
+  ctaExample: 'See my year',
+  disc: 'My example is calendar 2026, with December estimated.',
 };
 
 export const MODE = {
-  example: 'You are viewing my worked example: my 2026, including a December estimate. Nothing you calculate is sent anywhere.',
-  mine: 'You are viewing your own year. Nothing is sent anywhere. Export a backup to keep a copy.',
+  example: 'You are looking at my 2026, with December estimated.',
+  mine: 'This is your year. It is saved in this browser; export a backup to keep a copy.',
   archived: 'You are viewing a closed year, kept exactly as it ended.',
   switchToMine: 'My year',
   switchToExample: 'The worked example',

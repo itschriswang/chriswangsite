@@ -474,7 +474,7 @@ export default function FootprintApp() {
             <div className="canvas fp-intro-grid">
               <div className="fp-intro-copy">
                 <h1 className="fp-h1 display">
-                  <SplitText text={INTRO.h1a} /> <SplitText text={INTRO.h1b} accentIndex={1} />
+                  <SplitText text={INTRO.h1a} /> <SplitText text={INTRO.h1b} accentIndex={INTRO.h1Accent} />
                 </h1>
                 {INTRO.paras.map((p, i) => <p className="fp-intro-p" key={i}>{p}</p>)}
                 {INTRO.chips.length > 0 && (
@@ -483,9 +483,9 @@ export default function FootprintApp() {
                   </div>
                 )}
                 <div className="fp-ctas">
-                  <button type="button" className="btn btn-primary fp-btn" onClick={onStart}>{INTRO.ctaStart} →</button>
+                  <button type="button" className="btn btn-primary fp-btn" onClick={onStart}>{INTRO.ctaStart}</button>
                   <a className="btn btn-secondary" href="#fp-dash">{INTRO.ctaExample}</a>
-                  <button type="button" className="fp-replay" onClick={onReplay}>▶ {DASH_EXTRA.replayChip}</button>
+                  <button type="button" className="fp-replay" onClick={onReplay}>{DASH_EXTRA.replayChip}</button>
                 </div>
                 <span className="fp-disc">{INTRO.disc}</span>
               </div>
