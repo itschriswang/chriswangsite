@@ -8,8 +8,8 @@
 //
 // Fonts are fetched once from Google Fonts (via curl, which honours the proxy)
 // and cached, base64-embedded, in scripts/og/fonts.css. Delete that file to
-// refresh. The headline face, CW Chisel (my own lettering), is read from
-// src/assets/fonts/ on every run. Requires network on first run and a
+// refresh. The wordmark face, CW Chisel (my own lettering, fitted to my name
+// alone), is read from src/assets/fonts/ on every run. Requires network on first run and a
 // Chromium/Chrome binary.
 
 import fs from 'node:fs';
@@ -35,7 +35,7 @@ function curl(url) {
 function ensureFonts() {
   if (fs.existsSync(FONTS)) return fs.readFileSync(FONTS, 'utf8');
   console.log('· fetching fonts (first run)…');
-  const css = curl('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=block').toString();
+  const css = curl('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=block').toString();
   const re = /\/\*\s*([\w-]+)\s*\*\/\s*@font-face\s*{([^}]*)}/g;
   const faces = [];
   let m;
@@ -100,7 +100,7 @@ function cdp(wsUrl) {
 // ---- render ----------------------------------------------------------------
 async function main() {
   // My own lettering for the headline, the same file the site serves.
-  const hand = fs.readFileSync(path.join(ROOT, 'src', 'assets', 'fonts', 'CWChisel-Regular.woff2')).toString('base64');
+  const hand = fs.readFileSync(path.join(ROOT, 'src', 'assets', 'fonts', 'CWChisel-Wordmark.woff2')).toString('base64');
   const fontsCss = ensureFonts() +
     `\n@font-face{font-family:'CW Chisel';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,${hand}) format('woff2');}`;
   const { CARDS } = await import(path.join(HERE, 'cards.mjs') + `?t=${fs.statSync(path.join(HERE, 'cards.mjs')).mtimeMs}`);

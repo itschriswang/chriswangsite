@@ -115,31 +115,35 @@
     g.addColorStop(1, 'rgba(99,91,255,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
-    // Every card carries three things and nothing else: a headline in my own
-    // lettering, a chip row, and the carbon mesh on the right. A page card's
-    // headline is two lines, the second in lime naming the page; the profile
-    // card (Home and Work) sets my name, with my role under it in the
-    // display face, as the home hero does.
+    // Every card carries three things and nothing else: a headline, a chip
+    // row, and the carbon mesh on the right. A page card's headline is two
+    // lines of Plex Sans bold, the second in lime naming the page, as the
+    // site's titles are set. The profile card (Home and Work) sets my name in
+    // my own lettering, the one place it appears, with my role under it, as
+    // the home hero does.
     const profile = card.kind === 'profile';
-    const hSize = profile ? 112 : 96;
-    ctx.font = `400 ${hSize}px ${HAND}`;
+    const hSize = profile ? 112 : 88;
+    const headFont = profile ? `400 ${hSize}px ${HAND}` : `700 ${hSize}px ${SANS}`;
+    const headTrack = profile ? '0px' : `${(-0.018 * hSize).toFixed(1)}px`;
+    ctx.font = headFont; ctx.letterSpacing = headTrack;
     const lines = profile ? [card.name] : card.headline;
     let textW = Math.max(...lines.map((t) => ctx.measureText(t).width));
     if (profile) {
       ctx.font = `600 40px ${SANS}`;
       textW = Math.max(textW, ctx.measureText(card.role).width);
     }
+    ctx.letterSpacing = '0px';
     textW = Math.max(textW, chipsWidth(ctx, card.chips));
     // The mesh keeps to the right of the widest line of text, top to bottom.
     drawMesh(ctx, card.meshSeed, card.excludeX == null ? Math.min(900, 74 + textW + 50) : card.excludeX, H);
-    ctx.font = `400 ${hSize}px ${HAND}`;
+    ctx.font = headFont; ctx.letterSpacing = headTrack;
 
     ctx.textBaseline = 'alphabetic';
     ctx.textAlign = 'left';
     if (profile) {
       ctx.fillStyle = INK;
       ctx.fillText(card.name, 66, 268);
-      ctx.font = `600 40px ${SANS}`;
+      ctx.font = `600 40px ${SANS}`; ctx.letterSpacing = '0px';
       ctx.fillStyle = DIM;
       ctx.fillText(card.role, 72, 338);
       drawChips(ctx, card.chips, 74, 432);
@@ -147,7 +151,8 @@
       ctx.fillStyle = INK;
       ctx.fillText(card.headline[0], 68, 250);
       ctx.fillStyle = LIME;
-      ctx.fillText(card.headline[1], 68, 350);
+      ctx.fillText(card.headline[1], 68, 345);
+      ctx.letterSpacing = '0px';
       drawChips(ctx, card.chips, 74, 452);
     }
     window.__done = true;
@@ -155,6 +160,6 @@
 
   // A face only used on a canvas is never requested by the page, so load each
   // one by name before drawing rather than trusting document.fonts.ready.
-  Promise.all(['400 96px "CW Chisel"', '600 40px "IBM Plex Sans"', '600 22px "IBM Plex Sans"'].map((f) => document.fonts.load(f)))
+  Promise.all(['400 112px "CW Chisel"', '700 88px "IBM Plex Sans"', '600 40px "IBM Plex Sans"', '600 22px "IBM Plex Sans"'].map((f) => document.fonts.load(f)))
     .then(draw).catch(draw);
 })();
