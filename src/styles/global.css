@@ -1010,6 +1010,7 @@ section { position:relative; }
    Shared by the home + work-samples pages (see SiteFooter.jsx).
    ============================================================================ */
 .site-footer{ background:var(--bg); padding:0 var(--gut) clamp(1.5rem,4vw,3rem); }
+.site-footer.on-night{ background:var(--night); }
 .footer-card{
   position:relative; background:linear-gradient(150deg,var(--lime-bright) 0%,var(--lime) 42%,var(--sage) 100%);
   --pad-x:clamp(1.5rem,4vw,3rem);
