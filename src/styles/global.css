@@ -1,0 +1,1460 @@
+/* ============================================================================
+   DESIGN TOKENS — accents and fonts carried over from the original site.
+   NEUTRALS are intentionally brand-tinted: instead of stock cool-blue slate,
+   they lean a hair toward the matcha brand hue (OKLCH hue ~118) at very low
+   chroma. Lightness is held to the original values so WCAG contrast is
+   preserved; the tint reads as cohesion, not as colour. Do NOT "restore" the
+   old cool-blue hex values — the green lean is deliberate.
+   ============================================================================ */
+/* The faces themselves, self-hosted (see fonts.css for why). An @import has to
+   come before every other rule, so it sits here rather than beside --sans. */
+@import './fonts.css';
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* color-scheme is declared even though the site is light-only: without it a
+   visitor whose OS is in dark mode gets browser-painted UI (scrollbars, native
+   <select> popups and their <option> rows, date pickers, autofill chrome) drawn
+   from the dark palette on top of our light surfaces. Windows/Chromium is the
+   worst of it — dark <option> text on a light select. Saying "light" once here
+   settles every native control on every page. */
+html { scroll-behavior: smooth; overflow-x: clip; color-scheme: light; }
+
+:root {
+  /* Accent fills. Matcha and lime are the brand; indigo, berry and amber are
+     their companions for series, steps and status, picked against the lime
+     (OKLCH hue 120) on a scheme rather than by eye (November 2026):
+       indigo  hue 280, the lime's split-complement (cool, opposite side);
+       berry   hue 355, a raspberry on the lime's triad (warm contrast);
+       amber   hue 82,  a gold one step from the lime (analogous neighbour);
+       comms   hue 315, near the lime's complement, quieter.
+     Their chroma is held near the lime's (0.16 to 0.19), so none of them
+     shouts over it; the old electric indigo, coral berry and orange amber sat
+     at 0.23, 104 degrees and 57 degrees off the lime, which is why they
+     clashed. They are fills first; text on a light surface takes the darker
+     -ink twins below. */
+  --matcha:#B5C42B;
+  --indigo:#6F6CEA;
+  --berry:#E85398;
+  --amber:#F2B52E;
+  /* Chartreuse family — big colour fills and soft card washes. Pulled a notch
+     off electric-lime toward the matcha/chartreuse the brand already uses, so
+     the palette reads as our own, not a borrowed one. The matcha above stays
+     the fine accent (hairlines, dots, small type); the chartreuse below carries
+     the large surfaces. Forest is the dark companion: it sits on chartreuse and
+     chartreuse type sits on it. Sage is the desaturated green-grey second tone
+     that keeps the big surfaces from reading as one flat wall of lime.
+     ONE HUE AXIS. Every green here, from forest through the inks and matcha
+     to lime, sits at OKLCH hue 115-120 so the dark and the bright greens read
+     as one family at different lightness. Forest and the sages used to sit at
+     130-154, a cooler, bluer green, which is why forest and lime looked like
+     two palettes side by side. Retuned November 2026 by hue alone: lightness
+     and chroma held, so every contrast pair holds (lime on forest 10.9:1 to
+     11.0:1). A new green goes on this axis; written as rgba() it uses the
+     same values (forest is 39,46,9; sage is 216,221,202). */
+  --lime:#C1E043;
+  --lime-bright:#D0F055;
+  --lime-soft:#E9F2C2;
+  --lime-wash:#F1F7D8;
+  --sage:#D8DDCA;
+  --sage-2:#C9CEBC;
+  --sage-soft:#E7EBDE;
+  --forest:#272E09;
+  --forest-2:#3A4412;
+  --forest-ink:#5E6B1E;
+  /* Night: the one dark ground, shared by the home hero, the tools band and the
+     work page's intro, so the site has one dark used on purpose rather than
+     two that look like an accident. Near-black with the faintest green lean. */
+  --night:#12120E;
+  /* Green-as-text roles, kept separate from the surface greens above:
+     --matcha is a FILL only (glyph accents on dark, aurora, icon dots,
+     hover backgrounds) — it fails contrast as text on any light surface.
+     --accent-ink is the one green permitted as text on light (eyebrows,
+     numerals, lever labels): darker than the old ad-hoc #75821D. Retuned
+     September 2026 from #6A7614 (4.52:1 on lime-wash, 4.26:1 on lime-soft)
+     to clear 4.5:1 on every light green surface: 5.4 white, 4.9 lime-wash,
+     4.6 lime-soft. --amber-ink, --indigo-ink and --berry-ink are the darkened
+     text twins of the three companions, each 4.6:1 or better on white, the lime
+     wash and the lime soft (amber 5.4, indigo 7.0, berry 6.4 on white). */
+  --accent-ink:#647012;
+  --amber-ink:#916007;
+  --indigo-ink:#4F48BF;
+  /* --berry is a fill too, and fails contrast as small text on both white and
+     the lime wash (about 3.1:1 there). --berry-ink is its darkened text
+     companion, used for a figure that has moved the wrong way. */
+  --berry-ink:#B0236B;
+  /* Warm neutral band — same lightness as a stock cool grey, but tinted to
+     the brand hue so a "grey" section doesn't look like it escaped the
+     palette. */
+  --band:oklch(0.966 0.008 118);
+  /* Soft-geometry radius scale. */
+  --r-2xl:14px;
+  --r-xl:12px;
+  --r-lg:10px;
+  --r-md:8px;
+  --r-sm:6px;
+  --r-pill:8px;
+  /* Soft, layered elevation — cards lift off the page rather than sit in a box. */
+  /* No drop shadows: floating cards read as a template. Kept as tokens so
+     anything that names them resolves to nothing. */
+  --shadow-soft:none;
+  --shadow-card:none;
+  /* Brand-tinted neutrals — matcha hue (~118) at low chroma, lightness held
+     from the original slate values (was #0F172A / F8FAFC / 64748B / 94A3B8 /
+     CBD5E1 / E2E8F0) so contrast is unchanged. The exception is --mid:
+     at the original 0.553 it sat just under 4.5:1 on every tinted band
+     (4.3 on --band and lime-wash) while carrying small label text, so it is
+     taken to 0.50: 6.0 white, 5.4 band and lime-wash, 5.1 lime-soft.
+     --ink-2 is the warm replacement for the old secondary body grey
+     #475569, same lightness, matcha hue. */
+  --slate:oklch(0.207 0.022 118);
+  --bg:oklch(0.984 0.006 118);
+  --white:#FFFFFF;
+  --mid:oklch(0.50 0.022 118);
+  --ink-2:oklch(0.446 0.022 118);
+  --subtle:oklch(0.682 0.018 118);
+  --rule-dk:oklch(0.853 0.013 118);
+  --rule-lt:oklch(0.917 0.008 118);
+  /* matcha at 10% alpha — accent wash for hover backgrounds (not red) */
+  --red-bg:rgba(181,196,43,0.10);
+  --step-raw:var(--indigo);
+  --step-calc:var(--matcha);
+  --step-report:var(--amber);
+  --step-strategy:var(--berry);
+  --step-comms:#8D5FA1;
+  /* Light twins for a filled control that carries dark text (the selected lever
+     buttons): the same hue, lifted until dark type clears 4.5:1 on it. Indigo
+     at its fill lightness reaches only 4.2 with either dark or white text. */
+  --indigo-light:#8184F1;
+  --comms-light:#A77FBD;
+  /* Each web font is followed by its metric-matched Arial fallback (fonts.css),
+     then the platform's own face. The mono stack falls back to the system
+     monospace rather than Courier New, whose thin typewriter strokes made
+     every label look broken when the web font was missing. */
+  /* Body face: IBM Plex Sans, for running text, labels and controls alike.
+     Headings stay in Space Grotesk, figures in the mono. */
+  --sans:'IBM Plex Sans','IBM Plex Sans Fallback',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+  --disp:'Space Grotesk','Space Grotesk Fallback',system-ui,sans-serif;
+  --ease:cubic-bezier(0.25,1,0.5,1);
+  /* Employer brand colours — timeline rail + nodes match each logo */
+  --downer:#8DC63F;
+  --wsp:#F9423A;
+  --defence:#1B1B1B;
+  --unsw:#E5B80B;
+  /* Editorial structure */
+  --gut:6vw;
+  /* The sticky nav's own height: 52px of .nav-inner plus its 1px bottom rule.
+     Everything that has to clear the bar — anchor landings, focus scrolling —
+     measures from this one number rather than re-guessing it.
+     useStickyNavHeight (Chrome.jsx) overwrites this with the bar's real height
+     on mount and on resize, because it is not 53px everywhere: the open
+     mobile menu is taller, and a longer label or another link would wrap the
+     row (the old eight links did, between about 680px and 750px). The six
+     links today hold one row from 681px up. The value here is the
+     pre-measurement fallback. */
+  --nav-h:53px;
+  /* Z-index scale */
+  --z-progress:45;
+  --z-nav:40;
+  --z-tooltip:60;
+}
+
+body {
+  font-family:var(--sans); font-weight:300; font-size:0.92rem;
+  color:var(--slate); background:var(--bg); line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+
+a { color:inherit; }
+img { max-width:100%; }
+/* Headings balance their lines so a short last word never sits alone, and
+   body paragraphs avoid a one-word final line. */
+h1, h2, h3, h4 { text-wrap:balance; }
+p { text-wrap:pretty; }
+
+/* ----------------------------------------------------------------------------
+   TOUCH BEHAVIOUR — every control on every page.
+   `touch-action:manipulation` drops the ~300ms double-tap-to-zoom wait a mobile
+   browser otherwise holds before firing a tap, without disabling pinch zoom
+   (which stays available everywhere; the viewport meta never sets
+   maximum-scale). The tap highlight is the brand's matcha at low alpha rather
+   than the platform default blue-grey slab, which reads as a foreign colour on
+   a lime-and-forest page.
+   ---------------------------------------------------------------------------- */
+a, button, summary, label, select, [role="button"], [role="tab"], [role="radio"], [role="option"]{
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:rgba(181,196,43,0.24);
+}
+
+/* ----------------------------------------------------------------------------
+   STICKY-NAV HEADROOM
+   .nav is sticky at top:0 on every page, so anything the browser scrolls to the
+   top of the viewport lands underneath it. This is the ONE place that headroom
+   is expressed. Four routes all rely on it and now agree: a nav click (which
+   calls scrollIntoView rather than doing its own offset maths, see Nav.onClick
+   in Chrome.jsx), a hash typed or shared directly (itschriswang.com/#tools), the
+   cross-page anchors in every sub-page's nav and footer (/work/ links back to
+   ../#scenario, resolved by useHashLanding), and the browser scrolling a focused
+   element into view when tabbing upward. --nav-h is measured live, so this holds
+   at the widths where the bar wraps to two rows as well.
+   The story's moments are excluded: they are full-viewport scroll-snap panes
+   with their own headroom, and they run without the site nav.
+   ---------------------------------------------------------------------------- */
+section[id]:not(.st-moment), [id]:target:not(.st-moment){
+  scroll-margin-top:calc(var(--nav-h) + 0.75rem);
+}
+a[href], button, input, select, textarea, summary, [tabindex]{
+  scroll-margin-top:calc(var(--nav-h) + 0.75rem);
+  scroll-margin-bottom:1.5rem;
+}
+
+/* ----------------------------------------------------------------------------
+   MOBILE FORM CONTROLS
+   iOS Safari zooms the page in on focus whenever a text control's font-size is
+   under 16px, and it does not zoom back out. The site's controls are typed
+   small on purpose (10-14px mono and sans, to sit beside their labels), so each
+   one that is under the threshold is raised to exactly 16px on touch and narrow
+   viewports. The rules live beside the controls they correct, in each page's own
+   stylesheet, searchable by this comment's heading. The alternative fix —
+   maximum-scale=1 on the viewport meta — is not used: it would take pinch zoom
+   away from everyone to save a handful of controls.
+   ---------------------------------------------------------------------------- */
+
+/* External-link marker — any link opening in a new tab gets this arrow from
+   CSS, so link labels don't hand-type "↗" per instance. .footer-cta-btn and
+   .ow-diglink carry their own arrow already positioned mid-content and opt
+   out below. */
+a[target="_blank"]::after{
+  content:'↗'; display:inline-block; margin-left:0.22em;
+  font-size:0.85em; line-height:1; vertical-align:-0.05em;
+}
+
+/* Visually hidden but available to assistive tech. */
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+
+/* Skip link — off-screen until focused, then pinned top-left. */
+.skip-link{
+  position:fixed; top:0; left:0; z-index:calc(var(--z-nav) + 10);
+  transform:translateY(-120%); transition:transform 0.2s var(--ease);
+  background:var(--slate); color:var(--bg); font-family:var(--sans);
+  font-size:11px; letter-spacing:0;
+  text-decoration:none; padding:0.7rem 1.1rem; border-bottom-right-radius:3px;
+}
+.skip-link:focus{ transform:translateY(0); outline:2px solid var(--matcha); outline-offset:2px; }
+
+/* Consistent brand focus ring for keyboard users across all interactive
+   elements that don't set their own. */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible{
+  /* Two-layer ring: the dark inner ring carries 3:1 on light surfaces, the
+     matcha outline carries it on dark ones. */
+  outline:2px solid var(--matcha); outline-offset:2px; border-radius:1px;
+  box-shadow:0 0 0 2px rgba(31,42,30,0.85);
+}
+
+/* Helpers for components that previously used inline styles */
+.bio-matrix{ row-gap:0; }
+
+/* ============================================================================
+   EDITORIAL CANVAS — raw viewport grid + asymmetric 12-col matrix
+   ============================================================================ */
+.canvas { width:100%; padding-left:var(--gut); padding-right:var(--gut); }
+
+.matrix {
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  column-gap:clamp(0.5rem,1.4vw,1.4rem);
+}
+/* Mobile: never a flat single column — a strict 4-col grid with offsets. */
+@media (max-width:680px){
+  .matrix { grid-template-columns:repeat(4,1fr); column-gap:0.6rem; }
+}
+
+/* Hand-drawn icon language, shared by every page: round line art with a
+   single matcha accent shape (see src/components/Icons.jsx). */
+.fpi{ display:inline-block; vertical-align:middle; flex-shrink:0; }
+.fpi-fill{ fill:var(--matcha); }
+/* An icon tucked inside a sec-tag sits on the text baseline politely. */
+.sec-tag .fpi{ margin-right:0.15rem; }
+/* An icon leading a label or heading. */
+.fpi-lead{ margin-right:0.45rem; }
+
+/* Oversized section index marks + micro labels */
+.sec-tag {
+  font-family:var(--sans); font-size:0.8125rem; letter-spacing:0;
+  color:var(--mid); font-weight:500;
+  display:inline-flex; align-items:center; gap:0.6rem;
+}
+.sec-tag::before { content:attr(data-idx); color:var(--matcha); }
+.sec-rule { height:1px; background:var(--rule-dk); flex:1; }
+
+.display {
+  font-family:var(--disp); font-weight:700;
+  line-height:0.85; letter-spacing:-0.04em; color:var(--slate);
+}
+/* One headline size for every numbered section on the home page (My practice,
+   Decarb model, Tools, Experience), so no section reads louder or quieter than
+   its neighbours. They used to run at three different sizes, and the decarb
+   model had none. .tools-headline keeps the same clamp for /lab/'s h1. */
+.sec-title{ font-size:clamp(2.2rem,6.4vw,4.6rem); letter-spacing:-0.04em; }
+.sec-tag + .sec-title{ margin-top:1.2rem; }
+.kicker {
+  font-family:var(--sans); font-size:0.8125rem; letter-spacing:0;
+  color:var(--mid); font-weight:500;
+}
+
+section { position:relative; }
+
+/* ============================================================================
+   FILM GRAIN + SCROLL PROGRESS
+   ============================================================================ */
+
+/* ============================================================================
+   NAV
+   ============================================================================ */
+.nav{ position:sticky; top:0; z-index:var(--z-nav); background:rgba(249,250,246,0.82); backdrop-filter:blur(10px); border-bottom:1px solid var(--rule-dk); }
+.nav-inner{ display:flex; justify-content:space-between; align-items:center; min-height:52px; gap:0.5rem; padding-top:0.3rem; padding-bottom:0.3rem; flex-wrap:wrap; }
+.nav-logo{ font-family:var(--mono); font-size:1rem; font-weight:500; color:var(--accent-ink); text-decoration:none; letter-spacing:-0.02em; flex-shrink:0; transition:opacity 0.25s; order:1; display:inline-flex; align-items:center; padding:2px; margin:-2px; }
+.nav-logo:hover{ opacity:0.55; }
+.nav-wordmark{ font-family:var(--disp); font-weight:700; font-size:1.05rem; letter-spacing:-0.02em; color:var(--slate); white-space:nowrap; }
+/* The site mark ("The Segmented Split"): a square ring cut into two hemispheres.
+   Sized in em so it tracks each host link's font-size; colour via currentColor. */
+.nav-logo svg, .footer-mark svg, .fp-footer-home svg, .st-home svg{ width:1.3em; height:1.3em; display:block; }
+.nav-links{ display:flex; flex-wrap:wrap; justify-content:flex-end; gap:0.1rem 0.2rem; order:2; }
+.nav-links a{ position:relative; font-family:var(--sans); font-size:0.8125rem; line-height:1.55; letter-spacing:0; color:var(--mid); text-decoration:none; padding:0.45rem 0.7rem; transition:color 0.18s var(--ease); white-space:nowrap; }
+.nav-links a:hover, .nav-links a.active{ color:var(--accent-ink); }
+/* Editorial underline: wipes in from the left on hover, holds on the active link. */
+.nav-links a::after{ content:''; position:absolute; left:0.7rem; right:0.7rem; bottom:0.2rem; height:1px; background:var(--matcha); transform:scaleX(0); transform-origin:left; transition:transform 0.3s var(--ease); }
+.nav-links a:hover::after, .nav-links a.active::after{ transform:scaleX(1); }
+/* The page links (Work samples, Life Footprint) leave the page, the anchors
+   before them do not, so a hairline sits between the two groups. It marks the
+   first page link only, whatever the count on either side. */
+.nav-links a:not(.nav-page) + a.nav-page{ margin-left:0.9rem; }
+.nav-links a:not(.nav-page) + a.nav-page::before{ content:''; position:absolute; left:-0.5rem; top:50%; width:1px; height:0.95rem; transform:translateY(-50%); background:var(--rule-dk); }
+
+/* The six links fit one row at full spacing from about 840px. Between the
+   hamburger breakpoint and there, the padding, tracking, link gap and group
+   divider all tighten so the bar holds one row rather than dropping to two.
+   Measured with the self-hosted faces: one row at every width from 681px. */
+@media(min-width:681px) and (max-width:860px){
+  .nav-links{ column-gap:0.1rem; }
+  .nav-links a{ padding-left:0.3rem; padding-right:0.3rem; letter-spacing:0.03em; }
+  .nav-links a::after{ left:0.3rem; right:0.3rem; }
+  .nav-links a:not(.nav-page) + a.nav-page{ margin-left:0.5rem; }
+  .nav-links a:not(.nav-page) + a.nav-page::before{ left:-0.3rem; }
+}
+
+/* Hamburger — hidden on desktop */
+.nav-hamburger{ display:none; flex-direction:column; justify-content:center; align-items:center; gap:5px; background:none; border:none; cursor:pointer; padding:0.45rem; min-width:44px; min-height:44px; margin-right:-0.6rem; flex-shrink:0; order:3; }
+.nav-hamburger span{ display:block; width:20px; height:2px; background:var(--slate); border-radius:1px; transition:transform 0.25s var(--ease),opacity 0.2s; transform-origin:center; }
+.nav-hamburger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2){ opacity:0; }
+.nav-hamburger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+@media(max-width:680px){
+  .nav-hamburger{ display:flex; margin-left:auto; }
+  .nav-links{ display:none; flex-direction:column; width:100%; order:4; border-top:1px solid var(--rule-lt); padding:0.4rem 0; gap:0; }
+  .nav-links.open{ display:flex; animation:navMenuIn 180ms var(--ease); }
+  .nav-links a{ padding:0.75rem 0; border-bottom:1px solid var(--rule-lt); letter-spacing:0.15em; justify-content:flex-start; }
+  .nav-links a:last-child{ border-bottom:none; }
+  /* Stacked, the two groups part with a gap and a full-strength rule instead. */
+  .nav-links a:not(.nav-page) + a.nav-page{ margin-left:0; margin-top:0.6rem; border-top:1px solid var(--rule-dk); }
+  .nav-links a:not(.nav-page):has(+ a.nav-page){ border-bottom:none; }
+  .nav-links a:not(.nav-page) + a.nav-page::before{ display:none; }
+  /* The wipe underline is a desktop affordance; mobile uses the row dividers. */
+  .nav-links a::after{ display:none; }
+}
+
+/* ============================================================================
+   HERO / ABOUT
+   ============================================================================ */
+/* The hero is the one dark band at the top of the home page: near-black with a
+   single soft plum glow, white type and one accent (lime), the restraint the
+   BodyTea hub proved.
+   Tokens are local so nothing else on the page picks them up. */
+#about{ --hero-ink:var(--night); --hero-line:rgba(255,255,255,0.14);
+  background:
+    radial-gradient(55% 70% at 0% 0%, rgba(232,83,152,0.16), transparent 65%),
+    var(--hero-ink);
+  color:#fff; border-bottom:1px solid var(--hero-line); padding:0 0 clamp(3rem,7vw,6rem); overflow:hidden; }
+.bloom-wrap{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+.bloom{ position:absolute; border-radius:50%; filter:blur(90px); mix-blend-mode:multiply; }
+.bloom-a{ width:560px; height:380px; background:radial-gradient(ellipse,rgba(181,196,43,0.10) 0%,transparent 70%); top:-60px; left:-80px; animation:bloomA 26s ease-in-out infinite; }
+.bloom-b{ width:440px; height:340px; background:radial-gradient(ellipse,rgba(242,181,46,0.08) 0%,transparent 70%); top:30px; right:-60px; animation:bloomB 32s ease-in-out infinite; }
+.bloom-c{ width:340px; height:240px; background:radial-gradient(ellipse,rgba(111,108,234,0.08) 0%,transparent 70%); bottom:0; left:40%; animation:bloomC 38s ease-in-out infinite; }
+@keyframes bloomA{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,18px)}}
+@keyframes bloomB{0%,100%{transform:translate(0,0)}50%{transform:translate(-24px,14px)}}
+@keyframes bloomC{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-16px)}}
+#contour-field{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; opacity:0.55; }
+#aurora-field{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; mix-blend-mode:multiply; }
+#aurora-field canvas{ display:block; width:100%; height:100%; }
+/* Tree-ring cross-section under the stat tiles, pushed into the band's
+   bottom-right corner so the hero's own edges crop it. It is drawn inside
+   .instr-stack and anchored to the tiles' right edge, with its centre a little
+   below them, so the tiles sit on its upper-left and the pith stays in view.
+   Decoration only; the rings grow outward once on load (skipped under reduced
+   motion, where Hero omits the .tr-grow class). */
+#about{ --ring:min(44vw,640px); --ring-in:4rem; --ring-drop:10rem; }
+#about #contour-field{ opacity:0.35; }
+.instr-stack{ position:relative; }
+.tree-rings{ position:absolute; z-index:0; pointer-events:none; width:var(--ring); aspect-ratio:1; right:calc(var(--ring) * -0.5 + var(--ring-in)); top:calc(var(--ring-drop) - var(--ring) * 0.5); }
+.tree-rings svg{ display:block; width:100%; height:100%; overflow:visible; }
+.tr-rays{ opacity:0.04; }
+/* Growth from the pith out, like a trunk: one clip disc widens from the
+   centre, so the inner rings appear first and the bark closes it off. The
+   pith's glow is outside the clip and is there from the start. */
+.tr-disc{ transform-origin:0 0; }
+.tr-wait .tr-disc{ transform:scale(0); }
+.tr-grow .tr-disc{ animation:trGrow 2.6s cubic-bezier(0.3,0.15,0.25,1) both; }
+@keyframes trGrow{ from{ transform:scale(0); } to{ transform:scale(1); } }
+@media (max-width:680px){
+  #about{ --ring:96vw; --ring-in:3rem; --ring-drop:9.5rem; }
+}
+
+.hero-grid{ position:relative; z-index:1; row-gap:0; align-items:end; padding-top:clamp(2.5rem,7vw,5rem); }
+.hero-name{
+  grid-column:1 / 13; position:relative; z-index:2;
+  font-size:clamp(1.7rem,7.1vw,6rem); line-height:0.8; letter-spacing:-0.04em;
+  margin-bottom:0.1em;
+  --split-accent:#fff; color:#fff;
+}
+/* SplitText's accent word falls back to --matcha, which is a fill and sits
+   under 2:1 as text on the light home bands. The home page takes the ink
+   variant instead; the dark tools band and the hero set their own. */
+.page-home{ --split-accent:var(--accent-ink); }
+.hero-name em{ color:#fff; font-style:normal; }
+.hero-side{ grid-column:1 / 10; align-self:start; margin-top:clamp(1rem,2.5vw,1.8rem); }
+@media(max-width:680px){
+  .hero-name{ grid-column:1 / 5; font-size:clamp(2.7rem,14vw,3.8rem); line-height:0.9; }
+  .hero-side{ grid-column:1 / 5; margin-top:1.2rem; }
+}
+.role-cycle{
+  font-family:var(--disp); font-size:clamp(1.35rem,3.4vw,2.5rem); font-weight:700;
+  letter-spacing:-0.035em; color:rgba(255,255,255,0.62); line-height:1.02; display:inline-block;
+  text-align:left; max-width:100%;
+}
+@media(max-width:680px){
+  .role-cycle{ font-size:1.2rem; color:rgba(255,255,255,0.72); }
+}
+.hero-meta{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:rgba(255,255,255,0.72); margin-top:0.8rem; display:flex; flex-direction:column; gap:0.3rem; }
+
+.hero-lower{ position:relative; z-index:2; margin-top:clamp(1.5rem,5vw,3rem); align-items:start; }
+.hero-prop{
+  grid-column:1 / 8; font-weight:400; font-size:clamp(1rem,1.6vw,1.3rem); line-height:1.6;
+  color:rgba(255,255,255,0.8); padding:0;
+}
+.hero-cta{ grid-column:1 / 8; display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.5rem; }
+/* Confident solid blocks (lime, then forest) replacing the earlier
+   translucent-wash tiles — the pairing already proven in the footer card. */
+.instr-stack{ grid-column:9 / 13; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.7rem; margin-top:0.2rem; }
+/* Between the hamburger breakpoint and about 1080px the four-column rail is
+   too narrow for "Years in sustainability", which was cut off, so the tiles
+   drop under the buttons instead. */
+@media(min-width:681px) and (max-width:1080px){
+  .instr-stack{ grid-column:1 / 8; grid-row:3; margin-top:2rem; max-width:30rem; }
+  /* The tiles move left here, but the rings stay in the band's bottom-right
+     corner: they anchor to the whole lower block rather than to the tiles,
+     with their centre just below its foot, as on a wide screen. */
+  #about .instr-stack{ position:static; }
+  #about .tree-rings{ top:auto; bottom:calc(var(--ring) * -0.5 - 2.5rem); }
+}
+@media(max-width:680px){
+  .hero-prop{ grid-column:1 / 5; grid-row:1; font-size:0.95rem; line-height:1.55; }
+  .hero-cta{ grid-column:1 / 5; grid-row:2; }
+  .instr-stack{ grid-column:1 / 5; grid-row:3; margin-top:1.4rem; }
+}
+.instr{
+  background:linear-gradient(150deg,var(--lime-bright),var(--lime));
+  border-radius:var(--r-xl); box-shadow:var(--shadow-card); padding:1.2rem 1.3rem;
+  display:flex; flex-direction:column; justify-content:space-between; min-height:7.5rem;
+}
+.instr{ position:relative; z-index:1; }
+/* The dark tile is glass over the rings, so the lines read faintly through it. */
+.instr + .instr{ background:rgba(22,23,16,0.66); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:inset 0 0 0 1px var(--hero-line, rgba(255,255,255,0.14)); }
+.instr-lbl{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--forest-2); line-height:1.4; margin-bottom:0.5rem; font-weight:600; }
+.instr + .instr .instr-lbl{ color:var(--lime); }
+.instr-val{ font-family:var(--disp); font-size:clamp(2rem,4vw,2.6rem); font-weight:700; color:var(--forest); line-height:1; letter-spacing:-0.02em; }
+.instr + .instr .instr-val{ color:var(--lime-bright); }
+
+/* ============================================================================
+   BIO + PIPELINE
+   ============================================================================ */
+#bio{ background:var(--bg); padding:clamp(4rem,10vw,7.5rem) 0; }
+/* The profile's section label sits in its own rail rather than above its text,
+   the one place on the page that does. At five columns wide it read as an
+   empty cell with a label stranded at the top of it: the eye looked for the
+   missing element. Narrowed to a three-column margin rail and made to travel
+   with the paragraphs it names, so the column is visibly doing a job. Sticky
+   needs align-self:start, or the grid stretches the item and it cannot stick;
+   the offset clears the sticky nav. */
+.bio-head{ grid-column:1 / 4; position:sticky; top:80px; align-self:start; }
+@media(max-width:680px){ .bio-head{ grid-column:1 / 5; position:static; } }
+.bio-body{ grid-column:4 / 13; }
+@media(max-width:680px){ .bio-body{ grid-column:1 / 5; margin-top:1.5rem; } }
+.bio-text{ font-size:0.95rem; font-weight:400; color:var(--ink-2); line-height:1.8; max-width:62ch; }
+.bio-text + .bio-text{ margin-top:1rem; }
+
+.outcomes{ margin:clamp(2.5rem,6vw,4rem) 0 0; }
+/* The subhead inside a section: icon, mono label, hairline to the edge. The
+   profile section carries two (Selected outcomes, How the work fits together),
+   and they share it so neither reads as a section of its own. */
+.sub-head{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--slate); font-weight:600; line-height:1.4; margin-bottom:1rem; display:flex; align-items:center; gap:0.75rem; }
+.sub-head::after{ content:''; flex:1; height:1px; background:var(--rule-lt); }
+/* One outcome told in full, and two more in a sentence each. It used to be
+   three big-number tiles, which is the stat-card template every generated
+   page ships; a finding reads better as what happened than as a numeral. */
+.outcome-lead{ max-width:68ch; }
+@media(min-width:960px){
+  .outcomes-body{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(2.5rem,5vw,4.5rem); align-items:start; }
+  .outcomes-body .outcome-also{ margin-top:0.4rem; }
+}
+.outcome-title{ font-family:var(--disp); font-weight:700; font-size:clamp(1.35rem,2.6vw,1.8rem); line-height:1.2; letter-spacing:-0.02em; color:var(--slate); margin:0 0 0.9rem; text-wrap:balance; }
+.outcome-what{ font-size:1rem; color:var(--ink-2); line-height:1.75; margin:0 0 0.6rem; }
+.outcome-where{ font-size:0.8125rem; color:var(--mid); line-height:1.5; margin:0; }
+.outcome-also{ list-style:none; margin:2rem 0 0; padding:0; border-top:1px solid var(--rule-lt); max-width:68ch; }
+.outcome-also li{ padding:1rem 0; border-bottom:1px solid var(--rule-lt); font-size:0.95rem; color:var(--ink-2); line-height:1.65; }
+.outcome-also .outcome-where{ display:block; margin-top:0.25rem; }
+
+.pipe-head{ margin-top:clamp(3rem,7vw,5rem); margin-bottom:1.5rem; }
+.pipe-sub{ font-size:0.92rem; font-weight:400; color:var(--ink-2); line-height:1.7; max-width:56ch; }
+.pipe-sub strong{ font-weight:600; color:var(--slate); }
+
+/* Separated rounded cards (reference accordion) rather than one boxed list —
+   each stage floats on its own with a soft shadow; a solid colour spine on the
+   left replaces the wash bleed so the row stays calm. */
+.pipeline{ display:flex; flex-direction:column; gap:0.65rem; }
+.pipe-row{ display:flex; flex-direction:column; border:1px solid var(--rule-dk); border-radius:var(--r-lg); overflow:hidden; background:var(--white); box-shadow:var(--shadow-soft); }
+/* The stage number sits on its stage colour as a pill chip — the old 3px left
+   spine got clipped by the row's rounded corners and read as a broken line. */
+/* flex-wrap is a safety net, not the common case: on a narrow card the longest
+   label ("Communication") plus its badge/chevron doesn't fit one line, and
+   .pipe-row's overflow:hidden was clipping the chevron rather than wrapping
+   it — the badge/chevron drop to their own right-aligned line instead of
+   landing short of the other rows' chevron column. */
+.pipe-step{ display:flex; flex-wrap:wrap; row-gap:0.25rem; align-items:center; gap:0.9rem; padding:0.95rem 1rem; background:var(--white); cursor:pointer; user-select:none; transition:background 0.25s var(--ease); }
+@media(hover:hover) and (pointer:fine){ .pipe-step:hover{ background:var(--lime-wash); } }
+.pipe-step:focus-visible{ outline:2px solid var(--matcha); outline-offset:-2px; }
+.pipe-n{ font-family:var(--mono); font-size:11px; letter-spacing:0.06em; font-weight:700; color:color-mix(in srgb, var(--pc,var(--matcha)) 50%, var(--slate)); background:color-mix(in srgb, var(--pc,var(--matcha)) 14%, var(--white)); border-radius:var(--r-pill); padding:0.3rem 0.6rem; flex-shrink:0; }
+/* The step hue lives on the numeral chip only. The labels used to take it
+   too, mixed half with --slate, which put five tinted uppercase words in a
+   column with nothing to say by their colour that the chip beside them had
+   not already said. */
+.pipe-label{ font-family:var(--sans); font-size:0.95rem; letter-spacing:0; font-weight:600; color:var(--slate); }
+.pipe-step-right{ display:flex; align-items:center; gap:0.6rem; margin-left:auto; flex-shrink:0; }
+/* The count is quiet meta, so it is plain mono text rather than a pill. */
+.pipe-badge{ font-family:var(--mono); font-size:11px; letter-spacing:0; color:var(--mid); white-space:nowrap; transition:color 0.18s; }
+/* On a phone the row holds chip, label, count and chevron on one line, as it
+   does on desktop: the glyph steps aside (the chip already numbers and colours
+   the stage) and the spacing tightens, so "Calculation" and "Communication"
+   no longer drop their count to a second line from 360px up. */
+@media(max-width:560px){
+  .pipe-step{ gap:0.6rem; }
+  .pipe-step > .fpi{ display:none; }
+  .pipe-label{ letter-spacing:0.04em; }
+}
+.pipe-step.open .pipe-badge{ color:var(--accent-ink); }
+@media(hover:hover) and (pointer:fine){ .pipe-step:hover .pipe-badge{ color:var(--accent-ink); } }
+.pipe-chevron{ font-size:0.7rem; color:var(--subtle); transition:transform 0.32s var(--ease),color 0.2s; line-height:1; }
+.pipe-step.open .pipe-chevron{ transform:rotate(180deg); color:var(--matcha); }
+.pipe-panel-inner{ padding:1.25rem 1.5rem 1.6rem; background:var(--bg); overflow:hidden; }
+.pipe-desc{ font-size:0.92rem; color:var(--mid); line-height:1.7; margin-bottom:1.25rem; }
+.pipe-examples{ display:flex; flex-direction:column; border-top:1px solid var(--rule-dk); }
+.pipe-example{ padding:1rem 0 1.05rem; border-bottom:1px solid var(--rule-lt); }
+.pipe-example:last-child{ border-bottom:0; padding-bottom:0.2rem; }
+.pipe-ex-title{ font-weight:700; font-size:0.86rem; color:var(--slate); margin-bottom:0.3rem; line-height:1.3; }
+.pipe-ex-body{ font-size:0.88rem; color:var(--ink-2); line-height:1.65; margin-bottom:0.35rem; }
+.pipe-ex-outcome{ font-family:var(--mono); font-size:11px; color:var(--accent-ink); letter-spacing:0.02em; line-height:1.5; }
+.pipe-cta{ display:inline-flex; align-items:center; gap:0.35rem; margin-top:1.25rem; font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--accent-ink); text-decoration:none; font-weight:600; transition:opacity 0.2s; }
+.pipe-cta:hover{ opacity:0.7; }
+
+/* ============================================================================
+   PRINCIPLES
+   ============================================================================ */
+/* Icon and title sit as one row, so a title that wraps keeps its own left
+   edge rather than running back under the glyph. */
+
+/* ============================================================================
+   SCENARIO MODEL
+   ============================================================================ */
+/* Warm brand-tinted wash instead of a heavy cold grey — the results read as
+   premium cards on a soft surface, not tiles on a slab. */
+#scenario{ background:var(--bg); border-top:1px solid var(--rule-lt); border-bottom:1px solid var(--rule-dk); padding:clamp(5rem,11vw,8.5rem) 0; overflow:clip; }
+#scenario .sec-title + .tool-sub{ margin-top:1.5rem; }
+.tool-sub{ font-size:0.95rem; font-weight:400; color:var(--mid); max-width:600px; line-height:1.65; margin-bottom:0.75rem; }
+/* BASIS STRIP — what the numbers below are, stated before them.
+   The illustrative-model caveat used to be an 11px grey line under the
+   sub-heading, at the weight of a footnote, when it is the governing fact
+   about every figure in the section. Amber is the site's report/caution step
+   colour, so the band reads as a notice without leaving the palette. */
+/* The basis strip stands on the site's night ground with a lime badge, the
+   same black-and-lime as the hero and the tools band. */
+.basis-strip{ display:flex; flex-wrap:wrap; align-items:baseline; gap:0.5rem 1.15rem; margin-top:1.35rem; padding:0.95rem 1.2rem; background:var(--night); border:1px solid var(--night); border-radius:var(--r-lg); }
+.basis-badge{ display:inline-flex; align-items:center; gap:0.4rem; flex:0 0 auto; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0; color:var(--lime-bright); }
+.basis-text{ flex:1 1 24rem; font-size:0.85rem; font-weight:400; line-height:1.65; color:rgba(255,255,255,0.82); max-width:74ch; }
+.basis-meta{ flex:0 1 auto; font-family:var(--mono); font-size:11px; letter-spacing:0.05em; color:rgba(208,240,85,0.8); }
+.sector-desc{ font-size:0.86rem; color:var(--ink-2); margin-top:1.1rem; line-height:1.65; max-width:62ch; }
+
+.scn-step{ margin-top:clamp(2.5rem,6vw,3.5rem); padding-top:2rem; border-top:1px solid var(--rule-dk); }
+.scn-step-num{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--accent-ink); font-weight:700; display:block; margin-bottom:0.4rem; }
+.scn-step-title{ font-family:var(--disp); font-size:clamp(1.3rem,3vw,1.9rem); font-weight:700; letter-spacing:-0.02em; color:var(--slate); line-height:1.1; margin-bottom:0.4rem; }
+.scn-step-sub{ font-size:0.92rem; font-weight:400; color:var(--mid); line-height:1.6; max-width:60ch; }
+
+.seg-row{ display:flex; flex-wrap:wrap; gap:1px; background:var(--rule-dk); border:1px solid var(--rule-dk); width:fit-content; max-width:100%; margin-top:1.25rem; border-radius:var(--r-md); overflow:hidden; }
+.seg-btn{ font-family:var(--sans); font-size:0.8rem; font-weight:500; border:none; background:var(--white); color:var(--ink-2); cursor:pointer; padding:0.55rem 1.1rem; transition:background 0.18s,color 0.18s,transform 160ms var(--ease); white-space:nowrap; }
+@media(hover:hover) and (pointer:fine){ .seg-btn:hover:not(.on){ background:var(--lime-wash); color:var(--forest); } }
+.seg-btn:focus-visible{ outline:2px solid var(--matcha); outline-offset:-2px; }
+.seg-btn.on{ background:var(--forest); color:var(--lime-bright); font-weight:600; }
+/* Grid variant: buttons fill an even 2x2 so wrapped rows leave no grey gap. */
+.seg-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; }
+.seg-grid .seg-btn{ width:100%; text-align:center; }
+
+/* Operating-profile selector — the work page's segmented pill-tab control:
+   a padded lime-wash tray with each profile as its own pill. An even 2-column
+   grid (the same fix as .seg-sm below) rather than a wrapping flex: five
+   variable-length labels wrapped raggedly and could land side by side with
+   only a hair of clearance between them. The lone last pill on an odd count
+   spans both columns instead of sitting off-centre under column one. */
+.seg-profiles{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.4rem; margin-top:1.25rem; padding:0.4rem; background:var(--white); border:1px solid var(--rule-dk); border-radius:var(--r-lg); max-width:100%; }
+.seg-profiles .seg-btn{ border:none; border-radius:var(--r-pill); background:transparent; color:var(--mid); padding:0.55rem 1.1rem; font-weight:600; width:100%; white-space:normal; line-height:1.3; text-align:center; transition:color 0.18s var(--ease),background 0.18s var(--ease),box-shadow 0.18s var(--ease),transform 160ms var(--ease); }
+.seg-profiles .seg-btn:last-child:nth-child(odd){ grid-column:1 / -1; }
+@media(hover:hover) and (pointer:fine){ .seg-profiles .seg-btn:hover:not(.on){ background:var(--lime-wash); color:var(--forest); } }
+.seg-profiles .seg-btn.on{ background:var(--night); color:var(--lime-bright); font-weight:600; box-shadow:0 6px 16px rgba(18,18,14,0.18); }
+/* Small (lever) selectors fill their card as an even grid rather than a
+   wrapping flex — a wrapping flex left ragged grey where short buttons didn't
+   reach the edge. The first option is the lever's default and takes the full
+   top row; the alternatives share the row beneath, one column each
+   (--seg-alt, set by Seg in Scenario.jsx). A plain two-column grid used to
+   leave whichever option came last alone on a full-width row, so an arbitrary
+   choice ("Slower", "+3.0% / yr") looked like the default. */
+.seg-sm{ margin-top:0; display:grid; grid-template-columns:repeat(var(--seg-alt,2),minmax(0,1fr)); width:100%; }
+.seg-sm .seg-btn{ font-size:0.74rem; padding:0.5rem 0.85rem; width:100%; text-align:center; }
+.seg-sm .seg-btn:first-child{ grid-column:1 / -1; }
+/* Each lever keeps its own colour when active — the same hue as its dot and
+   its wedge in the chart, so the toggle you just pressed is easy to find
+   again at a glance. */
+/* The selected lever takes its own bright colour with dark type (5.2:1 or
+   better on every fill), not the dark text ink, which reads as mud at this size. */
+.seg-sm .seg-btn.on{ background:var(--sc,var(--slate)); color:var(--slate); font-weight:700; }
+
+.lever-deck{ display:grid; grid-template-columns:1fr; gap:1px; background:var(--rule-dk); border:1px solid var(--rule-dk); margin-top:1.25rem; border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--shadow-soft); }
+@media(min-width:720px){ .lever-deck{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.lever-card{ background:var(--white); padding:1.25rem 1.4rem; display:flex; flex-direction:column; }
+.lever-card-rev{ grid-column:1/-1; }
+.lever-top{ display:flex; align-items:center; gap:0.55rem; margin-bottom:0.25rem; }
+.lever-dot{ width:9px; height:9px; border-radius:50%; background:var(--lc,var(--matcha)); flex-shrink:0; }
+.lever-name{ font-size:0.9rem; font-weight:700; color:var(--slate); line-height:1.35; }
+.lever-src{ font-family:var(--mono); font-size:11px; color:var(--mid); margin-bottom:0.8rem; letter-spacing:0.02em; line-height:1.5; }
+/* Pin the button row to the card's bottom edge — titles/sources wrap to a
+   different number of lines per card, and without this the buttons in
+   neighbouring cards land at different heights instead of sharing a row. */
+.lever-card .seg-row{ border-color:var(--rule-lt); background:var(--rule-lt); margin-top:auto; }
+
+/* The headline result. A full hairline and the lime wash mark it; it used to
+   carry a gradient bar down its left edge as well, the side stripe the house
+   rules leave off cards and callouts. */
+.takeaway{ position:relative; background:linear-gradient(150deg,var(--lime-wash),var(--white) 70%); border:1px solid var(--rule-dk); padding:1.15rem 1.5rem; margin-top:1.25rem; margin-bottom:1.5rem; font-family:var(--disp); font-size:clamp(1.05rem,2.6vw,1.4rem); font-weight:600; line-height:1.45; color:var(--slate); letter-spacing:-0.01em; border-radius:var(--r-md); box-shadow:0 6px 20px rgba(39,46,9,0.10),0 1px 2px rgba(23,25,13,0.04); }
+.takeaway em{ font-style:normal; color:var(--accent-ink); }
+.takeaway .tk-note{ display:block; font-family:var(--sans); font-size:11px; font-weight:400; color:var(--mid); margin-top:0.35rem; letter-spacing:0; line-height:1.5; }
+
+/* RUN SUMMARY — the settings the panel's figures came out of, so a screenshot
+   of the result still says what it is a result of. */
+.scn-frame{ display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem; margin-bottom:0.9rem; }
+.scn-frame-lead{ font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0; color:var(--mid); margin-right:0.15rem; }
+.scn-frame-chip{ display:inline-flex; align-items:baseline; gap:0.3rem; padding:0.2rem 0.6rem; font-size:11.5px; line-height:1.45; color:var(--mid); background:var(--white); border:1px solid var(--rule-dk); border-radius:var(--r-pill); }
+.scn-frame-chip b{ font-weight:700; color:var(--slate); }
+.scn-frame-profile{ font-weight:700; color:var(--accent-ink); background:var(--lime-wash); border-color:var(--lime); }
+
+.kpi-strip{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--rule-dk); border:1px solid var(--rule-dk); margin-bottom:1.5rem; border-radius:var(--r-md); overflow:hidden; box-shadow:var(--shadow-soft); }
+@media(min-width:580px){ .kpi-strip{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+.kpi{ background:var(--white); padding:1.15rem 1.3rem; position:relative; }
+/* The two live figures are the answer, so they sit on the lime wash and the
+   static baselines on white. The tint alone carries it: a 2px rule across
+   their top edge said the same thing twice. */
+.kpi.live{ background:var(--lime-wash); }
+.kpi-l{ font-family:var(--mono); font-size:11px; letter-spacing:0; color:var(--mid); margin-bottom:0.35rem; font-weight:600; }
+/* Four across, a label that wraps would drop its value below its neighbours',
+   so every label holds two lines and the values share one baseline. */
+@media(min-width:580px){ .kpi-l{ min-height:2.8em; } }
+.kpi-v{ font-family:var(--disp); font-size:1.55rem; font-weight:700; color:var(--slate); line-height:1; font-variant-numeric:tabular-nums; }
+.kpi.live .kpi-l{ color:var(--forest-ink); }
+.kpi.live .kpi-v{ color:var(--forest); }
+/* A value with no comparator beside it is a fact the reader then has to go and
+   look up, so every tile that moved carries what it moved from and by how
+   much, absolute and relative both. The change is signed, so direction reads
+   without the colour and the colour is reinforcement rather than the cue. */
+.kpi-base{ font-size:11.5px; color:var(--mid); line-height:1.45; margin-top:0.5rem; }
+.kpi-note{ font-size:11.5px; color:var(--mid); line-height:1.45; margin-top:0.5rem; }
+.kpi-chg{ display:flex; flex-wrap:wrap; gap:0.3rem 0.45rem; margin-top:0.35rem; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.01em; }
+.kpi-chg-down{ color:var(--accent-ink); }
+.kpi-chg-up{ color:var(--berry-ink); }
+.kpi-chg-flat{ color:var(--mid); }
+.kpi.live .kpi-base{ color:var(--forest-ink); }
+
+.chart-card{ background:var(--white); border:1px solid var(--rule-dk); padding:1.4rem 1.4rem 1.1rem; margin-bottom:1.5rem; border-radius:var(--r-xl); box-shadow:var(--shadow-soft); }
+.chart-head{ display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:0.4rem; }
+.chart-title{ font-family:var(--disp); font-size:1.1rem; font-weight:700; color:var(--slate); letter-spacing:-0.01em; }
+.chart-sub{ font-size:11px; color:var(--mid); line-height:1.55; margin-bottom:1rem; }
+.chart-wrap{ position:relative; height:260px; }
+@media(min-width:600px){ .chart-wrap{ height:340px; } }
+.chart-legend{ display:flex; flex-wrap:wrap; gap:0.4rem 1.4rem; margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--rule-lt); }
+.cl-item{ display:flex; align-items:center; gap:0.5rem; font-size:0.76rem; font-weight:500; color:var(--ink-2); }
+.cl-swatch{ width:14px; height:10px; flex-shrink:0; border-radius:1px; }
+.cl-swatch.line{ height:0; border-top:2px solid currentColor; width:16px; }
+.cl-swatch.dash{ height:0; border-top:2px dashed currentColor; width:16px; }
+
+/* Headed like the chart card above it (title, then a sub-line with the
+   unit), rather than with a sentence-long uppercase label that also turned
+   tCO2-e into TCO2-E. The rows share one grid, so every bar starts on the same
+   line and the values stand in one column. */
+.contrib-card{ background:var(--white); border:1px solid var(--rule-dk); padding:1.4rem 1.4rem 1.25rem; border-radius:var(--r-xl); box-shadow:var(--shadow-soft); }
+.contrib-sub{ padding-bottom:0.85rem; border-bottom:1px solid var(--rule-lt); }
+.cbar-list{ display:grid; grid-template-columns:max-content minmax(0,1fr) max-content; gap:0.7rem 0.75rem; align-items:center; }
+@media(max-width:559px){ .cbar-list{ column-gap:0.5rem; } }
+.cbar{ display:contents; }
+.cbar-name{ font-size:0.78rem; font-weight:600; }
+.cbar-name.grid{ color:var(--indigo-ink); } .cbar-name.lv{ color:var(--accent-ink); } .cbar-name.hv{ color:var(--amber-ink); } .cbar-name.plant{ color:var(--berry-ink); }
+.cbar-track{ height:6px; background:var(--rule-lt); overflow:hidden; border-radius:var(--r-pill); }
+.cbar-fill{ height:100%; width:100%; transform-origin:left; transition:transform 0.35s var(--ease); }
+.cbar-val{ font-family:var(--mono); font-size:0.7rem; font-variant-numeric:tabular-nums; color:var(--ink-2); text-align:right; }
+
+/* Desktop: controls + results side by side so the whole model fits one viewport. */
+@media(min-width:1024px){
+  /* The steps drop their own top margin in the two-column layout, so the
+     grid carries the space below the basis strip instead. */
+  .scn-grid{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(1.5rem,3vw,2.75rem); align-items:start; margin-top:clamp(2.25rem,3.5vw,3.25rem); }
+  /* Both columns pin under the nav, so the levers stay beside the result
+     rather than ending well above it. */
+  .scn-controls{ display:flex; flex-direction:column; position:sticky; top:calc(var(--nav-h, 53px) + 1rem); align-self:start; }
+  /* Steps stack inside the left rail without the big top gap / divider chrome. */
+  .scn-grid .scn-step{ margin-top:0; padding-top:0; border-top:none; }
+  .scn-controls .scn-step + .scn-step{ margin-top:1.5rem; }
+  /* Results column tracks the levers while you read. */
+  .scn-results{ position:sticky; top:calc(var(--nav-h, 53px) + 1rem); }
+  /* Trim the lever cards so all five selectors sit above the fold. */
+  .scn-controls .lever-deck{ margin-top:1rem; }
+  .scn-controls .lever-card{ padding:0.85rem 1rem; }
+  .scn-controls .lever-src{ margin-bottom:0.6rem; }
+  .scn-controls .seg-row{ margin-top:auto; }
+  /* The rail leaves a lever with three alternatives (Off, Slower, Faster)
+     about 150px for them at 1024px, too little for three equal columns at
+     full padding. So the columns size to their labels (the short "Off" gives
+     room to the other two) and the side padding tightens. They even out again
+     as soon as there is room, and the rail's height does not change. */
+  .scn-controls .seg-sm{ grid-template-columns:repeat(var(--seg-alt,2),minmax(max-content,1fr)); }
+  .scn-controls .seg-sm .seg-btn{ padding-left:0.3rem; padding-right:0.3rem; }
+  /* Tighten the result stack. Chart height is fixed rather than viewport-height-based:
+     the controls rail's height comes from its own content reflowing with width, not
+     from window height, so a vh-based chart size drifted out of sync with it on
+     first load. A flat height (taller just under 1024-1280px, where the narrower
+     rail squeezes the lever cards into an extra wrapped line) keeps the chart's
+     bottom edge close to the controls rail's bottom edge on landing. */
+  .scn-results .takeaway{ margin-bottom:1rem; }
+  .scn-results .kpi-strip{ margin-bottom:1rem; }
+  .scn-results .chart-card{ margin-bottom:1rem; padding:1.2rem 1.4rem 1rem; }
+  /* Trimmed by the height the run summary adds above the KPI strip. */
+  .scn-results .chart-wrap{ height:384px; }
+}
+@media(min-width:1024px) and (max-width:1299px){
+  .scn-results .chart-wrap{ height:432px; }
+}
+
+.scn-foot{ margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--rule-dk); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+.scn-foot p{ font-size:0.82rem; color:var(--mid); max-width:520px; line-height:1.6; }
+
+/* Buttons — base is shared with the footprint pages, so its look is left as the
+   original. The soft-pill treatment is scoped to the home + work pages at the
+   bottom of this file (see PAGE-SCOPED ELEVATION). */
+.btn{ display:inline-flex; padding:0.75rem 1.75rem; font-family:var(--sans); font-size:0.85rem; font-weight:600; text-decoration:none; cursor:pointer; transition:background 0.18s var(--ease),border-color 0.18s var(--ease),color 0.18s var(--ease),transform 160ms var(--ease); min-height:44px; align-items:center; gap:0.55rem; }
+.btn-primary{ background:var(--matcha); color:var(--slate); border:1px solid var(--matcha); }
+.btn-primary:hover{ background:color-mix(in oklch, var(--matcha) 82%, var(--forest)); border-color:color-mix(in oklch, var(--matcha) 82%, var(--forest)); }
+.btn-secondary{ background:transparent; color:var(--slate); border:1px solid var(--rule-dk); }
+.btn-secondary:hover{ border-color:var(--matcha); color:var(--matcha); }
+.btn .li-icon{ width:16px; height:16px; }
+
+/* ============================================================================
+   TOOLS — the one dark band on the home page (src/components/Tools.jsx).
+   The subpages gathered as evidence, sat between the live model and the CV.
+   Dark on purpose: it breaks the run of light sections at the point a reader
+   is being asked to look at built work, and it puts the tool cards in the same
+   visual family as the site's Open Graph share cards.
+   The ground is --night, the same near-black as the hero, with a faint lime
+   glow in the far corners in place of the hero's plum. Every colour below is
+   checked against it, which is why the indigo used elsewhere on this page
+   never appears here: it fails on dark.
+   ============================================================================ */
+#tools, .tools-band{
+  background:
+    radial-gradient(ellipse 60% 55% at 100% 100%,rgba(208,240,85,0.09) 0%,transparent 62%),
+    radial-gradient(ellipse 50% 45% at 0% 0%,rgba(208,240,85,0.05) 0%,transparent 60%),
+    var(--night);
+  padding:clamp(4.5rem,10vw,7.5rem) 0 clamp(5rem,11vw,8rem);
+  overflow:hidden;
+}
+/* The section label and index sit on dark here, so they take the lime pair
+   rather than the page-wide ink (see PAGE-SCOPED ELEVATION at the foot). */
+#tools .sec-tag, .tools-band .sec-tag{ color:var(--sage-2); }
+.page-home #tools .sec-tag::before{ color:var(--lime); }
+
+.tools-head{ display:grid; gap:clamp(1.4rem,3vw,2.5rem); margin-top:1.2rem; align-items:start; }
+@media(min-width:900px){ .tools-head{ grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(2rem,4vw,4rem); } }
+.tools-headline{
+  font-size:clamp(2.2rem,6.4vw,4.6rem); letter-spacing:-0.04em; max-width:12ch;
+  color:var(--lime-soft); --split-accent:var(--lime-bright);
+}
+.tools-lead{ display:flex; flex-direction:column; gap:0.9rem; }
+.tools-lead-p{ font-size:0.95rem; font-weight:400; line-height:1.8; color:var(--sage); max-width:62ch; }
+
+/* Three standing rules, stated once, above the cards. This is the part a
+   hiring manager is actually reading for. */
+.tools-rules{
+  list-style:none; display:grid; grid-template-columns:1fr; gap:1px;
+  margin-top:clamp(2.2rem,5vw,3.2rem);
+  background:rgba(216,221,202,0.16);
+  border:1px solid rgba(216,221,202,0.16); border-radius:var(--r-lg); overflow:hidden;
+}
+@media(min-width:820px){ .tools-rules{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.tools-rule{ background:rgba(255,255,255,0.03); padding:1.3rem 1.4rem 1.45rem; }
+.tools-rule-head{
+  display:flex; align-items:center; font-family:var(--sans); font-size:0.8125rem;
+  letter-spacing:0; font-weight:700;
+  color:var(--lime); margin-bottom:0.6rem; line-height:1.4;
+}
+.tools-rule-head .fpi-fill{ fill:var(--lime-bright); }
+.tools-rule-body{ font-size:0.82rem; line-height:1.7; color:var(--sage-2); }
+
+/* Bento rather than a checkerboard. Spans come from `span` in the TOOLS and
+   PRIVATE_TOOLS data so the rhythm is editorial (4-2 then 2-4) and the reading
+   order stays in hiring-relevance order. Each list is written to fill its rows
+   across the six columns, so no card is left holding half a row; keep that true
+   when a tool is added or moved between the lists. Below the six-column grid
+   the spans collapse: the wide cards go full width and everything else pairs
+   up. */
+.tools-grid{ display:grid; grid-template-columns:1fr; gap:1rem; margin-top:clamp(1.5rem,3.5vw,2rem); }
+@media(min-width:760px){
+  .tools-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.1rem; }
+  .tool-card[data-span="4"]{ grid-column:span 2; }
+}
+@media(min-width:1100px){
+  .tools-grid{ grid-template-columns:repeat(6,minmax(0,1fr)); gap:1.15rem; }
+  .tool-card[data-span="2"]{ grid-column:span 2; }
+  .tool-card[data-span="3"]{ grid-column:span 3; }
+  .tool-card[data-span="4"]{ grid-column:span 4; }
+}
+
+/* One anchor per card, so the whole tile is a single tab stop. */
+.tool-card{
+  position:relative; display:flex; flex-direction:column; text-decoration:none;
+  background:rgba(255,255,255,0.045);
+  border:1px solid rgba(216,221,202,0.18); border-radius:var(--r-xl);
+  padding:1.5rem 1.5rem 1.35rem; overflow:hidden;
+  transition:background 0.2s var(--ease),border-color 0.2s var(--ease),transform 160ms var(--ease);
+}
+/* Hover is a surface step and the card's own accent in its border. The card
+   used to lift 3px, grow a shadow, run a coloured stub across its top edge
+   and send a conic sweep round its border as well; the accent now lives in
+   the numeral and the border, and nothing moves. */
+.tool-card:hover{
+  background:rgba(255,255,255,0.075); border-color:color-mix(in srgb,var(--tc) 55%,transparent);
+}
+.tool-card:focus-visible{ outline:2px solid var(--lime-bright); outline-offset:3px; box-shadow:none; }
+.tool-top{ display:flex; align-items:center; gap:0.8rem; margin-bottom:0.85rem; }
+.tool-n{
+  font-family:var(--disp); font-size:1.5rem; font-weight:700; line-height:1;
+  letter-spacing:-0.03em; color:var(--tc);
+}
+.tool-icon{ color:var(--sage); }
+.tool-icon .fpi-fill{ fill:var(--tc); }
+.tool-arrow{
+  margin-left:auto; font-size:1rem; color:var(--sage-2); line-height:1;
+  transition:transform 0.2s var(--ease),color 0.2s var(--ease);
+}
+@media(hover:hover) and (pointer:fine){ .tool-card:hover .tool-arrow{ transform:translate(3px,-3px); color:var(--lime-bright); } }
+
+.tool-name{
+  font-family:var(--disp); font-size:clamp(1.15rem,2.3vw,1.45rem); font-weight:700;
+  letter-spacing:-0.025em; line-height:1.15; color:var(--lime-soft); margin-bottom:0.55rem;
+}
+/* SPECIMEN — the small chart drawn from the tool's own data. It sits on a
+   slightly recessed plate so it reads as an instrument panel set into the
+   card rather than as an illustration floating on it. */
+.tool-spec{
+  margin:0.15rem 0 1rem; padding:0.85rem 0.9rem 0.7rem;
+  background:rgba(0,0,0,0.18); border:1px solid rgba(216,221,202,0.1);
+  border-radius:var(--r-md);
+  /* Deliberately does NOT stretch. When a bento row makes this card taller
+     than its content, the slack belongs in the open card above the bottom
+     rule, where it reads as whitespace. Inside a bordered plate the same gap
+     reads as a hole. */
+  flex:0 0 auto; display:flex; flex-direction:column;
+  transition:border-color 0.35s var(--ease), background 0.35s var(--ease);
+}
+.tool-card:hover .tool-spec{
+  background:rgba(0,0,0,0.24); border-color:color-mix(in srgb,var(--tc) 28%,transparent);
+}
+/* The plate is what gets measured (see useBox in ToolSpecimen.jsx). Its height
+   is fixed rather than fluid: every chart is tuned against it, and a stable
+   height means nothing reflows between first paint and the observer's first
+   read. Width is what varies, and the charts are drawn to take it. */
+.spec-plate{ flex:0 0 auto; height:148px; }
+/* The trajectory carries two series and a time axis, so it gets more room. */
+.spec-plate-tall{ height:196px; }
+@media(max-width:759px){
+  .spec-plate{ height:112px; }
+  .spec-plate-tall{ height:150px; }
+}
+.spec-svg{ display:block; }
+.tool-spec-cap{
+  display:block; margin-top:0.55rem; padding-top:0.5rem;
+  border-top:1px solid rgba(216,221,202,0.1);
+  font-size:0.76rem; line-height:1.5; color:var(--sage);
+}
+.tool-spec-basis{
+  display:block; margin-top:0.2rem;
+  font-family:var(--sans); font-size:0.8125rem; letter-spacing:0;
+  color:var(--sage-2);
+}
+
+.tool-what{ font-size:0.85rem; font-weight:400; line-height:1.7; color:var(--sage); }
+.tool-proves{
+  font-size:0.82rem; font-weight:400; line-height:1.7; color:var(--sage-2);
+  margin-top:0.8rem; padding-top:0.8rem; border-top:1px solid rgba(216,221,202,0.14);
+}
+.tool-proves-lbl{
+  display:block; font-family:var(--sans); font-size:0.8125rem; letter-spacing:0;
+  font-weight:700; color:var(--lime); margin-bottom:0.3rem;
+}
+.tool-tags{ list-style:none; display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.95rem; }
+.tool-tags li{
+  font-family:var(--sans); font-size:0.8125rem; letter-spacing:0;
+  color:var(--sage-2); border:1px solid rgba(216,221,202,0.22); border-radius:var(--r-pill);
+  padding:0.28rem 0.7rem; white-space:nowrap;
+}
+/* Pinned to the bottom edge so the scope lines share a baseline across a row
+   whose cards carry different amounts of copy. */
+.tool-scope{
+  margin-top:auto; padding-top:1.1rem;
+  font-family:var(--mono); font-size:11px; letter-spacing:0.02em; line-height:1.6;
+  color:var(--sage-2);
+}
+
+/* A sentence (on /lab/, a short paragraph), so it is set in sentence case.
+   Run in uppercase tracked mono it read as a long eyebrow. */
+.tools-note{
+  margin-top:clamp(1.6rem,3.5vw,2.4rem); padding-top:1.2rem;
+  border-top:1px solid rgba(216,221,202,0.16);
+  font-family:var(--mono); font-size:12px; letter-spacing:0.01em; line-height:1.7;
+  color:var(--sage-2);
+}
+
+/* ============================================================================
+   EXPERIENCE + TIMELINE RAIL
+   ============================================================================ */
+/* Plain page ground, deliberately. This section used to carry a faint indigo
+   glow anchored near its bottom-left corner. The section's lower edge cut the
+   glow off, leaving a visible straight line just above the footer card, and it
+   was the one blue tint among neutrals that lean matcha. */
+#experience{ background:var(--bg); padding:clamp(4rem,9vw,7rem) 0 clamp(5.5rem,12vw,9rem); }
+.exp-timeline{ position:relative; padding-left:3.4rem; margin-top:2.5rem; }
+.exp-timeline::before{ content:''; position:absolute; left:17px; top:4px; bottom:4px; width:2px; background:var(--rule-lt); }
+/* Painted by Experience.jsx in hard bands, one employer colour from each node
+   to the next. The flat fill here only shows before that first paint. */
+.exp-rail-fill{ position:absolute; left:17px; top:4px; bottom:4px; width:2px; background:var(--subtle); transform-origin:top; }
+.exp-node{ position:absolute; left:18px; transform:translateX(-50%); width:38px; height:38px; border-radius:50%; background:var(--bg); border:2px solid var(--rule-dk); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:8px; font-weight:700; letter-spacing:0.05em; color:var(--subtle); transition:border-color 0.45s var(--ease),color 0.45s var(--ease),transform 0.45s var(--ease); z-index:1; }
+.exp-node.lit{ border-color:var(--nclr); color:var(--nclr); transform:translateX(-50%) scale(1.08); }
+@media(max-width:699px){
+  .exp-timeline{ padding-left:1.6rem; }
+  .exp-timeline::before{ left:5px; }
+  .exp-rail-fill{ left:5px; }
+  .exp-node{ left:6px; width:13px; height:13px; }
+  .exp-node span{ display:none; }
+}
+.exp-entry{ padding:2.6rem 0; border-top:1px solid var(--rule-dk); position:relative; }
+.exp-entry:first-child{ border-top:none; padding-top:0; }
+.exp-entry::after{ content:''; position:absolute; left:0; bottom:0; right:0; height:1px; background:var(--matcha); opacity:0; transition:opacity 0.4s; }
+.exp-entry:hover::after{ opacity:0.45; }
+.exp-hd{ display:grid; gap:1rem; }
+@media(min-width:640px){ .exp-hd{ grid-template-columns:1fr auto; align-items:start; } }
+.exp-logo{ display:block; width:auto; object-fit:contain; object-position:left center; margin-bottom:0.75rem; height:26px; }
+.exp-logo.logo-downer{ height:30px; } .exp-logo.logo-wsp{ height:20px; } .exp-logo.logo-defence{ height:56px; margin-left:-6px; }
+.exp-org-name{ font-family:var(--disp); font-size:1.35rem; font-weight:700; color:var(--slate); line-height:1.1; margin-bottom:0.1rem; }
+.exp-dept{ font-size:0.8rem; color:var(--mid); font-weight:400; margin-bottom:0.6rem; }
+/* A credential held in the role (e.g. Green Star AP at WSP): a quiet mono line under the team. */
+.exp-note{ font-family:var(--mono); font-size:11px; letter-spacing:0.04em; color:var(--accent-ink); margin:-0.25rem 0 0.6rem; }
+.exp-meta{ display:flex; flex-direction:column; gap:0.2rem; }
+.exp-meta-row{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; }
+.exp-role-title{ font-weight:700; font-size:0.85rem; color:var(--slate); }
+.exp-date{ font-family:var(--mono); font-size:11px; color:var(--mid); white-space:nowrap; }
+
+/* Education entry: same layout as the roles above. An eyebrow label stands in
+   for the employer logo so the header aligns. */
+.exp-eyebrow{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--accent-ink); font-weight:600; margin-bottom:0.6rem; }
+
+/* ============================================================================
+   SITE FOOTER — big lime card with a folder-tab silhouette, signup, and links.
+   Shared by the home + work-samples pages (see SiteFooter.jsx).
+   ============================================================================ */
+.site-footer{ background:var(--bg); padding:0 var(--gut) clamp(1.5rem,4vw,3rem); }
+.footer-card{
+  position:relative; background:linear-gradient(150deg,var(--lime-bright) 0%,var(--lime) 42%,var(--sage) 100%);
+  --pad-x:clamp(1.5rem,4vw,3rem);
+  /* Tab width = the left-aligned wordmark plus equal padding either side, so the
+     notch step sits one padding past the wordmark's rendered width — the word's
+     left and right gaps match. SiteFooter.jsx measures the live text range on
+     mount/resize/font-load and overwrites this with an exact px value; the calc
+     below is only the pre-measurement/no-JS fallback, deliberately rough since
+     it never has to survive on screen. Capped at 82% so the step never collides
+     with the body's right edge on narrow cards. */
+  --tab-w:min(calc(2 * var(--pad-x) + 573px),82%);
+  --fc-tab-r:1.75rem;   /* tab top-left corner */
+  --fc-fillet:1rem;     /* concave curve where the tab meets the body */
+  --fc-body-r:var(--r-2xl);
+  --fc-tab-h:clamp(4.5rem,10vw,6.5rem);
+  border-radius:var(--r-2xl); padding:clamp(1.9rem,5vw,3.4rem) var(--pad-x) clamp(1.6rem,3.5vw,2.4rem);
+  color:var(--forest);
+  /* Folder tab: a genuine clip (CSS Shapes API), not a painted-over rectangle
+     or a raster mask. Same technique as EventsWatercolouring's `.folder-cell`
+     (src/index.css): one continuous path expressed in %/calc() against custom
+     properties, so it scales with the card at any width instead of relying on
+     a fixed-px SVG asset. The two outer step corners (tab top-right, body
+     top-right) round convex; the inner corner where the tab meets the body
+     rounds CONCAVE via the fillet arc. No box-shadow: it would follow the
+     un-clipped border box and leak past the cut edge. */
+  border-radius:0;
+  clip-path:polygon(
+    0 0, var(--tab-w) 0, var(--tab-w) var(--fc-tab-h), 100% var(--fc-tab-h),
+    100% 100%, 0 100%
+  );
+}
+@supports (clip-path: shape(from 0 0, close)){
+  .footer-card{
+    clip-path:shape(
+      from 0 var(--fc-tab-r),
+      arc to var(--fc-tab-r) 0 of var(--fc-tab-r) cw,
+      line to calc(var(--tab-w) - var(--fc-tab-r)) 0,
+      arc to var(--tab-w) var(--fc-tab-r) of var(--fc-tab-r) cw,
+      line to var(--tab-w) calc(var(--fc-tab-h) - var(--fc-fillet)),
+      arc to calc(var(--tab-w) + var(--fc-fillet)) var(--fc-tab-h) of var(--fc-fillet) ccw,
+      line to calc(100% - var(--fc-body-r)) var(--fc-tab-h),
+      arc to 100% calc(var(--fc-tab-h) + var(--fc-body-r)) of var(--fc-body-r) cw,
+      line to 100% calc(100% - var(--fc-body-r)),
+      arc to calc(100% - var(--fc-body-r)) 100% of var(--fc-body-r) cw,
+      line to var(--fc-body-r) 100%,
+      arc to 0 calc(100% - var(--fc-body-r)) of var(--fc-body-r) cw,
+      close
+    );
+  }
+}
+@media(max-width:600px){
+  .footer-card{
+    /* Capped tighter than desktop (88% vs 82%) so the leftover strip right of
+       the tab still clears fc-fillet + fc-body-r — on a narrow card that strip
+       is only a few dozen px, and the body-r arc below was previously left at
+       the desktop 30px, wider than the strip itself, which made the tab/body
+       join double back on itself into a detached-looking flag. */
+    --tab-w:min(calc(2 * var(--pad-x) + 573px),88%);
+    --fc-tab-h:3.75rem;
+    --fc-tab-r:1.25rem;
+    --fc-fillet:0.65rem;
+    --fc-body-r:1rem;
+  }
+}
+.footer-wordmark{
+  font-family:var(--disp); font-weight:700; letter-spacing:-0.05em; line-height:0.86;
+  font-size:clamp(2.8rem,11vw,7rem); color:var(--forest); margin-bottom:clamp(1.4rem,3.5vw,2.2rem);
+  max-width:11ch;
+}
+
+/* Full width, so the button lines up with the card's right edge rather than
+   floating mid-card. */
+.footer-cta{ display:flex; align-items:center; justify-content:space-between; gap:1.4rem 2rem; flex-wrap:wrap; }
+.footer-cta-copy{ display:flex; flex-direction:column; gap:0.5rem; }
+.footer-cta-line{ font-family:var(--disp); font-weight:600; font-size:clamp(1.15rem,2.4vw,1.6rem); letter-spacing:-0.02em; line-height:1.2; color:var(--forest); max-width:22ch; }
+.footer-cta-loc{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--forest-2); }
+.footer-cta-btn{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:0.55rem; font-family:var(--sans); font-weight:600; font-size:0.9rem;
+  letter-spacing:-0.01em; text-decoration:none; cursor:pointer; background:var(--forest); color:var(--lime-bright);
+  border-radius:var(--r-pill); padding:0.8rem 1.6rem; box-shadow:0 8px 24px rgba(39,46,9,0.16);
+  transition:background 0.18s var(--ease),transform 160ms var(--ease);
+}
+.footer-cta-btn:hover{ background:var(--forest-2); }
+a.footer-cta-btn[target="_blank"]::after{ content:none; }
+.footer-cta-btn .li-icon{ width:18px; height:18px; }
+.li-icon{ display:block; flex-shrink:0; }
+
+.footer-legal{ font-family:var(--mono); font-size:11px; letter-spacing:0.05em; color:var(--forest-2); }
+
+/* Two columns on narrow screens whatever the data holds; above 620px one
+   column per entry in FOOTER.columns, published as --footer-col-n by
+   SiteFooter.jsx. The width follows the count at the same 240px per column the
+   three-column layout was drawn at, so removing a column narrows the block
+   instead of stretching what is left across the same span. */
+.footer-cols{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.8rem 1.2rem; margin-top:clamp(1.8rem,4vw,2.6rem); }
+@media(min-width:620px){
+  .footer-cols{
+    grid-template-columns:repeat(var(--footer-col-n,3),minmax(0,1fr));
+    max-width:calc(var(--footer-col-n,3) * 240px);
+  }
+}
+.footer-col-head{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; font-weight:700; color:var(--forest); margin-bottom:0.9rem; }
+.footer-col-list{ list-style:none; display:flex; flex-direction:column; gap:0.55rem; }
+.footer-col-list a{
+  font-family:var(--sans); font-size:0.875rem; letter-spacing:0; text-decoration:none;
+  color:var(--forest-2); position:relative; transition:color 0.2s var(--ease); display:inline-block;
+  padding-block:0.25rem;
+}
+.footer-col-list a:hover{ color:var(--forest); text-decoration:underline; text-underline-offset:3px; }
+
+.footer-baseline{
+  display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+  margin-top:clamp(2rem,4.5vw,3rem); padding-top:1.2rem; border-top:1px solid rgba(39,46,9,0.18);
+}
+.footer-mark{ font-family:var(--mono); font-size:1.1rem; font-weight:600; color:var(--forest); text-decoration:none; transition:opacity 0.2s; margin-right:auto; display:inline-flex; align-items:center; min-width:24px; min-height:24px; }
+.footer-mark:hover{ opacity:0.6; }
+.footer-tagline{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--forest-2); }
+@media(max-width:559px){ .footer-tagline{ display:none; } }
+
+/* ============================================================================
+   COMPACT PAGE FOOTER — the small mark + name + back-link strip rendered by
+   FootprintFooter (footprint pages) and ToolFooter (/grid/, /daily/, /super/,
+   /progress/). Lives here, not in footprint.css, because every one of those
+   pages loads it.
+   ============================================================================ */
+.fp-footer{ border-top:1px solid var(--rule-dk); background:var(--bg); padding:1.6rem 0; }
+.fp-footer-inner{ display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+.fp-footer-home{ color:var(--matcha); font-family:var(--mono); font-size:0.9rem; text-decoration:none; opacity:0.85; display:inline-flex; align-items:center; min-width:24px; min-height:24px; }
+.fp-footer-name{ font-family:var(--mono); font-size:11px; letter-spacing:0.06em; color:var(--mid); }
+.fp-footer-back{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--mid); text-decoration:none; font-weight:600; display:inline-flex; align-items:center; min-height:24px; }
+.fp-footer-back:hover{ color:var(--matcha); }
+
+/* ============================================================================
+   RANGE — the shared slider (src/components/Range.jsx)
+   The native input keeps all of its keyboard and assistive-tech behaviour and
+   is laid transparent over a painted track, so the control shows how far along
+   a value sits instead of only where the thumb landed. Track, fill and notches
+   are inset by half a thumb so 0% and 100% meet the thumb's centre.
+   Per-use tuning: --rng-thumb, --rng-track, --rng-fill on the wrapper.
+   ============================================================================ */
+.rng{
+  --rng-thumb:24px;
+  --rng-track:5px;
+  --rng-fill:linear-gradient(90deg,var(--forest-ink),var(--matcha));
+  --rng-trackbg:var(--rule-dk);
+  --rng-tick:rgba(255,255,255,0.7);
+  position:relative; display:block; width:100%;
+  height:calc(var(--rng-thumb) + 12px);
+}
+.rng-track{
+  position:absolute; top:50%; transform:translateY(-50%);
+  left:calc(var(--rng-thumb) / 2); right:calc(var(--rng-thumb) / 2);
+  height:var(--rng-track); border-radius:var(--r-pill);
+  background:var(--rng-trackbg); overflow:hidden;
+}
+.rng-fill{
+  position:absolute; top:0; bottom:0; left:0; width:var(--rng-pct,0%);
+  background:var(--rng-fill); border-radius:var(--r-pill);
+  /* No transition: the thumb follows the finger directly, so the fill does too. */
+}
+/* Step notches, cut through fill and empty track alike so the scale stays
+   legible either side of the thumb. */
+.rng-ticks{
+  position:absolute; inset:0; pointer-events:none;
+  background-image:repeating-linear-gradient(90deg,
+    transparent 0, transparent calc(var(--rng-gap) - 1px),
+    var(--rng-tick) calc(var(--rng-gap) - 1px), var(--rng-tick) var(--rng-gap));
+}
+.rng-input{
+  position:relative; z-index:1; display:block; width:100%; height:100%;
+  margin:0; padding:0; background:transparent; cursor:pointer;
+  -webkit-appearance:none; appearance:none;
+}
+.rng-input::-webkit-slider-runnable-track{ height:100%; background:transparent; border:none; }
+.rng-input::-moz-range-track{ height:100%; background:transparent; border:none; }
+.rng-input::-webkit-slider-thumb{
+  -webkit-appearance:none; width:var(--rng-thumb); height:var(--rng-thumb);
+  border-radius:50%; background:var(--lime-bright); border:3px solid var(--forest);
+  box-shadow:var(--shadow-soft);
+  transition:transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+.rng-input::-moz-range-thumb{
+  width:var(--rng-thumb); height:var(--rng-thumb); box-sizing:border-box;
+  border-radius:50%; background:var(--lime-bright); border:3px solid var(--forest);
+  box-shadow:var(--shadow-soft);
+  transition:transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+@media(hover:hover) and (pointer:fine){
+  .rng-input:hover::-webkit-slider-thumb{ transform:scale(1.06); }
+  .rng-input:hover::-moz-range-thumb{ transform:scale(1.06); }
+}
+.rng-input:active::-webkit-slider-thumb{ transform:scale(1.16); box-shadow:0 0 0 7px rgba(181,196,43,0.22); }
+.rng-input:active::-moz-range-thumb{ transform:scale(1.16); box-shadow:0 0 0 7px rgba(181,196,43,0.22); }
+.rng-input:focus-visible{ outline:2px solid var(--matcha); outline-offset:2px; border-radius:var(--r-pill); }
+.rng-input:focus-visible::-webkit-slider-thumb{ box-shadow:0 0 0 5px rgba(181,196,43,0.3); }
+.rng-input:focus-visible::-moz-range-thumb{ box-shadow:0 0 0 5px rgba(181,196,43,0.3); }
+/* A locked slider stays readable: it still shows where the value landed, it
+   just stops responding. */
+.rng.is-disabled{ opacity:0.45; }
+.rng-input:disabled{ cursor:default; }
+.rng-input:disabled::-webkit-slider-thumb{ transform:none; }
+.rng-input:disabled::-moz-range-thumb{ transform:none; }
+
+/* ============================================================================
+   COPY BUTTON — the shared copy confirmation (src/components/CopyButton.jsx)
+   Layout only. Every page that uses it already has a button skin of its own
+   (.dy-btn, .ow-btn, .st-quiet, .btn), and the copy control should look like
+   the buttons beside it rather than like an import, so the base sets no type,
+   colour or border. `.copybtn-skin` is the fallback skin for a bare use.
+   ============================================================================ */
+.copybtn{
+  display:inline-flex; align-items:center; justify-content:center; gap:0.45rem;
+  cursor:pointer; transition:transform 160ms var(--ease);
+}
+.copybtn .fpi{ color:currentColor; }
+/* Both slots hold their width while the mark and the label swap, so nothing
+   beside the button shifts as the confirmation lands. */
+.copybtn-mark{ display:inline-flex; align-items:center; justify-content:center; width:1.15em; }
+.copybtn-label{ display:inline-flex; align-items:center; }
+
+.copybtn-skin{
+  font-family:var(--sans); font-size:0.8125rem; font-weight:600;
+  letter-spacing:0;
+  color:var(--slate); background:var(--white);
+  border:1px solid var(--rule-dk); border-radius:var(--r-pill);
+  padding:0.6rem 1.05rem;
+  transition:border-color 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.copybtn-skin:hover{ border-color:var(--forest-ink); background:var(--lime-wash); }
+.copybtn-skin.is-done{ border-color:var(--forest-ink); background:var(--lime-soft); color:var(--forest); }
+
+/* ============================================================================
+   MOTION PREFERENCES
+   ============================================================================ */
+@media(prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *, *::before, *::after{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+}
+::-webkit-scrollbar{ width:5px; }
+::-webkit-scrollbar-track{ background:var(--bg); }
+::-webkit-scrollbar-thumb{ background:var(--rule-dk); border-radius:2px; }
+::-webkit-scrollbar-thumb:hover{ background:var(--matcha); }
+
+/* ============================================================================
+   PAGE-SCOPED ELEVATION — soft-geometry treatments limited to the home and
+   work-samples pages. Scoped under .page-home / .page-work so the footprint
+   pages (which share this stylesheet and the .btn base) are untouched.
+   ============================================================================ */
+/* Soft pill buttons. The forest primary carries lime type; the secondary is
+   an outlined pill that fills with a lime wash on hover. */
+.page-home .btn, .page-work .btn{
+  border-radius:var(--r-pill); padding:0.8rem 1.7rem; letter-spacing:-0.01em;
+  transition:background 0.18s var(--ease),border-color 0.18s var(--ease),color 0.18s var(--ease),transform 160ms var(--ease);
+}
+.page-home .btn-primary, .page-work .btn-primary{ background:var(--forest); color:var(--lime-bright); border-color:var(--forest); }
+.page-home .btn-primary:hover, .page-work .btn-primary:hover{ background:var(--forest-2); border-color:var(--forest-2); }
+.page-home .btn-secondary, .page-work .btn-secondary{ border-color:var(--forest-ink); color:var(--forest); }
+.page-home .btn-secondary:hover, .page-work .btn-secondary:hover{ border-color:var(--forest); color:var(--forest); background:var(--lime-soft); }
+/* The home page's section-index digit sits on light backgrounds only, so it
+   needs the readable ink rather than the fill-only matcha the dark story/
+   footprint contexts use. */
+.page-home .sec-tag::before{ color:var(--accent-ink); }
+
+/* ============================================================================
+   PASSPHRASE GATE — the screen in front of the drafts at /lab/ and the tool
+   pages it indexes (Gate.jsx). It stands on its own with no nav and no footer:
+   there is nothing on the page to navigate yet, and the one link out goes back
+   to the site. Dark, so it reads as a different room rather than a broken page: the
+   site's one dark, --night, the same ground as the tools band it fronts.
+   ============================================================================ */
+.gate{
+  min-height:100svh; display:flex; align-items:center; justify-content:center;
+  padding:clamp(1.5rem,6vw,4rem) 1.25rem;
+  background:
+    radial-gradient(ellipse 60% 55% at 100% 100%,rgba(208,240,85,0.09) 0%,transparent 62%),
+    radial-gradient(ellipse 50% 45% at 0% 0%,rgba(208,240,85,0.05) 0%,transparent 60%),
+    var(--night);
+}
+.gate-card{
+  width:100%; max-width:430px;
+  background:rgba(255,255,255,0.045); border:1px solid rgba(216,221,202,0.18);
+  border-radius:var(--r-xl); padding:clamp(1.6rem,4vw,2.2rem);
+}
+.gate-mark{ display:inline-flex; text-decoration:none; }
+.gate-mark .nav-wordmark{ color:var(--lime); }
+.gate-mark svg{ width:100%; height:100%; }
+.gate-eyebrow{
+  font-family:var(--sans); font-size:0.8125rem; letter-spacing:0;
+  font-weight:700; color:var(--lime); margin-top:1.1rem;
+}
+.gate-title{ font-size:clamp(1.8rem,5vw,2.5rem); letter-spacing:-0.04em; color:var(--lime-soft); margin:0.5rem 0 0.9rem; }
+.gate-body{ font-size:0.85rem; line-height:1.75; color:var(--sage); }
+.gate-form{ margin-top:1.5rem; }
+.gate-label{
+  display:block; font-family:var(--sans); font-size:0.8125rem; letter-spacing:0;
+  font-weight:700; color:var(--sage-2); margin-bottom:0.45rem;
+}
+.gate-row{ display:flex; gap:0.5rem; flex-wrap:wrap; }
+.gate-input{
+  flex:1 1 12ch; min-width:0; font-family:var(--mono); font-size:13px; color:var(--sage);
+  background:rgba(0,0,0,0.25); border:1px solid rgba(216,221,202,0.28);
+  border-radius:var(--r-lg); padding:0.7rem 0.85rem; min-height:44px;
+  transition:border-color 0.2s var(--ease);
+}
+.gate-input:focus-visible{ outline:2px solid var(--lime-bright); outline-offset:2px; border-color:var(--lime-bright); }
+.gate-btn{ border-radius:var(--r-lg); flex:0 0 auto; }
+.gate-btn:disabled{ opacity:0.5; cursor:not-allowed; }
+/* Reserved whether or not it has anything to say, so submitting a wrong
+   passphrase does not shift the button out from under the cursor. */
+.gate-error{ min-height:1.4em; margin-top:0.6rem; font-family:var(--mono); font-size:11px; line-height:1.4; color:#FFB3C2; }
+.gate-back{
+  display:inline-block; margin-top:1.4rem; font-family:var(--mono); font-size:11px;
+  letter-spacing:0.06em; color:var(--sage-2); text-decoration:none;
+}
+.gate-back:hover{ color:var(--lime-bright); }
+
+/* MOBILE FORM CONTROLS — the passphrase field is 13px mono, under the 16px
+   iOS Safari zooms at. */
+@media (pointer: coarse), (max-width:680px){
+  .gate-input{ font-size:16px; }
+}
+
+/* Hero controls on the dark ground: a lime pill and a hairline pill. */
+#about .btn{ border-radius:var(--r-pill); }
+.page-home #about .btn-primary{ background:var(--lime-bright); color:var(--forest); border-color:var(--lime-bright); }
+.page-home #about .btn-primary:hover{ background:#fff; border-color:#fff; }
+.page-home #about .btn-secondary{ color:#fff; border-color:rgba(255,255,255,0.35); }
+.page-home #about .btn-secondary:hover{ color:var(--lime-bright); border-color:var(--lime-bright); background:transparent; }
+#about .hero-meta svg{ color:#fff; }
+
+/* MOBILE HERO PACING. The phone hero paces itself to the screen it is on.
+
+   Every gap, and the name itself, scales with the screen's height (svh, the
+   height left while the browser's toolbars show, so nothing jumps as they
+   slide away), clamped so a short phone tightens without cramping and a tall
+   one opens up without drifting apart.
+
+   Then Hero measures whether the whole first screen fits (usePace in
+   Hero.jsx: width matters as much as height, since a narrow phone wraps the
+   paragraph onto more lines) and sets data-pace on the band:
+   - "one": it fits (a Pro Max, a tall Android). One composed screen, the
+     year tiles on the rings at its foot.
+   - "two": it does not (an SE, a 15 in Safari). Two beats. The first screen
+     is who and what, with the rings' upper arcs at its foot; the tiles land
+     just below it whole, never cut by the screen's edge, and the rings grow
+     and the years count as they arrive. On a phone too short for even the
+     first beat, the padding above the tiles keeps the same peek.
+   Before the measurement lands (and without script) the band takes the
+   two-beat layout, which never cuts a tile. */
+@media (max-width:680px){
+  #about{
+    --hp-top:clamp(1.5rem, 5svh, 3.25rem);
+    --hp-beat:clamp(1.5rem, 5svh, 3rem);
+    --hp-step:clamp(0.75rem, 1.8svh, 1.2rem);
+    --hp-cta:clamp(1.25rem, 3.6svh, 2.25rem);
+    display:flex; flex-direction:column; padding-bottom:2rem;
+    min-height:calc(100svh - var(--nav-h, 53px) + 10.5rem);
+    /* The rings start at the top of the tile stack (its padding is the gap
+       above the tiles), so their upper arc fills that gap and never rises
+       behind the evidence row or the paragraph. */
+    --ring-drop:calc(var(--ring) * 0.5 + 0.25rem);
+  }
+  #about .hero-name{ font-size:clamp(2.4rem, min(14vw, 8svh), 3.8rem); }
+  #about .role-cycle{ font-size:clamp(1.05rem, min(5vw, 2.6svh), 1.3rem); }
+  #about .hero-grid{ padding-top:var(--hp-top); }
+  #about .hero-side{ margin-top:var(--hp-step); }
+  #about .hero-meta{ margin-top:var(--hp-step); }
+  #about .hero-lower{ flex:1; display:flex; flex-direction:column; align-items:stretch; margin-top:var(--hp-beat); }
+  #about .hero-prop{ color:rgba(255,255,255,0.74); line-height:1.65; font-size:clamp(0.92rem, 2.2svh, 1rem); }
+  #about .hero-cta{ margin-top:var(--hp-cta); }
+  #about .instr-stack{ margin-top:auto; padding-top:clamp(5rem, 14svh, 7rem); }
+  #about[data-pace="one"]{ min-height:calc(100svh - var(--nav-h, 53px)); }
+  #about[data-pace="one"] .instr-stack{ padding-top:3rem; }
+}
+
+/* ============================================================================
+   CAREER RINGS — the Track record as a tree cross-section: one ring per
+   calendar year from the first role to today, a band per employer in the
+   timeline's colours, a finer dashed line where a role changed. Geometry from
+   src/lib/careerRings.js. Beside the timeline on a wide screen, above it on a
+   narrow one. The bands are tones of the site's own green ramp, oldest palest
+   at the heart; each employer's brand colour appears only as the thin line
+   that closes its band (and on its legend swatch), which is enough to tie it
+   to the timeline's coloured nodes without a salmon-and-grey disc.
+   ============================================================================ */
+.exp-body{ display:grid; gap:2.2rem; margin-top:2.5rem; }
+.exp-body .exp-timeline{ margin-top:0; }
+@media (min-width:960px){
+  .exp-body{ grid-template-columns:minmax(0,1fr) minmax(260px,330px); gap:clamp(2rem,4vw,4rem); align-items:start; }
+  .exp-aside{ grid-column:2; grid-row:1; position:sticky; top:calc(var(--nav-h) + 2rem); }
+  .exp-body .exp-timeline{ grid-column:1; grid-row:1; }
+}
+.career-rings{ margin:0; }
+.career-rings svg{ display:block; width:100%; height:auto; overflow:visible; }
+/* The disc runs off the right edge of the page, like the hero's rings: it is
+   drawn wider than its column and pushed past the page gutter, and the band
+   clips it. */
+#experience{ overflow-x:clip; }
+.career-rings svg{ width:calc(100% + var(--gut) + 3.5rem); margin-left:0.5rem; }
+/* On a narrow screen the rings take no space of their own: they become a
+   faint backdrop behind the timeline's right edge. The aside is laid over the
+   whole timeline, and the disc inside it is sticky, so it rides alongside the
+   entries as they scroll past, cropped by the page edge, still growing with the
+   scroll. The timeline sits above it. */
+@media (max-width:959px){
+  .exp-body{ position:relative; }
+  .exp-aside{ position:absolute; inset:0; max-width:none; z-index:0; pointer-events:none; }
+  .exp-body .exp-timeline{ position:relative; z-index:1; }
+  .career-rings{ position:sticky; top:calc(var(--nav-h) + 18vh); display:flex; justify-content:flex-end; opacity:0.4; }
+  .career-rings svg{ width:min(78vw, 380px); margin-right:calc(-1 * (var(--gut) + 11rem)); }
+}
+.cr-band{ fill:var(--tone); stroke:var(--bc); stroke-width:0.9; }
+.cr-year{ fill:none; stroke:var(--forest); stroke-opacity:0.18; stroke-width:0.45; }
+.cr-change{ fill:none; stroke:var(--bc); stroke-width:0.7; stroke-dasharray:1.6 1.4; }
+.cr-pith{ fill:var(--forest-ink); }
+
+/* The bench line under the tools: work in progress, by role. */
+.tools-bench{ margin-top:0.4rem; color:var(--sage-2); }
+
+/* ============================================================================
+   TOUCH AND PRESS
+   Pressable things answer the press with a slight give, and on a touch screen
+   every control reaches the 44px target, whatever size it draws at.
+   ============================================================================ */
+@keyframes navMenuIn{ from{ opacity:0; transform:translateY(-6px); } to{ opacity:1; transform:none; } }
+.btn:active, .seg-btn:active, .footer-cta-btn:active, .copybtn:active{ transform:scale(0.97); }
+.tool-card:active{ transform:scale(0.99); }
+@media(prefers-reduced-motion:reduce){
+  .btn:active, .seg-btn:active, .footer-cta-btn:active, .copybtn:active, .tool-card:active{ transform:none; }
+  .nav-links.open{ animation:none; }
+}
+@media (pointer: coarse){
+  .seg-btn{ min-height:44px; }
+  .copybtn{ min-height:44px; }
+  .nav-logo, .footer-mark{ min-width:44px; min-height:44px; }
+  .footer-col-list a{ display:inline-flex; align-items:center; min-height:44px; }
+}
+
+/* The wordmark where it sits on a dark ground or in a compact footer. */
+.fp-footer-home .nav-wordmark, .st-home .nav-wordmark{ color:inherit; font-size:0.95rem; }
+
+/* ============================================================================
+   FLAT AND STILL (December 2026). Boxes, drop shadows and pill numbers were
+   reading as generated, so the page sits flatter: no shadows anywhere, the
+   five stages as plain rows between hairlines rather than floating cards,
+   and running text a size up.
+   ============================================================================ */
+*:not(:focus-visible){ box-shadow:none !important; }
+.pipeline{ gap:0; border-top:1px solid var(--rule-dk); }
+.pipe-row{ border:0; border-bottom:1px solid var(--rule-dk); border-radius:0; background:transparent; }
+.pipe-step{ background:transparent; padding:1.05rem 0.25rem; }
+.pipe-n{ background:none !important; padding:0 !important; min-width:2ch; font-size:0.8125rem; }
+.pipe-panel-inner{ background:transparent; padding:0.25rem 0.25rem 1.6rem; }
+.bio-text, .pipe-sub, .pipe-desc, .pipe-ex-body, .tool-sub, .tools-lead-p, .tools-rule-body, .hero-prop,
+.tool-what, .tool-proves, .scn-step-sub, .sector-desc, .basis-text, .panel-intro, .wn-para, .wi-sub,
+.fp-intro-p, .fp-sub, .fp-card-sub, .fp-method-block p, .sstep-body{
+  font-family:var(--sans); font-weight:400; font-size:1.0625rem; line-height:1.65; letter-spacing:0;
+}
+/* With the icons gone, an empty index no longer needs the gap before the
+   label. */
+.sec-tag[data-idx=""]::before{ content:none; }
+.sec-tag{ gap:0; }

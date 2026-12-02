@@ -1,0 +1,15 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# Copyrighted source guides uploaded to the repo root for reference only
+/*.pdf
+
+# Trial fonts and sample images: kept out of the public history
+/*.png
+/*.jpg
+/*.otf
+/*.ttf
+/*.woff
+/*.woff2
