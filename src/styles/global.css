@@ -1390,6 +1390,24 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
   #about .instr-stack{ display:none; }
   #about .hero-lower{ flex:none; }
 }
+/* PHONE HERO GRADIENT. With the tiles and rings gone, the phone hero was a
+   column of type on a flat dark ground. It takes the Year in Carbon aurora's
+   four stops instead (the lime leading, indigo, berry and amber only at its
+   edges, as in the Aurora component), laid as still gradients on the band
+   itself: no canvas, no motion, so the profile page stays still. The darkest
+   part sits behind the paragraph and button, so contrast holds where the
+   words are. */
+@media (max-width:680px){
+  #about{
+    background:
+      radial-gradient(55% 30% at 108% 4%, rgba(111,108,234,0.42), transparent 70%),
+      radial-gradient(85% 40% at 74% -8%, rgba(208,240,85,0.40), transparent 70%),
+      radial-gradient(60% 30% at 110% 42%, rgba(232,83,152,0.16), transparent 72%),
+      radial-gradient(70% 26% at 12% 108%, rgba(208,240,85,0.16), transparent 72%),
+      radial-gradient(50% 22% at 62% 112%, rgba(242,181,46,0.14), transparent 72%),
+      var(--hero-ink);
+  }
+}
 .hero-years{ display:none; }
 @media (max-width:680px){ #about .hero-years{ display:block; color:rgba(255,255,255,0.86); } }
 

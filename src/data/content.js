@@ -31,16 +31,22 @@ export const HERO = {
   // One title, not a rotating set: a cycling headline reads as a template.
   roles: ['Senior Sustainability Advisor'],
   location: 'Melbourne, Australia',
-  prop: 'I work on greenhouse gas reporting and net zero modelling at Downer Group, an ASX-listed company. Before that I spent four years as a sustainability consultant at WSP.',
+  // The hero says what I do now; the profile below carries the history, so
+  // WSP is named there once rather than twice a scroll apart. The hyphen in
+  // ASX\u2011listed is non-breaking so a phone never splits it across lines.
+  prop: 'I work on greenhouse gas reporting and net zero modelling at Downer Group, an ASX\u2011listed company.',
   ctas: [
     { label: 'Get in touch', href: '#contact', primary: true },
   ],
   // Animated counters: the start date drives the live figure, rounded to the
   // nearest whole year by yearsSince above.
   instruments: [
-    { id: 'years-sustainability', label: ['Years in', 'sustainability'], short: 'years in sustainability', start: SUSTAINABILITY_START, suffix: '' },
-    { id: 'years-professional', label: ['Years of professional', 'experience'], short: "years' professional experience", start: PROFESSIONAL_START, suffix: '' },
+    { id: 'years-sustainability', label: ['Years in', 'sustainability'], start: SUSTAINABILITY_START, suffix: '' },
+    { id: 'years-professional', label: ['Years of professional', 'experience'], start: PROFESSIONAL_START, suffix: '' },
   ],
+  // On a phone the two tiles give way to one line. The five years sit inside
+  // the seven, so the line says so rather than listing the time twice.
+  yearsLine: '{pro} years of experience, {sus} in sustainability',
 };
 
 // The profile's section label, in the rail beside the bio.
@@ -99,7 +105,7 @@ export const PIPELINE = [
       { title: 'Residential energy ratings and ESD', body: 'Helped deliver NatHERS modelling, BASIX strategies and energy, water and thermal comfort analysis for residential and aged care developments, and supported ESD concept design reports for planning submissions.', outcome: 'Residential and aged care developments, WSP in Australia' },
       { title: 'Board committee papers and the FY26 Annual Report', body: 'Contributed to the papers for the Board\'s Zero Harm Committee setting out the reasonable grounds for Downer\'s 2032 and 2050 targets, and supplied the data and chart specification for the decarbonisation pathway in the FY26 Annual Report.', outcome: 'A Board committee and the published Annual Report, Downer Group' },
     ],
-    cta: { href: '#scenario', label: '→ See the live scenario model below' },
+    cta: { href: '#scenario', label: 'See the live scenario model below' },
   },
   {
     step: 'comms', n: '05', label: 'Communication', icon: 'people', color: 'var(--comms-light)',

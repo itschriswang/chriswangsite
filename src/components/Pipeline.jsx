@@ -45,7 +45,7 @@ function PipeRow({ item, open, onToggle }) {
                   </div>
                 ))}
               </div>
-              {item.cta && <a href={item.cta.href} className="pipe-cta">{item.cta.label}</a>}
+              {item.cta && <a href={item.cta.href} className="pipe-cta">{item.cta.label} <span aria-hidden="true">↓</span></a>}
             </div>
           </motion.div>
         )}

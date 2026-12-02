@@ -141,7 +141,9 @@ export default function Hero() {
             <span>{HERO.location}</span>
             {/* On a phone the year tiles give way to this one line (global.css). */}
             <span className="hero-years">
-              {HERO.instruments.map((it) => yearsSince(it.start) + ' ' + it.short).join(' · ')}
+              {HERO.yearsLine
+                .replace('{pro}', yearsSince(HERO.instruments.find((it) => it.id === 'years-professional').start))
+                .replace('{sus}', yearsSince(HERO.instruments.find((it) => it.id === 'years-sustainability').start))}
             </span>
           </div>
         </div>
