@@ -8,7 +8,9 @@
 //
 // Fonts are fetched once from Google Fonts (via curl, which honours the proxy)
 // and cached, base64-embedded, in scripts/og/fonts.css. Delete that file to
-// refresh. Requires network on first run and a Chromium/Chrome binary.
+// refresh. The headline face, CW Chisel (my own lettering), is read from
+// src/assets/fonts/ on every run. Requires network on first run and a
+// Chromium/Chrome binary.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -97,7 +99,10 @@ function cdp(wsUrl) {
 
 // ---- render ----------------------------------------------------------------
 async function main() {
-  const fontsCss = ensureFonts();
+  // My own lettering for the headline, the same file the site serves.
+  const hand = fs.readFileSync(path.join(ROOT, 'src', 'assets', 'fonts', 'CWChisel-Regular.woff2')).toString('base64');
+  const fontsCss = ensureFonts() +
+    `\n@font-face{font-family:'CW Chisel';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,${hand}) format('woff2');}`;
   const { CARDS } = await import(path.join(HERE, 'cards.mjs') + `?t=${fs.statSync(path.join(HERE, 'cards.mjs')).mtimeMs}`);
   const drawJs = fs.readFileSync(path.join(HERE, 'draw.js'), 'utf8');
   const cards = CARDS.filter((c) => wanted(c.out));

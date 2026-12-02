@@ -1,20 +1,19 @@
 /* Browser-side renderer for the share thumbnails. Runs inside headless
    Chromium; reads the card spec from window.CARD and paints a 1200x630
    canvas (#c). One draw routine, one look, so every page's card is a
-   sibling of the others. See scripts/og/cards.mjs for the specs and
+   sibling of the others: a headline in my own lettering, a chip row and
+   the carbon mesh, nothing more. See scripts/og/cards.mjs for the specs and
    scripts/og/generate.mjs for the harness. */
 (function () {
   const W = 1200, H = 630;
   const INK = '#F4F6EE';
-  const MID = '#9AA694';
   const DIM = '#C2CAB6';
   const BG = '#171C13';
   const LIME = '#C9E04A';
   const MATCHA = '#B5C42B';
-  const RULE = 'rgba(244,246,238,0.10)';
 
   const DISP = '"Space Grotesk", sans-serif';
-  const MONO = '"JetBrains Mono", monospace';
+  const HAND = '"CW Chisel", "Space Grotesk", sans-serif';   // the headline, in my own lettering
   const SANS = '"Inter", sans-serif';
 
   // Category accents, cycled for the chips and the mesh highlight nodes.
@@ -30,35 +29,6 @@
   }
 
 
-  // A giant faint monogram, right-aligned, bleeding toward the edge. An
-  // optional subscript (CO2) drops below the baseline.
-  function drawGhost(ctx, g) {
-    if (!g) return;
-    const endX = g.endX == null ? 1178 : g.endX;
-    const gap = 10;
-    ctx.save();
-    ctx.fillStyle = 'rgba(244,246,238,0.055)';
-    ctx.textBaseline = 'alphabetic';
-    ctx.textAlign = 'left';
-    ctx.font = `700 ${g.size}px ${DISP}`;
-    const wText = ctx.measureText(g.text).width;
-    if (g.sub) {
-      ctx.font = `700 ${g.subSize}px ${DISP}`;
-      const wSub = ctx.measureText(g.sub).width;
-      const startX = endX - (wText + gap + wSub);
-      ctx.font = `700 ${g.size}px ${DISP}`;
-      ctx.fillText(g.text, startX, g.baseline);
-      ctx.font = `700 ${g.subSize}px ${DISP}`;
-      ctx.fillText(g.sub, startX + wText + gap, g.subBaseline);
-    } else {
-      ctx.fillText(g.text, endX - wText, g.baseline);
-    }
-    ctx.restore();
-  }
-
-  // A dotted mesh network over the right side: nodes joined to near
-  // neighbours, a few tinted with the category accents. Kept clear of the
-  // headline block so no bright node lands on the type.
   function drawMesh(ctx, seed, excludeX, excludeY) {
     const rnd = mulberry32(seed >>> 0);
     const X0 = 636, X1 = 1188, Y0 = 58, Y1 = 512, N = 30;
@@ -109,6 +79,25 @@
     ctx.restore();
   }
 
+  function chipsWidth(ctx, chips) {
+    ctx.font = `600 22px ${SANS}`;
+    return chips.reduce((w, label) => w + 22 + ctx.measureText(label).width + 30, -30);
+  }
+
+  // Chips: what the tool covers, no personal numbers. Colours cycle PAL.
+  function drawChips(ctx, chips, x, cy) {
+    ctx.font = `600 22px ${SANS}`;
+    chips.forEach((label, i) => {
+      ctx.fillStyle = PAL[i % PAL.length];
+      ctx.beginPath();
+      ctx.arc(x + 7, cy - 7, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = INK;
+      ctx.fillText(label, x + 22, cy);
+      x += 22 + ctx.measureText(label).width + 30;
+    });
+  }
+
   function draw() {
     const card = window.CARD;
     const c = document.getElementById('c');
@@ -126,76 +115,46 @@
     g.addColorStop(1, 'rgba(99,91,255,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
-    drawGhost(ctx, card.ghost);
-
-    // Headline metrics decide where the mesh may not go.
-    const hSize = 82;
-    ctx.font = `700 ${hSize}px ${DISP}`;
-    const hW = Math.max(
-      ctx.measureText(card.headline[0]).width,
-      ctx.measureText(card.headline[1]).width,
-    );
-    const excludeX = card.excludeX == null ? Math.min(880, 70 + hW + 28) : card.excludeX;
-    drawMesh(ctx, card.meshSeed, excludeX, 344);
+    // Every card carries three things and nothing else: a headline in my own
+    // lettering, a chip row, and the carbon mesh on the right. A page card's
+    // headline is two lines, the second in lime naming the page; the profile
+    // card (Home and Work) sets my name, with my role under it in the
+    // display face, as the home hero does.
+    const profile = card.kind === 'profile';
+    const hSize = profile ? 112 : 96;
+    ctx.font = `400 ${hSize}px ${HAND}`;
+    const lines = profile ? [card.name] : card.headline;
+    let textW = Math.max(...lines.map((t) => ctx.measureText(t).width));
+    if (profile) {
+      ctx.font = `600 40px ${DISP}`;
+      textW = Math.max(textW, ctx.measureText(card.role).width);
+    }
+    textW = Math.max(textW, chipsWidth(ctx, card.chips));
+    // The mesh keeps to the right of the widest line of text, top to bottom.
+    drawMesh(ctx, card.meshSeed, card.excludeX == null ? Math.min(900, 74 + textW + 50) : card.excludeX, H);
+    ctx.font = `400 ${hSize}px ${HAND}`;
 
     ctx.textBaseline = 'alphabetic';
-
-    // Header: the eyebrow.
     ctx.textAlign = 'left';
-    ctx.letterSpacing = '5px';
-    ctx.font = `500 22px ${MONO}`;
-    ctx.fillStyle = LIME;
-    ctx.fillText(card.eyebrow[0], 71, 92);
-    const eyeW = ctx.measureText(card.eyebrow[0]).width;
-    ctx.fillStyle = MID;
-    ctx.fillText(card.eyebrow[1], 71 + eyeW, 92);
-    ctx.letterSpacing = '0px';
-
-    // Headline: line 1 ink, line 2 lime.
-    ctx.font = `700 ${hSize}px ${DISP}`;
-    ctx.fillStyle = INK;
-    ctx.fillText(card.headline[0], 70, 220);
-    ctx.fillStyle = LIME;
-    ctx.fillText(card.headline[1], 70, 306);
-
-    // Supporting lines.
-    ctx.fillStyle = DIM;
-    ctx.font = `400 25px ${SANS}`;
-    ctx.fillText(card.support[0], 72, 384);
-    ctx.fillText(card.support[1], 72, 418);
-
-    // Chips: what the tool covers, no personal numbers. Colours cycle PAL.
-    let x = 74;
-    const cy = 480;
-    ctx.font = `600 22px ${SANS}`;
-    card.chips.forEach((label, i) => {
-      ctx.fillStyle = PAL[i % PAL.length];
-      ctx.beginPath();
-      ctx.arc(x + 7, cy - 7, 7, 0, Math.PI * 2);
-      ctx.fill();
+    if (profile) {
       ctx.fillStyle = INK;
-      ctx.fillText(label, x + 22, cy);
-      x += 22 + ctx.measureText(label).width + 30;
-    });
-
-    // Footer rule + lines.
-    ctx.strokeStyle = RULE;
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(72, 548);
-    ctx.lineTo(1128, 548);
-    ctx.stroke();
-
-    ctx.fillStyle = MID;
-    ctx.font = `400 22px ${SANS}`;
-    ctx.fillText(card.footer || 'Run your own · ten minutes · data stays in your browser', 72, 592);
-    ctx.fillStyle = LIME;
-    ctx.font = `500 21px ${MONO}`;
-    ctx.textAlign = 'right';
-    ctx.fillText(card.url, 1128, 592);
-
+      ctx.fillText(card.name, 66, 268);
+      ctx.font = `600 40px ${DISP}`;
+      ctx.fillStyle = DIM;
+      ctx.fillText(card.role, 72, 338);
+      drawChips(ctx, card.chips, 74, 432);
+    } else {
+      ctx.fillStyle = INK;
+      ctx.fillText(card.headline[0], 68, 250);
+      ctx.fillStyle = LIME;
+      ctx.fillText(card.headline[1], 68, 350);
+      drawChips(ctx, card.chips, 74, 452);
+    }
     window.__done = true;
   }
 
-  document.fonts.ready.then(draw).catch(draw);
+  // A face only used on a canvas is never requested by the page, so load each
+  // one by name before drawing rather than trusting document.fonts.ready.
+  Promise.all(['400 96px "CW Chisel"', '600 40px "Space Grotesk"', '600 22px "Inter"'].map((f) => document.fonts.load(f)))
+    .then(draw).catch(draw);
 })();

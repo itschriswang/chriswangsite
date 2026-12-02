@@ -35,6 +35,15 @@
 @import '@fontsource/ibm-plex-sans/700.css';
 @import '@fontsource/ibm-plex-sans/400-italic.css';
 
+/* CW Chisel, my own lettering. Its sources stay out of this public repository.
+   One weight, Regular, for the name and the section headlines only: body
+   copy and every figure stay in the faces above. Shipped from the build like
+   the rest, so it loads from the site's own origin. */
+@font-face {
+  font-family:'CW Chisel'; font-style:normal; font-weight:400; font-display:swap;
+  src:url('../assets/fonts/CWChisel-Regular.woff2') format('woff2');
+}
+
 /* Metric-matched fallbacks. While a face is still loading (font-display:
    swap), or if it never arrives, text renders in Arial resized to the web
    font's average glyph width and line metrics, so the swap does not reflow
