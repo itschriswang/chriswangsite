@@ -275,7 +275,8 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   removes any other), and the five stages are plain rows between hairlines.
   The body face is IBM Plex Sans (`--sans`) for running text, labels and
   controls; headings (h1 to h3 marked `.display`, plus the wordmarks) are in CW
-  Chisel, my own lettering, and figures stay in Space Grotesk and the mono. Do not
+  Chisel, my own lettering, while sub-headings (the model's step titles) and
+  figures stay in Space Grotesk and the mono. Do not
   reintroduce any of these.
 - **Unslop runs in polish mode here.** `.claude/skills/unslop` (CC BY 4.0,
   Damir Sokolovsky; keep the credit) is for auditing a page against its slop

@@ -1513,9 +1513,9 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
    the class alone. Matching on the element also outranks each page's own
    headline rule, which sets tight tracking and line-height for the old face.
    CW Chisel has one weight, so these ask for 400 and never let the browser
-   fake a bold. Large type only: smaller lines like the footer's message stay
-   in the sans. */
-:is(h1,h2,h3).display, .nav-wordmark, .footer-wordmark, .scn-step-title{
+   fake a bold. Large type only: sub-headings (the model's step titles) and
+   smaller lines like the footer's message stay in Space Grotesk and the sans. */
+:is(h1,h2,h3).display, .nav-wordmark, .footer-wordmark{
   font-family:var(--hand); font-weight:400; letter-spacing:0; font-synthesis:none;
 }
 :is(h1,h2,h3).display{ line-height:1; }
