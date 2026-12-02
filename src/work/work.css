@@ -158,14 +158,6 @@
    column a readable measure instead of a 130px sliver that runs ten rows. */
 @media(max-width:559px){ .c-table.cols-4 td:last-child{ min-width:15rem; } }
 
-/* ---- MCA ---- */
-.mca-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:1px; background:var(--rule-dk); border:1px solid var(--rule-dk); margin-bottom:2rem; border-radius:var(--r-xl); overflow:hidden; }
-@media(min-width:560px){ .mca-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media(min-width:800px){ .mca-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
-.mca{ background:var(--white); padding:1.5rem; }
-.mca-crit{ font-weight:700; font-size:0.88rem; color:var(--slate); margin-bottom:0.2rem; }
-.mca-metric{ font-family:var(--sans); font-size:13px; color:var(--accent-ink); letter-spacing:0; margin-bottom:0.4rem; font-weight:600; }
-.mca-body{ font-size:0.8rem; font-weight:400; color:var(--w-ink2); line-height:1.6; }
 
 /* ---- Lifecycle modules ---- */
 .lc-modules{ display:flex; gap:1px; margin:0; background:var(--rule-dk); border:1px solid var(--rule-dk); overflow:hidden; border-radius:var(--r-md); }
@@ -319,10 +311,10 @@
   .tab.on .tab-lt{ color:var(--accent-ink); }
 
   /* Stacked grids: rows between hairlines, no corners, no side borders. */
-  .impl-grid, .mca-grid, .page-work .scope-grid:not(.baseline-tool .scope-grid){
+  .impl-grid, .page-work .scope-grid:not(.baseline-tool .scope-grid){
     margin-inline:calc(-1 * var(--gut)); border-radius:0; border-left:none; border-right:none;
   }
-  .impl, .mca, .page-work .scope-grid:not(.baseline-tool .scope-grid) .scope-cell{ padding:1.25rem var(--gut); }
+  .impl, .page-work .scope-grid:not(.baseline-tool .scope-grid) .scope-cell{ padding:1.25rem var(--gut); }
 }
 @media(max-width:599px){
   .stage-grid{ margin-inline:calc(-1 * var(--gut)); border-radius:0; border-left:none; border-right:none; }
@@ -351,11 +343,11 @@
   .scope-cell:has(.scope-pct) .scope-body{ grid-column:2; grid-row:2; }
 
   /* Reading sizes. */
-  .scope-body, .impl-body, .mca-body, .stage-pts li, .sstep-body, .panel-intro, .stage-note, .sk-sub{ font-size:0.9375rem; line-height:1.6; }
+  .scope-body, .impl-body, .stage-pts li, .sstep-body, .panel-intro, .stage-note, .sk-sub{ font-size:0.9375rem; line-height:1.6; }
   .scope-tag, .stage-n, .stage-obj, .sfig-kick, .sfig-bar-lbl, .sfig-bar-val, .lc-modwrap-head, .s3-head span, .bench-head, .sec-sub, .sk-kicker, .c-table thead th, .bench-mark-label, .bench-tick, .sstep-src{ font-size:13px; }
   .c-table{ font-size:0.875rem; }
   .s3-name{ font-size:0.9375rem; }
-  .impl-head, .stage-title, .mca-crit{ font-size:1rem; }
+  .impl-head, .stage-title{ font-size:1rem; }
 
   /* Section rhythm. */
   #work-intro{ padding:3rem 0; }

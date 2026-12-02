@@ -7,7 +7,7 @@
 export const WORK_INTRO = {
   tag: 'Work samples',
   title: ['Methods', 'in practice'],
-  sub: 'Four methods I use, each shown as an interactive example on illustrative data. Select a tab to open one. The delivered work, with its outcomes, is on the profile page.',
+  sub: 'Three methods I use, each shown as an interactive example on illustrative data. Select a tab to open one. The delivered work, with its outcomes, is on the profile page.',
   back: 'Back to profile',
 };
 
@@ -17,19 +17,18 @@ export const SCROLL_HINT = 'Scroll sideways for more columns';
 export const TABS = [
   { id: 'baseline', letter: 'A', label: 'Emissions baseline', icon: 'chart' },
   { id: 'roadmap', letter: 'B', label: 'Decarb roadmap', icon: 'target' },
-  { id: 'mca', letter: 'C', label: 'MCA framework', icon: 'list' },
-  { id: 'lca', letter: 'D', label: 'Lifecycle carbon', icon: 'leaf' },
+  { id: 'lca', letter: 'C', label: 'Lifecycle carbon', icon: 'leaf' },
 ];
 
 // Narrative lead-in: the order the work runs in, so a reader meets the
-// sequence before the four methods.
+// sequence before the three methods.
 export const WORK_NARRATIVE = {
   tag: 'Method',
   title: 'The order the work runs in',
   paras: [
     'Emissions work starts by confirming the boundary, grading the data and naming the gaps. The first finding is usually that most emissions sit in the value chain, outside direct operational control, and that decides whether the levers worth modelling sit inside the business or with its suppliers.',
     'I quantify the options before modelling any pathway, because the pathway is built from them. Targets come last, once the pathway exists, so the interim numbers are ones the roadmap can deliver.',
-    'The four methods below follow that order, and the case study at the end runs through all four.',
+    'The three methods below follow that order, and the case study at the end runs from the baseline to the pathway.',
   ],
 };
 
@@ -282,7 +281,7 @@ export const ROADMAP_STAGES = [
   },
   {
     n: 'Stage 03', title: 'Screen options and build the roadmap', obj: 'Objective: narrow options into a sequenced plan',
-    pts: ['Short-list options with stakeholders using MCA (see next tab)', 'Build sequenced roadmap with CAPEX implications by year', 'Set interim targets aligned to SBTi or AASB S2 scenarios', 'Define governance, ownership, and monitoring cadence'],
+    pts: ['Short-list options with stakeholders against agreed criteria', 'Build sequenced roadmap with CAPEX implications by year', 'Set interim targets aligned to SBTi or AASB S2 scenarios', 'Define governance, ownership, and monitoring cadence'],
     note: 'Output: a pathway model whose toggles show how lever choices move the trajectory, gross and net, by scope and business unit.',
   },
 ];
@@ -298,28 +297,6 @@ export const ROADMAP_LEVERS = {
     ['Supplier engagement program', 'Scope 3 Cat 1/4', 'Ongoing', 'CDP supply chain, contractual requirements, capacity building for key suppliers.'],
     ['Asset performance upgrades', 'Scope 3 Cat 13', 'Long-term', 'NABERS ratings, all-electric design, green lease provisions. Aligned to capital planning cycles.'],
     ['Offsetting programs', 'Residual', 'Long-term', 'Applied to residual hard-to-abate emissions only. Not a substitute for reduction.'],
-  ],
-};
-
-export const MCA_INTRO = 'A multi-criteria analysis framework for prioritising decarbonisation initiatives, used to narrow a long-list of options into the roadmap. Stakeholders agree the weightings, and the framework structures the decision they make.';
-
-export const MCA_CRITERIA = [
-  { crit: 'Impact (carbon)', metric: 'Metric: total tCO₂-e reduction to 2050', body: 'Will the option deliver significant carbon reductions towards net zero targets? Primary quantitative screen.' },
-  { crit: 'Cost-effectiveness', metric: 'Metric: net present cost / tCO₂-e avoided', body: 'Is the initiative cost-effective in achieving carbon reductions? Levelised cost of abatement used to identify the efficiency frontier before CAPEX commitments.' },
-  { crit: 'Readiness', metric: 'Metric: technology and commercial maturity', body: 'Is the option technically and commercially ready to deploy at scale? When does it become feasible? Informs sequencing.' },
-  { crit: 'Ability to influence', metric: 'Metric: organisational control vs. external dependency', body: 'Does the organisation have direct ability to act, or are collaboration and third-party decisions required? Determines ownership model.' },
-  { crit: 'Risks and constraints', metric: 'Metric: safety, regulatory, reputational exposure', body: 'Significant safety, licensing, regulatory, or community risks? Go/no-go screen for initiatives with material downside exposure.' },
-  { crit: 'Co-benefits', metric: 'Metric: value beyond carbon savings', body: 'Associated environmental, community, or strategic value beyond carbon savings. Includes resilience, regulatory positioning, and commercial differentiation.' },
-];
-
-export const MCA_ANALYSIS = {
-  caption: 'Further analysis to support prioritisation',
-  head: ['Analysis', 'Purpose', 'Key data sources'],
-  rows: [
-    ['Embodied carbon assessments', 'Quantify upfront emissions by building typology; identify material hotspots and assess impact of material and construction alternatives', 'LCA databases, supplier EPDs, BIM models, QS schedules'],
-    ['Marginal abatement cost curve', 'Prioritise initiatives by cost-effectiveness and scale of emissions reduction', 'Supplier quotes, CAPEX estimates, financial models, market benchmarks'],
-    ['Use-phase performance modelling', 'Project operational emissions over 30 years; validate NABERS and Green Star targets', 'NatHERS, FirstRate5, NABERS forecasting, utility benchmarks'],
-    ['Capital planning alignment', 'Align decarbonisation measures with existing asset lifecycles and CAPEX planning', 'CAPEX plans, maintenance schedules, climate risk assessments'],
   ],
 };
 
@@ -409,7 +386,7 @@ export const CASE_INTRO = 'A composite walk-through of how the work runs, from r
 
 export const CASE_STEPS = [
   { num: '01', title: 'Establish the baseline', body: 'Fuel invoices, meter reads and subcontractor spend vary in quality, so the first job is grading them: metered, estimated, or missing entirely. Then I set the boundaries under operational control and screen the Scope 3 categories for materiality. I write down every exclusion with its reason.', src: 'GHG Protocol · NGER · operational control' },
-  { num: '02', title: 'Build the roadmap', body: 'A long-list runs to dozens of initiatives, most of which will not survive contact with a cost. Each one gets an abatement figure, a cost, and the year it becomes feasible. Stakeholders weight the criteria, the multi-criteria screen ranks what is left, and the survivors are sequenced against the capital plan so the CAPEX lands where the business can carry it.', src: 'MCA framework · marginal abatement cost · capital planning alignment' },
+  { num: '02', title: 'Build the roadmap', body: 'A long-list runs to dozens of initiatives, most of which will not survive contact with a cost. Each one gets an abatement figure, a cost, and the year it becomes feasible. Stakeholders weight the criteria, the multi-criteria screen ranks what is left, and the survivors are sequenced against the capital plan so the CAPEX lands where the business can carry it.', src: 'Weighted screening · marginal abatement cost · capital planning alignment' },
   { num: '03', title: 'Model the pathway', body: 'A toggle-based scenario model in which each lever (grid trajectory, fleet transition, plant electrification) carries its assumption and the source behind it. Leaders can switch levers on and off and see what each one does to the target year.', src: 'DCCEEW 2025 · NVES Act 2024 · CSIRO Net Zero Pathways' },
   { num: '04', title: 'Make it repeatable', body: 'I write the method down before the numbers go anywhere: data sources, boundary decisions, factors and exclusions, each with its reason. Repetitive steps such as supplier matching and fuel sorting move into scripts and templates, so the next reporting cycle reruns the same logic.', src: 'Excel · Python · Envizi' },
 ];
@@ -428,7 +405,7 @@ export const CASE_FIGS = {
     cap: 'illustrative count: initiatives long-listed, quantified, then screened with stakeholders into a sequenced roadmap',
     bars: [
       { label: 'Long-list', n: 27 },
-      { label: 'MCA screen', n: 15 },
+      { label: 'Screened', n: 15 },
       { label: 'Roadmap', n: 9 },
     ],
   },

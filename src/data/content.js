@@ -150,7 +150,7 @@ export const SCENARIO_UI = {
     title: 'Abatement contribution by lever at FY30',
     sub: 'Interim target year \u00b7 tCO\u2082-e avoided vs gross pathway',
   },
-  foot: 'More of the method, shown on illustrative data: emissions baseline, decarbonisation roadmap, multi-criteria prioritisation and lifecycle carbon.',
+  foot: 'More of the method, shown on illustrative data: emissions baseline, decarbonisation roadmap and lifecycle carbon.',
   footCta: 'View work samples \u2192',
 };
 
@@ -210,10 +210,10 @@ export const TOOLS = [
   {
     n: '01', icon: 'chart', color: 'var(--lime)',
     name: 'Work samples', spec: 'work', span: 3, href: 'work/',
-    what: 'Four methods as interactive examples: emissions baseline, decarbonisation roadmap, multi-criteria prioritisation and lifecycle carbon. A composite case study runs through all four.',
-    proves: 'The method I use: boundary and data grading, quantified options, weighted screening, then a sequenced roadmap.',
-    tags: ['Scope 1-3 baseline', 'Multi-criteria analysis', 'Upfront carbon (A1-A5)'],
-    scope: '4 methods · illustrative data, not client data',
+    what: 'Three methods as interactive examples: emissions baseline, decarbonisation roadmap and lifecycle carbon. A composite case study runs from the baseline to the pathway.',
+    proves: 'The method I use: boundary and data grading, quantified options, then a sequenced roadmap.',
+    tags: ['Scope 1-3 baseline', 'Decarbonisation roadmap', 'Upfront carbon (A1-A5)'],
+    scope: '3 methods · illustrative data, not client data',
   },
   {
     n: '02', icon: 'house', color: 'var(--matcha)',

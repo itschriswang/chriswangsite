@@ -5,7 +5,7 @@ import SplitText from '../components/SplitText';
 import { NAV_LINKS } from '../data/content';
 import {
   WORK_INTRO, SCROLL_HINT, TABS, WORK_NARRATIVE, ROADMAP_INTRO, ROADMAP_STAGES, ROADMAP_LEVERS,
-  MCA_INTRO, MCA_CRITERIA, MCA_ANALYSIS, LCA,
+  LCA,
   CASE_HEAD, CASE_INTRO,
 } from './workData';
 import Baseline from './Baseline';
@@ -111,25 +111,6 @@ function RoadmapPanel() {
   );
 }
 
-function McaPanel() {
-  return (
-    <div>
-      <p className="panel-intro">{MCA_INTRO}</p>
-      <div className="mca-grid">
-        {MCA_CRITERIA.map((m) => (
-          <div className="mca" key={m.crit}>
-            <div className="mca-crit">{m.crit}</div>
-            <div className="mca-metric">{m.metric}</div>
-            <div className="mca-body">{m.body}</div>
-          </div>
-        ))}
-      </div>
-      <div className="sec-sub mt2">{MCA_ANALYSIS.caption}</div>
-      <DataTable data={MCA_ANALYSIS} />
-    </div>
-  );
-}
-
 function LcaPanel() {
   return (
     <div>
@@ -211,7 +192,7 @@ function LcaPanel() {
   );
 }
 
-const PANELS = { baseline: Baseline, roadmap: RoadmapPanel, mca: McaPanel, lca: LcaPanel };
+const PANELS = { baseline: Baseline, roadmap: RoadmapPanel, lca: LcaPanel };
 
 export default function WorkApp() {
   const [tab, setTab] = useState('baseline');
@@ -255,7 +236,7 @@ export default function WorkApp() {
 
       <section id="work-samples">
         <div className="canvas">
-          {/* Four samples, one panel at a time: the ARIA tabs contract in full.
+          {/* Three samples, one panel at a time: the ARIA tabs contract in full.
               Roving tabindex makes the strip a single tab stop and the arrows
               move within it, and each tab names the panel it swaps in. The
               roles were here before the keyboard behaviour was, which promised
