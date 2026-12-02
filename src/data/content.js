@@ -123,8 +123,8 @@ export const PIPELINE = [
 export const SCENARIO_UI = {
   // The section headline, at the same size as every other numbered section's.
   // `titleAccent` is the word index SplitText picks out in matcha.
-  title: 'Model the pathway',
-  titleAccent: 2,
+  title: 'Interactive decarbonisation model',
+  titleAccent: 1,
   basis: {
     label: 'Illustrative',
     text: 'Nothing in this model is client data, and no figure in it belongs to an organisation I have worked for. I scaled the operating profiles to published peer disclosures, and each lever names its basis. Read it as a demonstration of method rather than as a result.',
