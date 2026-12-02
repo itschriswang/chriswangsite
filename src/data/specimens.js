@@ -110,19 +110,23 @@ export const SPECIMENS = {
   // Computed by the site's own engine: aggregate(buildSeedProfile())
   // .byCategory in src/footprint/lib/engine.js, over the worked example
   // year (calendar 2026, built from survey answers, December forecast).
-  // Totals 15.4 t CO2e.
+  // Totals 15.4 t CO2e. Re-read 2 December 2026, after the Carbon Wrapped
+  // reveal landed: the worked example did not move. Drawn in the reveal's
+  // look (kind 'wrapped'), so each part names the story ink it takes.
   footprint: {
-    kind: 'stack',
+    kind: 'wrapped',
+    badge: '2026 Carbon Wrapped',
     totalT: 15.4,
+    unit: 't CO\u2082-e',
     parts: [
-      { label: 'Flights', pct: 58.6 },
-      { label: 'Diet', pct: 13.4 },
-      { label: 'Goods', pct: 8.3 },
-      { label: 'Hotel nights', pct: 6.4 },
-      { label: 'Gas', pct: 3.8 },
-      { label: 'Everything else', pct: 9.5 },
+      { label: 'Flights', pct: 58.6, ink: 'peri' },
+      { label: 'Diet', pct: 13.4, ink: 'pink' },
+      { label: 'Goods', pct: 8.3, ink: 'gold' },
+      { label: 'Hotel nights', pct: 6.4, ink: 'lime' },
+      { label: 'Gas', pct: 3.8, ink: 'mid' },
+      { label: 'Everything else', pct: 9.5, ink: 'rest' },
     ],
-    caption: 'One real year, 15.4 t, priced by category',
+    caption: 'My 2026 in carbon, by source',
     basis: 'Derived · the page engine over the worked example',
   },
 
