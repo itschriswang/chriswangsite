@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { prefersReducedMotion } from '../utils/media';
 import { BASELINE_COPY as C, BASELINE_SECTORS, buildSankey } from './workData';
@@ -22,18 +22,8 @@ function SankeyFigure({ sk }) {
     return () => ro.disconnect();
   }, []);
   const html = width ? buildSankey(sk[0], sk[1], sk[2], sk[3], sk[4], sk[5], width) : '';
-  // Reveal via clip-path wipe on first view. Under reduced motion the figure
-  // is simply there.
-  useEffect(() => {
-    const el = wrapRef.current;
-    if (!el) return undefined;
-    if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') { el.classList.add('sk-on'); return undefined; }
-    const io = new IntersectionObserver((es, o) => {
-      es.forEach((e) => { if (e.isIntersecting) { el.classList.add('sk-on'); o.disconnect(); } });
-    }, { threshold: 0.25 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+  // Drawn outright: the work page is a still page, so the figure no longer
+  // wipes in on first view.
   return <div className="sankey-wrap" ref={wrapRef} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 

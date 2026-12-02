@@ -29,10 +29,10 @@
 #work-intro #contour-field{ opacity:0.35; }
 #work-intro .sec-tag{ color:var(--sage-2); }
 #work-intro .sec-tag::before{ color:var(--lime); }
-.wi-title{ font-size:clamp(2.8rem,9.5vw,7rem); line-height:0.82; letter-spacing:-0.05em; margin:1.2rem 0 1.2rem; color:#fff; --split-accent:var(--lime-bright); }
+.wi-title{ font-size:clamp(2.8rem,9.5vw,7rem); line-height:0.92; letter-spacing:-0.05em; margin:1.2rem 0 1.2rem; color:#fff; --split-accent:var(--lime-bright); }
 .wi-title em{ color:var(--lime-bright); font-style:normal; }
 .wi-sub{ font-size:clamp(0.95rem,1.4vw,1.15rem); font-weight:400; color:rgba(255,255,255,0.78); max-width:560px; line-height:1.7; margin-bottom:1.75rem; }
-.wi-back{ font-family:var(--sans); font-size:12px; padding:0.65rem 0; letter-spacing:0; color:rgba(255,255,255,0.72); text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; transition:color 0.3s var(--ease); }
+.wi-back{ font-family:var(--sans); font-size:15px; min-height:44px; padding:0.65rem 0; letter-spacing:0; color:rgba(255,255,255,0.72); text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; transition:color 0.3s var(--ease); }
 .wi-back:hover{ color:var(--lime-bright); }
 .wi-back span{ color:var(--lime-bright); }
 
@@ -47,8 +47,8 @@
 /* ---- Tabs: segmented pill control (reference-inspired) ---- */
 #work-samples{ background:var(--bg); padding:clamp(2rem,5vw,3.5rem) 0 clamp(3rem,7vw,5rem); }
 .tabs{ display:inline-flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:2.5rem; padding:0.4rem; background:var(--lime-wash); border:1px solid rgba(94,107,30,0.16); border-radius:var(--r-pill); max-width:100%; }
-.tab{ font-family:var(--sans); font-size:12px; letter-spacing:0; border:none; background:transparent; color:var(--w-ink2); cursor:pointer; white-space:nowrap; transition:color 0.3s var(--ease),background 0.3s var(--ease),box-shadow 0.3s var(--ease); font-weight:600; padding:0.6rem 1.15rem; border-radius:var(--r-pill); display:inline-flex; align-items:center; }
-.tab.on{ color:var(--lime-bright); background:var(--forest); box-shadow:0 6px 16px rgba(39,46,9,0.18); }
+.tab{ font-family:var(--sans); font-size:12px; letter-spacing:0; border:none; background:transparent; color:var(--w-ink2); cursor:pointer; white-space:nowrap; transition:color 0.3s var(--ease),background 0.3s var(--ease); font-weight:600; padding:0.6rem 1.15rem; border-radius:var(--r-pill); display:inline-flex; align-items:center; }
+.tab.on{ color:var(--lime-bright); background:var(--forest); }
 @media (hover:hover){ .tab:hover:not(.on){ color:var(--forest); background:rgba(255,255,255,0.6); } }
 .tab-lt{ font-family:var(--disp); font-size:0.95rem; font-weight:700; color:var(--forest-ink); margin-right:0.4rem; transition:color 0.2s; }
 .tab.on .tab-lt{ color:var(--lime-bright); }
@@ -60,7 +60,7 @@
    The LCA panel's claim and system boundary share the same frame
    (.lca-card), so both panels open on one card rather than a card in one
    and a loose banner in the other. */
-.baseline-tool, .lca-card{ background:var(--white); border:1px solid var(--rule-dk); border-radius:var(--r-lg); overflow:hidden; margin-bottom:2rem; box-shadow:0 1px 2px rgba(39,46,9,0.05); }
+.baseline-tool, .lca-card{ background:var(--white); border:1px solid var(--rule-dk); border-radius:var(--r-lg); overflow:hidden; margin-bottom:2rem; }
 /* Selector sits at the top of the card as a clean control strip, connected to
    the claim and the scope split below by a hairline, not a heavy divider. */
 .baseline-ctrl{ display:flex; align-items:center; gap:0.75rem 1rem; background:var(--white); padding:1rem 1.5rem; border-bottom:1px solid var(--rule-lt); flex-wrap:wrap; }
@@ -68,17 +68,17 @@
 /* The pill-tab tray (same control as .tabs above): each option is its own
    pill inside a padded lime-wash tray, so wrapped rows never clip against a
    shared rounded container the way the old joined segment did on phones. */
-.baseline-seg{ display:inline-flex; flex-wrap:wrap; gap:0.35rem; padding:0.35rem; background:var(--lime-wash); border:1px solid rgba(94,107,30,0.16); border-radius:var(--r-lg); max-width:100%; }
-.baseline-seg button{ font-family:var(--mono); font-size:12px; font-weight:600; background:transparent; border:none; border-radius:var(--r-pill); color:var(--w-ink2); min-height:32px; padding:0.45rem 0.95rem; cursor:pointer; transition:background 0.2s,color 0.2s,box-shadow 0.2s; white-space:nowrap; }
+.baseline-seg{ display:inline-flex; flex-wrap:wrap; gap:0.35rem; max-width:100%; }
+.baseline-seg button{ font-family:var(--sans); font-size:15px; font-weight:600; background:transparent; border:none; border-radius:var(--r-pill); color:var(--w-ink2); min-height:32px; padding:0.45rem 0.95rem; cursor:pointer; transition:background 0.2s,color 0.2s; white-space:nowrap; }
 @media (hover:hover){ .baseline-seg button:hover:not(.on){ background:rgba(255,255,255,0.6); color:var(--forest); } }
-.baseline-seg button.on{ background:var(--forest); color:var(--lime-bright); box-shadow:0 4px 12px rgba(39,46,9,0.16); }
+.baseline-seg button.on{ background:var(--forest); color:var(--lime-bright); }
 
 /* The banner is a flat band; the card around it supplies the corners. */
 .bl-banner{ background:var(--lime-wash); padding:1.6rem; border-bottom:1px solid var(--rule-lt); }
 .bl-claim{ font-style:normal; font-weight:700; font-size:clamp(0.95rem,2vw,1.3rem); color:var(--slate); line-height:1.3; max-width:600px; margin-bottom:0.65rem; }
-.bl-meta{ font-family:var(--mono); font-size:12px; line-height:1.6; color:var(--w-ink2); letter-spacing:0.04em; }
+.bl-meta{ font-family:var(--sans); font-size:14px; line-height:1.6; color:var(--w-ink2); letter-spacing:0; }
 
-.scope-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:1px; background:var(--rule-dk); border:1px solid var(--rule-dk); margin-bottom:2rem; border-radius:var(--r-xl); overflow:hidden; box-shadow:var(--shadow-soft); }
+.scope-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:1px; background:var(--rule-dk); border:1px solid var(--rule-dk); margin-bottom:2rem; border-radius:var(--r-xl); overflow:hidden; }
 @media(min-width:560px){ .scope-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
 /* Inside the tool card the split is a connected footer, not a separate box. */
 .baseline-tool .scope-grid{ border:none; border-radius:0; margin-bottom:0; }
@@ -105,17 +105,16 @@
 /* The SVG is drawn at the container's measured width (buildSankey), so it
    never needs to scroll and its labels hold at 12px or more. */
 .sk-svg{ display:block; width:100%; height:auto; overflow:visible; }
-.sk-svg text{ font-family:var(--mono); }
+.sk-svg text{ font-family:var(--sans); }
+.sk-svg text.sk-num{ font-family:var(--mono); }
 .sk-acc{ fill:var(--accent-ink); }
 .sk-ink{ fill:var(--slate); }
 .sk-t-acc{ fill:var(--forest-ink); }
 .sk-t-mute{ fill:var(--w-ink2); }
 .sk-t-strong{ fill:var(--slate); }
-.sankey-wrap svg{ clip-path:inset(0 100% 0 0); }
-.sankey-wrap.sk-on svg{ clip-path:inset(0 0 0 0); transition:clip-path 1.2s var(--ease); }
 
 /* ---- Implication tiles ---- */
-.impl-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:1px; background:var(--rule-dk); border:1px solid var(--rule-dk); margin-top:2rem; border-radius:var(--r-xl); overflow:hidden; box-shadow:var(--shadow-soft); }
+.impl-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:1px; background:var(--rule-dk); border:1px solid var(--rule-dk); margin-top:2rem; border-radius:var(--r-xl); overflow:hidden; }
 @media(min-width:560px){ .impl-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
 /* Insight cards: flat white cells on the shared hairline grid. No accent
    stub on the top edge (a short stripe is still a stripe) and no hover wash,
@@ -125,7 +124,7 @@
 .impl-body{ font-size:0.8rem; font-weight:400; color:var(--w-ink2); line-height:1.65; }
 
 /* ---- Roadmap stages ---- */
-.stage-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:1px; background:var(--rule-dk); border:1px solid var(--rule-dk); margin-bottom:2rem; align-items:stretch; border-radius:var(--r-xl); overflow:hidden; box-shadow:var(--shadow-soft); }
+.stage-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:1px; background:var(--rule-dk); border:1px solid var(--rule-dk); margin-bottom:2rem; align-items:stretch; border-radius:var(--r-xl); overflow:hidden; }
 @media(min-width:600px){ .stage-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
 .stage{ background:var(--white); padding:1.5rem; display:flex; flex-direction:column; height:100%; }
 .stage-n{ font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--w-ink2); margin-bottom:0.4rem; font-weight:600; }
@@ -139,11 +138,11 @@
 /* ---- Tables ---- */
 /* overscroll-behavior-x keeps a swipe that runs off the end of the table inside
    the table rather than triggering the browser's back navigation. */
-.scroll-x{ overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; border:1px solid var(--rule-dk); border-radius:var(--r-lg); box-shadow:var(--shadow-soft); }
+.scroll-x{ overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; border:1px solid var(--rule-dk); border-radius:var(--r-lg); }
 /* The frame is a focusable region (tabIndex 0) so the keyboard can scroll it;
    keep its rounded corners under the global focus ring. */
 .scroll-x:focus-visible{ border-radius:var(--r-lg); }
-.scroll-hint{ font-family:var(--mono); font-size:12px; color:var(--w-ink2); margin-top:0.55rem; letter-spacing:0.02em; }
+.scroll-hint{ font-family:var(--sans); font-size:14px; color:var(--w-ink2); margin-top:0.55rem; letter-spacing:0; }
 .scroll-hint span{ color:var(--forest-ink); }
 .c-table{ width:100%; border-collapse:collapse; font-size:0.82rem; }
 /* Flat forest header: the green-to-grey gradient read as noise at this height.
@@ -160,12 +159,12 @@
 @media(max-width:559px){ .c-table.cols-4 td:last-child{ min-width:15rem; } }
 
 /* ---- MCA ---- */
-.mca-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:1px; background:var(--rule-dk); border:1px solid var(--rule-dk); margin-bottom:2rem; border-radius:var(--r-xl); overflow:hidden; box-shadow:var(--shadow-soft); }
+.mca-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:1px; background:var(--rule-dk); border:1px solid var(--rule-dk); margin-bottom:2rem; border-radius:var(--r-xl); overflow:hidden; }
 @media(min-width:560px){ .mca-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(min-width:800px){ .mca-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
 .mca{ background:var(--white); padding:1.5rem; }
 .mca-crit{ font-weight:700; font-size:0.88rem; color:var(--slate); margin-bottom:0.2rem; }
-.mca-metric{ font-family:var(--mono); font-size:12px; color:var(--accent-ink); letter-spacing:0.02em; margin-bottom:0.4rem; font-weight:600; }
+.mca-metric{ font-family:var(--sans); font-size:13px; color:var(--accent-ink); letter-spacing:0; margin-bottom:0.4rem; font-weight:600; }
 .mca-body{ font-size:0.8rem; font-weight:400; color:var(--w-ink2); line-height:1.6; }
 
 /* ---- Lifecycle modules ---- */
@@ -184,7 +183,7 @@
 .lcm-label{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--w-ink2); line-height:1.3; font-weight:600; overflow-wrap:break-word; }
 .lcm.out .lcm-label{ font-weight:400; }
 .lcm-legend{ display:flex; gap:0.5rem 1.25rem; margin-top:0.75rem; flex-wrap:wrap; }
-.lcm-leg-item{ display:flex; align-items:center; gap:0.4rem; font-family:var(--mono); font-size:12px; color:var(--w-ink2); font-weight:600; }
+.lcm-leg-item{ display:flex; align-items:center; gap:0.4rem; font-family:var(--sans); font-size:13px; color:var(--w-ink2); font-weight:600; }
 .lcm-leg-dot{ width:8px; height:8px; flex-shrink:0; }
 .lcm-leg-dot.act{ background:var(--matcha); } .lcm-leg-dot.not{ background:rgba(181,196,43,0.35); } .lcm-leg-dot.oot{ background:repeating-linear-gradient(135deg,var(--rule-dk) 0 2px,var(--bg) 2px 4px); outline:1px solid var(--rule-dk); }
 .lc-modwrap{ background:var(--white); padding:1.25rem 1.5rem; }
@@ -199,7 +198,7 @@
 @media(max-width:559px){ .s3-row{ grid-template-columns:minmax(0,1fr) 44px 100px; } }
 .s3-row:last-child{ border-bottom:none; }
 .s3-name{ font-size:0.82rem; font-weight:600; color:var(--slate); }
-.s3-sub{ font-family:var(--mono); font-size:12px; color:var(--w-ink2); display:block; font-weight:400; }
+.s3-sub{ font-family:var(--sans); font-size:13px; color:var(--w-ink2); display:block; font-weight:400; }
 .s3-pct{ font-family:var(--mono); font-size:0.8rem; font-weight:600; color:var(--accent-ink); text-align:right; }
 .s3-bar-wrap{ height:4px; background:var(--rule-lt); overflow:hidden; }
 /* One series: the hotspot line carries the accent, the rest share one quiet
@@ -208,7 +207,7 @@
 .s3-row.lead .s3-bar-fill{ background:var(--matcha); }
 
 /* ---- Benchmark ---- */
-.bench-wrap{ margin:1.5rem 0 2rem; padding:1.35rem 1.5rem; background:var(--white); border:1px solid var(--rule-dk); border-radius:var(--r-xl); box-shadow:var(--shadow-soft); }
+.bench-wrap{ margin:1.5rem 0 2rem; padding:1.35rem 1.5rem; background:var(--white); border:1px solid var(--rule-dk); border-radius:var(--r-xl); }
 .bench-head{ font-family:var(--sans); font-size:12px; letter-spacing:0; line-height:1.5; color:var(--slate); margin-bottom:1.25rem; font-weight:600; }
 .bench-scale{ position:relative; height:64px; margin-bottom:1.75rem; }
 .bench-bar-bg{ position:absolute; top:24px; left:0; right:0; height:8px; background:var(--rule-lt); }
@@ -230,9 +229,9 @@
 .bench-tick{ position:absolute; top:0; transform:translateX(-50%); font-family:var(--mono); font-size:12px; color:var(--w-ink2); }
 .bench-tick:first-child{ transform:none; }
 .bench-tick:last-child{ transform:translateX(-100%); }
-.bench-note{ font-family:var(--mono); font-size:12px; color:var(--w-ink2); line-height:1.6; margin-top:0.75rem; }
+.bench-note{ font-family:var(--sans); font-size:14px; letter-spacing:0; color:var(--w-ink2); line-height:1.6; margin-top:0.75rem; }
 .bench-legend{ display:flex; gap:1.25rem; margin-top:0.65rem; flex-wrap:wrap; }
-.bench-leg-item{ display:flex; align-items:center; gap:0.4rem; font-family:var(--mono); font-size:12px; color:var(--w-ink2); font-weight:600; }
+.bench-leg-item{ display:flex; align-items:center; gap:0.4rem; font-family:var(--sans); font-size:13px; color:var(--w-ink2); font-weight:600; }
 .bench-leg-line{ width:16px; height:2px; flex-shrink:0; }
 
 .sec-sub{ font-family:var(--sans); font-size:12px; letter-spacing:0; line-height:1.5; color:var(--w-ink2); margin-bottom:0.75rem; margin-top:2.5rem; font-weight:600; }
@@ -244,55 +243,54 @@
 @media(min-width:880px){ .scrolly{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
 /* Pinned under the sticky nav by its measured height (--nav-h), not a
    hardcoded offset, so a taller bar never covers the figure. */
-.scrolly-fig{ position:sticky; top:calc(var(--nav-h) + 1.5rem); align-self:start; background:linear-gradient(155deg,var(--lime-wash) 0%,var(--sage-soft) 100%); border:1px solid var(--rule-dk); min-height:400px; padding:2rem; overflow:hidden; z-index:2; border-radius:var(--r-2xl); box-shadow:var(--shadow-soft); }
-@media(max-width:879px){ .scrolly-fig{ top:calc(var(--nav-h) + 0.5rem); min-height:300px; margin-bottom:1rem; } }
-.sfig{ position:absolute; inset:2rem; opacity:0; transform:translateY(14px); transition:opacity 0.45s var(--ease),transform 0.45s var(--ease); pointer-events:none; display:flex; flex-direction:column; justify-content:center; }
-.sfig.on{ opacity:1; transform:none; }
+.scrolly-fig{ position:sticky; top:calc(var(--nav-h) + 1.5rem); align-self:start; background:linear-gradient(155deg,var(--lime-wash) 0%,var(--sage-soft) 100%); border:1px solid var(--rule-dk); min-height:400px; padding:2rem; overflow:hidden; z-index:2; border-radius:var(--r-2xl); }
+.sfig{ position:absolute; inset:2rem; visibility:hidden; pointer-events:none; display:flex; flex-direction:column; justify-content:center; }
+.sfig.on{ visibility:visible; }
+/* Below 880px the shared sticky frame goes, and each phase's figure sits
+   under its own step as a plain, static panel. */
+.sstep-fig{ display:none; }
+@media(max-width:879px){
+  .scrolly-fig{ display:none; }
+  .sstep-fig{ display:block; margin-top:1.25rem; padding:1.25rem; background:var(--lime-wash); border:1px solid var(--rule-dk); border-radius:var(--r-lg); }
+  /* The step title sits right above, so the figure's own kicker would repeat it. */
+  .sstep-fig .sfig-kick{ display:none; }
+  .sstep-fig .sfig-big{ font-size:clamp(2.6rem,12vw,3.4rem); }
+  .sstep-fig .sfig-cap{ margin-bottom:1rem; }
+}
 .sfig-kick{ font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--w-ink2); margin-bottom:0.9rem; font-weight:600; }
 .sfig-big{ font-family:var(--disp); font-weight:700; font-size:clamp(3.6rem,7.4vw,5.6rem); line-height:0.88; letter-spacing:-0.045em; color:var(--forest); margin-bottom:0.5rem; }
-.sfig-cap{ font-family:var(--mono); font-size:12px; color:var(--w-ink2); letter-spacing:0.04em; line-height:1.6; margin-bottom:1.4rem; max-width:340px; }
+.sfig-cap{ font-family:var(--sans); font-size:14px; color:var(--w-ink2); letter-spacing:0; line-height:1.6; margin-bottom:1.4rem; max-width:340px; }
 .sfig-bars{ display:flex; flex-direction:column; gap:0.55rem; }
 .sfig-bar-row{ display:grid; grid-template-columns:88px minmax(0,1fr) 48px; gap:0.6rem; align-items:center; }
 .sfig-bar-lbl{ font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--w-ink2); }
 .sfig-bar{ height:6px; background:var(--rule-lt); overflow:hidden; }
 /* The fill grows by transform, not width, so the reveal never runs layout. */
-.sfig-bar i{ display:block; height:100%; background:var(--matcha); width:var(--w); transform:scaleX(0); transform-origin:left; transition:transform 0.9s var(--ease) 0.2s; }
+.sfig-bar i{ display:block; height:100%; background:var(--matcha); width:var(--w); }
 .sfig-bar.muted i{ background:var(--rule-dk); }
-.sfig.on .sfig-bar i{ transform:none; }
 .sfig-bar-val{ font-family:var(--mono); font-size:12px; color:var(--slate); text-align:right; }
 .sfig-chart{ width:100%; max-width:380px; }
 .sfig-cap-end{ margin-top:1rem; margin-bottom:0; }
-.sfig-path{ fill:none; stroke:var(--matcha); stroke-width:2; stroke-dasharray:420; stroke-dashoffset:420; transition:stroke-dashoffset 1.4s var(--ease) 0.25s; }
-.sfig.on .sfig-path{ stroke-dashoffset:0; }
+.sfig-path{ fill:none; stroke:var(--matcha); stroke-width:2; }
 .sfig-bau{ fill:none; stroke:var(--subtle); stroke-width:1; stroke-dasharray:4 4; }
 .sfig-grid{ stroke:var(--rule-lt); stroke-width:1; }
 .sfig-t{ font-family:var(--mono); fill:var(--w-ink2); }
+.sfig-t-lbl{ font-family:var(--sans); }
 .sfig-t-acc{ fill:var(--accent-ink); font-weight:600; }
 .sfig-checks{ list-style:none; display:flex; flex-direction:column; gap:0.5rem; }
-.sfig-checks li{ font-family:var(--mono); font-size:12px; color:var(--w-ink2); letter-spacing:0.03em; padding-left:1.3rem; position:relative; opacity:0; transform:translateX(-8px); transition:opacity 0.4s var(--ease),transform 0.4s var(--ease); }
+.sfig-checks li{ font-family:var(--sans); font-size:14px; color:var(--w-ink2); letter-spacing:0; padding-left:1.3rem; position:relative; }
 .sfig-checks li::before{ content:'\2713'; position:absolute; left:0; color:var(--matcha); font-weight:700; }
-.sfig.on .sfig-checks li{ opacity:1; transform:none; }
-.sfig.on .sfig-checks li:nth-child(1){ transition-delay:0.25s; } .sfig.on .sfig-checks li:nth-child(2){ transition-delay:0.4s; } .sfig.on .sfig-checks li:nth-child(3){ transition-delay:0.55s; }
-.sfig-dots{ position:absolute; right:1.1rem; top:1.1rem; display:flex; gap:0.4rem; z-index:3; }
-.sfig-dot{ width:6px; height:6px; border-radius:50%; background:var(--rule-dk); transition:background 0.3s; }
-.sfig-dot.on{ background:var(--matcha); }
 .sstep{ min-height:72vh; display:flex; flex-direction:column; justify-content:center; padding:3rem 0; }
-@media(max-width:879px){ .sstep{ min-height:60vh; } }
+@media(max-width:879px){ .sstep{ min-height:0; padding:1.5rem 0; } .sstep:first-child{ padding-top:0; } }
 /* Solid numerals: the old hollow outline was a 1.25px stroke that failed
    contrast and read as decoration. */
 .sstep-num{ font-family:var(--disp); font-weight:500; font-size:2rem; line-height:1; color:var(--mid); margin-bottom:0.8rem; letter-spacing:-0.03em; font-variant-numeric:tabular-nums; }
 .sstep-title{ font-family:var(--disp); font-size:clamp(1.15rem,2.5vw,1.5rem); font-weight:700; color:var(--slate); margin-bottom:0.75rem; line-height:1.2; }
 .sstep-body{ font-size:0.88rem; font-weight:400; color:var(--w-ink2); line-height:1.8; max-width:480px; }
-.sstep-src{ font-family:var(--mono); font-size:12px; line-height:1.5; color:var(--accent-ink); letter-spacing:0.05em; margin-top:0.9rem; font-weight:600; }
+.sstep-src{ font-family:var(--mono); font-size:12px; line-height:1.5; color:var(--accent-ink); letter-spacing:0; margin-top:0.9rem; font-weight:600; }
 
-/* Reduced motion: the Sankey is simply drawn, the case-study figures swap
-   without travel, and nothing waits on a transition to become readable. */
+/* Reduced motion: the page's few hover transitions go too. The Sankey and
+   the case-study figures carry no motion at all. */
 @media (prefers-reduced-motion:reduce){
-  .sankey-wrap svg, .sankey-wrap.sk-on svg{ clip-path:none; transition:none; }
-  .sfig, .sfig-bar i, .sfig-path, .sfig-checks li{ transition:none; }
-  .sfig{ transform:none; }
-  .sfig-bar i{ transform:none; }
-  .sfig-checks li{ opacity:1; transform:none; }
   .tab, .baseline-seg button, .wi-back, .c-table tbody tr{ transition:none; }
 }
 
@@ -300,4 +298,73 @@
 @media (pointer:coarse), (max-width:680px){
   .tab, .baseline-seg button{ min-height:44px; }
   .wi-back{ min-height:44px; }
+}
+
+/* ---- Phones ----
+   The method tabs and the profile chooser become one sideways-scrolling
+   underline strip each, the stacked card grids run edge to edge as rows
+   between hairlines, body text steps up to a reading size, and the seams
+   between sections close up. */
+@media(max-width:559px){
+  .tabs{
+    display:flex; flex-wrap:nowrap; gap:0; padding:0; background:none; border:none; border-radius:0;
+    border-bottom:1px solid var(--rule-dk); overflow-x:auto; overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none; margin-bottom:1.75rem;
+    max-width:none; margin-inline:calc(-1 * var(--gut)); padding-inline:var(--gut);
+  }
+  .tabs::-webkit-scrollbar{ display:none; }
+  .tab{ font-size:15px; min-height:44px; padding:0 0.9rem; border-radius:0; flex:0 0 auto; border-bottom:2px solid transparent; margin-bottom:-1px; }
+  .tab:first-child{ padding-left:0; }
+  .tab.on{ background:none; color:var(--slate); border-bottom-color:var(--accent-ink); }
+  .tab.on .tab-lt{ color:var(--accent-ink); }
+
+  /* Stacked grids: rows between hairlines, no corners, no side borders. */
+  .impl-grid, .mca-grid, .page-work .scope-grid:not(.baseline-tool .scope-grid){
+    margin-inline:calc(-1 * var(--gut)); border-radius:0; border-left:none; border-right:none;
+  }
+  .impl, .mca, .page-work .scope-grid:not(.baseline-tool .scope-grid) .scope-cell{ padding:1.25rem var(--gut); }
+}
+@media(max-width:599px){
+  .stage-grid{ margin-inline:calc(-1 * var(--gut)); border-radius:0; border-left:none; border-right:none; }
+  .stage{ padding:1.25rem var(--gut); }
+}
+
+@media(max-width:680px){
+  /* Profile chooser: the same underline strip as the tabs. */
+  .baseline-ctrl{ display:block; padding:0.9rem 0 0; }
+  .baseline-ctrl-lbl{ display:block; font-size:13px; padding:0 1.25rem 0.25rem; }
+  .baseline-seg{
+    display:flex; flex-wrap:nowrap; gap:0; overflow-x:auto; overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:0 1.25rem;
+  }
+  .baseline-seg::-webkit-scrollbar{ display:none; }
+  .baseline-seg button{ flex:0 0 auto; min-height:44px; padding:0 0.8rem; border-radius:0; border-bottom:2px solid transparent; }
+  .baseline-seg button:first-child{ padding-left:0; }
+  .baseline-seg button.on{ background:none; color:var(--slate); border-bottom-color:var(--accent-ink); }
+  .bl-banner{ padding:1.25rem; }
+
+  /* Scope cells: the figure on the left across two rows, tag and body on
+     the right, so each cell is about half its stacked height. */
+  .scope-cell:has(.scope-pct){ display:grid; grid-template-columns:5.25rem minmax(0,1fr); column-gap:1rem; align-items:start; padding:1rem 1.25rem; }
+  .scope-cell:has(.scope-pct) .scope-pct{ grid-column:1; grid-row:1 / span 2; font-size:1.75rem; margin:0; }
+  .scope-cell:has(.scope-pct) .scope-tag{ grid-column:2; grid-row:1; }
+  .scope-cell:has(.scope-pct) .scope-body{ grid-column:2; grid-row:2; }
+
+  /* Reading sizes. */
+  .scope-body, .impl-body, .mca-body, .stage-pts li, .sstep-body, .panel-intro, .stage-note, .sk-sub{ font-size:0.9375rem; line-height:1.6; }
+  .scope-tag, .stage-n, .stage-obj, .sfig-kick, .sfig-bar-lbl, .sfig-bar-val, .lc-modwrap-head, .s3-head span, .bench-head, .sec-sub, .sk-kicker, .c-table thead th, .bench-mark-label, .bench-tick, .sstep-src{ font-size:13px; }
+  .c-table{ font-size:0.875rem; }
+  .s3-name{ font-size:0.9375rem; }
+  .impl-head, .stage-title, .mca-crit{ font-size:1rem; }
+
+  /* Section rhythm. */
+  #work-intro{ padding:3rem 0; }
+  #work-narrative{ padding:3rem 0 0.5rem; }
+  #work-samples{ padding:2rem 0 3rem; }
+  #casestudy{ padding:3rem 0; }
+  .w-title{ margin:0.75rem 0 1.1rem; }
+  .wi-title{ margin:0.9rem 0; }
+  .sankey-band{ padding:2.5rem var(--gut); }
+  .scrolly{ margin-top:1.5rem; }
+  .sec-sub{ margin-top:2rem; }
 }
