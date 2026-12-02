@@ -119,7 +119,7 @@ export const TOTAL = {
   chipsLabel: 'Tap a category to watch it take shape',
   chipsHint: 'Tap a category to watch it take shape.',
   kicker: { example: 'My {fy} in carbon', own: 'Your {fy} in carbon' },
-  unit: 'tonnes of greenhouse gas',
+  unit: 'tonnes CO₂-e',
   // One instant everyday anchor beside the number, so the unit means
   // something in the same breath it is read. "Equivalent to", so it never
   // reads as trips actually taken.
@@ -131,8 +131,10 @@ export const TOTAL = {
     over: 'Over the 2.5 t climate-safe share for one person.',
     within: 'Inside the 2.5 t climate-safe share for one person.',
   },
-  // The "-e", explained once, in a line.
-  eNote: 'Every greenhouse gas, counted as carbon dioxide (CO₂-e).',
+  // The unit, explained once, in a line: what CO₂-e is, and that it is the
+  // unit everyone reports in, so the visitor meets it rather than a home-made
+  // stand-in.
+  eNote: 'CO₂-e is the global standard: every greenhouse gas, counted as carbon dioxide.',
   // The guess, settled. Shown only when a guess was locked in; "close" is
   // within ten percent either way. The verdict line above already says where
   // the year sits against 2.5 t, so these only settle the guess.
