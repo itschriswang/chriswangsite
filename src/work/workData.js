@@ -7,7 +7,7 @@
 export const WORK_INTRO = {
   tag: 'Work samples',
   title: ['Methods', 'in practice'],
-  sub: 'Three methods I use, each shown as an interactive example on illustrative data. Select a tab to open one. The delivered work, with its outcomes, is on the profile page.',
+  sub: 'Three methods I use, each shown as an interactive example on illustrative data. The delivered work, with its outcomes, is on the profile page.',
   back: 'Back to profile',
 };
 
@@ -37,9 +37,8 @@ export const WORK_NARRATIVE = {
 export const BASELINE_COPY = {
   profileLabel: 'Operating profile',
   scopeTags: ['Scope 1: direct', 'Scope 2: electricity', 'Scope 3: value chain'],
-  figKicker: 'Fig. A · Emissions flow · FY25 baseline',
   figHead: ['Where the footprint', 'flows'],
-  figSub: 'Scope 1-3 distribution and the Scope 3 category breakdown for the selected organisation type. The value chain dominates, which is why reduction starts with suppliers and design choices.',
+  figSub: 'The FY25 baseline split by scope, and the Scope 3 categories behind it, for the selected organisation type. The value chain dominates, which is why reduction starts with suppliers and design choices.',
 };
 
 export const BASELINE_SECTORS = {

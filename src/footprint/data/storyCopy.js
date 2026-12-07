@@ -54,7 +54,7 @@ export const COVER = {
   // mine only if they ask for it.
   gate: {
     h1: 'Your year in carbon',
-    sub: 'Answer a few questions about your flights, driving, power and food, and get your year back in tonnes, Wrapped style. About three minutes. Your answers stay in your browser.',
+    sub: 'Answer a few questions about your flights, driving, power and food, and get your year back in tonnes, Wrapped style. About three minutes.',
     start: 'Start your audit',
     example: 'Or see mine first',
   },
@@ -326,7 +326,7 @@ export const OUTRO = {
   // mine only if they ask for it.
   gate: {
     h1: 'Your year in carbon',
-    sub: 'Answer a few questions about your flights, driving, power and food, and get your year back in tonnes, Wrapped style. About three minutes. Your answers stay in your browser.',
+    sub: 'Answer a few questions about your flights, driving, power and food, and get your year back in tonnes, Wrapped style. About three minutes.',
     start: 'Start your audit',
     example: 'Or see mine first',
   },
@@ -352,7 +352,7 @@ export const SHARE_ST = {
     share: 'Share',
     shareHint: 'Opens your phone\'s share menu.',
     save: 'Save image',
-    saveHint: 'Saves the PNG, ready to post yourself.',
+    saveHint: 'Saves the image, ready to post yourself.',
     saved: 'Saved to your device.',
     shared: 'Shared.',
     close: 'Close',
@@ -377,7 +377,7 @@ export const SHARE_ST = {
     pickLabel: 'Cards to include',
     limit: 'Three at most. Take one out to add another.',
     previewAlt: 'Preview of the landscape post',
-    note: '1200 × 900 · LinkedIn and X',
+    note: 'Also fits X',
     // Under the headline: what the tool is, and where to find it, in the
     // sharer's voice like the headline.
     line: 'My flights, driving, power and food, added up in tonnes.',

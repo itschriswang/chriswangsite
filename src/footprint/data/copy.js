@@ -11,7 +11,7 @@ export const INTRO = {
   h1b: 'carbon',
   h1Accent: 0,
   paras: [
-    'Answer a few questions about your flights, driving, power bills and food. Each answer is priced with a published emission factor, and the year adds up in tonnes, month by month. It takes about three minutes, and your answers stay in this browser.',
+    'Answer a few questions about your flights, driving, power bills and food. Each answer is priced with a published emission factor, and the year adds up in tonnes, month by month. It takes about three minutes.',
   ],
   // The reassurance chips said what the paragraph above now says in a sentence.
   chips: [],
@@ -48,7 +48,7 @@ export const DASH = {
   // estimate note when the year was not over.
   tagLine: 'The detail',
   title: ['The working', 'numbers'],
-  sub: 'The reveal above is the short version. This is the detail behind it: the exact totals, the year month by month, and the split by category. The worked example is calendar 2026, built from the same survey you can take; your own audit runs on the calendar year or your last twelve complete months, whichever you pick.',
+  sub: 'The exact totals, the year month by month, and the split by category. The worked example is calendar 2026, built from the same survey you can take; your own audit runs on the calendar year or your last twelve complete months, whichever you pick.',
   kpis: {
     total: 'total',
     range: '{low} to {high} t, allowing for estimates. Real bills tighten this range',
@@ -102,7 +102,7 @@ export const PLAN = {
   // to, so say so rather than let "3 changes on" contradict the needle above.
   subExample: 'A sandbox, priced against my own audited numbers above. It opens with the three changes I have committed to already on; the flight ones are still off. Flip any of them and see the year I could have had. Offsets and green-power products are left out of the options: they retire certificates; the activity still happens.',
   tableTitle: 'Flip the switches',
-  tableSub: 'Turn a change on and the total above updates. Each card shows what changes, roughly how much it would save in a year, and how hard it would be.',
+  tableSub: 'What each change involves, roughly how much it would save in a year, and how hard it would be.',
   toggleOn: 'On',
   toggleOff: 'Try it',
   na: 'Not relevant here',
@@ -515,7 +515,7 @@ export const METHOD = {
     title: 'How the everyday equivalences are worked out',
     paras: [
       'The reveal offers the total re-counted in everyday things: beef burgers, flat whites, hot showers, dryer loads, kilometres of driving, phone charges and a familiar domestic flight. Each is the same tonnes divided by a per-item figure, stated with its assumptions in the table below. They are display conversions only: they never change any number, and the units are things a person chooses.',
-      'Where an equivalence depends on the grid or a fuel it derives live from the same factor tables the calculator prices from, with the NSW grid and metro gas as the stated reference case. The food items use Poore & Nemecek 2018 means, the same source as the per-kilogram reference table. The reveal also invites a guess at the total before it lands; the guess is kept on the page for the comparison and stored nowhere.',
+      'Where an equivalence depends on the grid or a fuel it is worked out from the same factor tables the calculator prices from, with the NSW grid and metro gas as the stated reference case. The food items use Poore & Nemecek 2018 means, the same source as the per-kilogram reference table. The reveal also invites a guess at the total before it lands; the guess is kept with the audit for the comparison.',
     ],
   },
   factorsTitle: 'The factors it uses',
@@ -606,7 +606,7 @@ export const NAV_UI = { menuOpen: 'Open menu', menuClose: 'Close menu' };
 
 // Transient UI feedback, previously inline in components.
 export const TOASTS = {
-  shareCopied: 'Link copied. It carries your total and biggest categories, nothing else.',
+  shareCopied: 'Link copied. It shows your total and biggest categories, nothing else.',
   sharePrompt: 'Copy your share link:',
   auditDeleted: 'Your answers are deleted.',
   auditLive: 'Your year is ready.',
@@ -618,14 +618,14 @@ export const FRIEND = {
   // {who} is a possessive ("Ada's") or empty for an unnamed link.
   overlay: 'Overlay {who}{label}',
   someone: 'the shared ',
-  note: 'The shared link carries the total and the top four categories only, so smaller categories show no diamond.',
+  note: 'A shared year shows only its total and top four categories, so smaller categories have no diamond.',
   forget: 'Forget the shared link',
 };
 
 export const SHARE = {
   // {who} is a possessive ("Ada's" or "My"); {label} is the period.
   bannerTitle: '{who} {label} carbon emissions',
-  bannerBody: 'Someone shared their year in carbon with you. The link carries their total and categories only.',
+  bannerBody: 'Someone shared their year in carbon with you: their total and biggest categories, nothing else.',
   // The character verdict carried on the link, when the sharer's audit had one.
   readsAs: 'A year that reads as',
   // The nudge that converts a viewer into a player.

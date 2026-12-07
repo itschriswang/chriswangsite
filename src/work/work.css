@@ -17,12 +17,12 @@
 .page-work p{ text-wrap:pretty; }
 
 /* ---- Intro ---- */
-/* The intro opens the way the home page does: the --night ground with one
-   soft plum glow, white type, lime on a single word. The tree rings stay a
+/* The intro opens the way the home page does: the flat --night ground,
+   white type, lime on a single word. The tree rings stay a
    home-page signature; the contour field carries the backdrop here, in its
    dark tone. */
 #work-intro{
-  background:radial-gradient(55% 70% at 0% 0%, rgba(232,83,152,0.16), transparent 65%), var(--night);
+  background:var(--night);
   color:#fff; border-bottom:1px solid rgba(255,255,255,0.14);
   padding:clamp(3.5rem,9vw,6rem) 0 clamp(3rem,7vw,5rem); overflow:hidden; position:relative;
 }
@@ -94,10 +94,8 @@
 .scope-body{ font-size:0.8rem; font-weight:400; color:var(--w-ink2); line-height:1.6; }
 
 /* ---- Sankey band (full-bleed) ---- */
-.sankey-band{ width:100vw; margin-left:calc(50% - 50vw); background:linear-gradient(150deg,var(--lime-soft),var(--lime-wash) 55%,var(--bg)); border-top:1px solid var(--rule-dk); border-bottom:1px solid var(--rule-dk); padding:clamp(2.5rem,6vw,4.5rem) var(--gut); position:relative; overflow:hidden; }
-.sankey-band::before{ content:''; position:absolute; inset:0; opacity:0.05; background-image:repeating-linear-gradient(0deg,transparent,transparent 40px,var(--slate) 40px,var(--slate) 41px),repeating-linear-gradient(90deg,transparent,transparent 40px,var(--slate) 40px,var(--slate) 41px); pointer-events:none; }
+.sankey-band{ width:100vw; margin-left:calc(50% - 50vw); background:var(--lime-wash); border-top:1px solid var(--rule-dk); border-bottom:1px solid var(--rule-dk); padding:clamp(2.5rem,6vw,4.5rem) var(--gut); position:relative; overflow:hidden; }
 .sankey-band-inner{ position:relative; }
-.sk-kicker{ font-family:var(--sans); font-size:12px; letter-spacing:0; color:var(--forest-ink); margin-bottom:1rem; font-weight:600; }
 .sk-head{ font-size:clamp(1.8rem,5vw,3.4rem); color:var(--slate); margin-bottom:0.9rem; }
 .sk-head em{ font-style:normal; color:var(--forest-ink); }
 .sk-sub{ font-size:0.85rem; font-weight:400; color:var(--w-ink2); line-height:1.7; max-width:560px; margin-bottom:1.5rem; }
@@ -235,7 +233,7 @@
 @media(min-width:880px){ .scrolly{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
 /* Pinned under the sticky nav by its measured height (--nav-h), not a
    hardcoded offset, so a taller bar never covers the figure. */
-.scrolly-fig{ position:sticky; top:calc(var(--nav-h) + 1.5rem); align-self:start; background:linear-gradient(155deg,var(--lime-wash) 0%,var(--sage-soft) 100%); border:1px solid var(--rule-dk); min-height:400px; padding:2rem; overflow:hidden; z-index:2; border-radius:var(--r-2xl); }
+.scrolly-fig{ position:sticky; top:calc(var(--nav-h) + 1.5rem); align-self:start; background:var(--lime-wash); border:1px solid var(--rule-dk); min-height:400px; padding:2rem; overflow:hidden; z-index:2; border-radius:var(--r-2xl); }
 .sfig{ position:absolute; inset:2rem; visibility:hidden; pointer-events:none; display:flex; flex-direction:column; justify-content:center; }
 .sfig.on{ visibility:visible; }
 /* Below 880px the shared sticky frame goes, and each phase's figure sits
@@ -344,7 +342,7 @@
 
   /* Reading sizes. */
   .scope-body, .impl-body, .stage-pts li, .sstep-body, .panel-intro, .stage-note, .sk-sub{ font-size:0.9375rem; line-height:1.6; }
-  .scope-tag, .stage-n, .stage-obj, .sfig-kick, .sfig-bar-lbl, .sfig-bar-val, .lc-modwrap-head, .s3-head span, .bench-head, .sec-sub, .sk-kicker, .c-table thead th, .bench-mark-label, .bench-tick, .sstep-src{ font-size:13px; }
+  .scope-tag, .stage-n, .stage-obj, .sfig-kick, .sfig-bar-lbl, .sfig-bar-val, .lc-modwrap-head, .s3-head span, .bench-head, .sec-sub, .c-table thead th, .bench-mark-label, .bench-tick, .sstep-src{ font-size:13px; }
   .c-table{ font-size:0.875rem; }
   .s3-name{ font-size:0.9375rem; }
   .impl-head, .stage-title{ font-size:1rem; }

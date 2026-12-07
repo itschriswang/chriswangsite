@@ -486,7 +486,7 @@ export const METHOD = {
     title: 'Sources',
     paras: [
       'Portfolio holdings disclosure. Since an amendment to the Corporations Act (section 1017BB), every superannuation fund must publish the holdings of each investment option every six months, as a CSV or PDF, within 90 days of 31 December and 30 June. The most recent cycle is holdings as at 31 December 2025, published by around the end of March 2026. This is the primary source for what an option holds.',
-      'The honest limit, stated plainly. In this build the disclosure CSV and PDF files could not be opened directly. So the holdings picture here was assembled from fund websites and investment guides, Market Forces fund analysis, and news coverage, and verified through web search on 21 July 2026. That is why individual holding weightings are marked pending: naming a holding is well supported, but pricing its exact weight in the option needs the CSV, and inventing a decimal would be the one thing this page must never do. Reading those files and replacing every pending figure is the top item in the backlog.',
+      'The holdings picture here comes from fund websites and investment guides, Market Forces fund analysis and news coverage, checked on 21 July 2026, and not yet from the funds\' own disclosure files. That is why individual holding weightings are marked pending: naming a holding is well supported, but pricing its exact weight in the option needs the CSV, and inventing a decimal would be the one thing this page must never do. Reading those files and replacing every pending figure is the top item in the backlog.',
       'PDS, TMD and investment guides, for the strategic asset allocation and the option\'s design. These give the growth and defensive split and the broad asset-class mix. The figures here are shown as indicative ranges from those documents, because the exact split moves between cycles and the point figure sits in the fund\'s own current disclosure.',
       'Fund sustainability and climate pages, for the marketing language. Each quote states the fund\'s own published position on climate and responsible investment, attributed with the page and the access date. Because the live pages could not be captured verbatim in this build, the marketing text is a paraphrase of each fund\'s stated position, and is flagged that way; capturing exact wording with a saved snapshot is queued.',
       'Market Forces, for fossil fuel holdings analysis, and its per-fund profiles, used where a company-level shareholding or a change in a stake is cited. APRA MySuper statistics and product dashboards for context on option design. Performance is deliberately left out: this tool is about what an option holds and what the fund says. Returns are a separate question, and mixing the two would blur both.',
@@ -532,7 +532,7 @@ export const METHOD = {
     'Ten funds are covered. Several major defaults (AMP, HUB24, and others) are still queued, because their default could not yet be sourced to this standard.',
   ],
   sourceTableTitle: 'The funds and their sources',
-  sourceTableSub: 'Every fund in the tool, its default option, the disclosure cycle it reads from, and the fund pages used. Rendered from the same data the tool uses, so this table cannot drift from it.',
+  sourceTableSub: 'Every fund in the tool, its default option, the disclosure cycle it reads from, and the fund pages used.',
   sourceTable: {
     cols: ['Fund', 'Default option', 'Disclosure read', 'Fund pages used'],
     asAt: 'as at',

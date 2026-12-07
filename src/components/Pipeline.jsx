@@ -57,7 +57,7 @@ function PipeRow({ item, open, onToggle }) {
 export default function Pipeline() {
   const [openStep, setOpenStep] = useState(null);
   return (
-    <div className="pipeline" aria-label="Capability pipeline">
+    <div className="pipeline" aria-label="How the work fits together">
       {PIPELINE.map((item) => (
         <PipeRow
           key={item.step}

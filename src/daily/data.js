@@ -578,9 +578,9 @@ export const INTRO = {
   h1b: 'one a day',
   paras: [
     'The Year in Carbon reveal was a one-off: audit a year, see where it went. This turns the same instinct into a daily habit. Two small puzzles, a new one every day, played in under a minute each. One trains your gut feel for the size of things. The other trains your ear for a dodgy green claim.',
-    'They share nothing but this page. Each keeps its own streak and its own shareable result. No account and no server: your streaks live in this browser and nowhere else.',
+    'They share nothing but this page. Each keeps its own streak and its own shareable result. No account needed, and your streaks stay on this device.',
   ],
-  chips: ['New puzzle daily', 'No account', 'Stays in your browser', 'Two streaks to keep'],
+  chips: ['New puzzle daily', 'No account', 'Two streaks to keep'],
 };
 
 // The band that holds both game cards (DailyApp.jsx).
@@ -678,7 +678,7 @@ export const METHOD = {
       icon: 'target',
       title: 'Guess the Footprint: the numbers',
       paras: [
-        'Wherever an item also exists in the site\'s Year in Carbon model, its answer is derived live from the very same factor tables the footprint engine prices from: the DCCEEW National Greenhouse Accounts Factors 2025 for electricity, gas and fuels, the UK Government (DEFRA) conversion factors for flights, hotels and freight, and Poore & Nemecek 2018 for food. Flights are priced exactly as the calculator prices them: great-circle distance uplifted 8%, doubled for the return, at the economy factor with radiative forcing counted. Clothing uses the per-item ADEME life-cycle figures. So a factor refresh moves this game in the same change.',
+        'Wherever an item also exists in the site\'s Year in Carbon model, its answer comes from the same factor tables Year in Carbon prices from: the DCCEEW National Greenhouse Accounts Factors 2025 for electricity, gas and fuels, the UK Government (DEFRA) conversion factors for flights, hotels and freight, and Poore & Nemecek 2018 for food. Flights are priced exactly as the calculator prices them: great-circle distance uplifted 8%, doubled for the return, at the economy factor with radiative forcing counted. Clothing uses the per-item ADEME life-cycle figures. So a factor refresh moves this game in the same change.',
         'A handful of items sit outside the model: a year of streaming, a year of dog food, a pint of beer. Those carry a published external source and are marked an estimate on the reveal. Two of them were read back against the original documents on 13 August 2026. The streaming figure is the Carbon Trust\'s European average for 2020, about 55 g an hour on a 2018-vintage European grid, and the paper itself warns those figures are not designed to be representative of any given scenario, so an Australian hour on a dirtier grid runs higher. The dog-food figure is the median of 316 Brazilian commercial dry diets in Pedrinelli et al. 2022, a worked illustration for a 10 kg dog. Every card states its unit assumption plainly, for example "one seat, economy" or "one occupied room-night at the country average". Numbers are rounded to the confidence behind them.',
       ],
     },
@@ -702,7 +702,7 @@ export const METHOD = {
       title: 'The daily rotation',
       paras: [
         'One puzzle per calendar day, in Australia/Melbourne time, the same for everyone. The day index counts days from a fixed launch date, and the day\'s puzzle is item number (day index modulo pool size) in each frozen pool. Once you play, the result locks for the day: no do-overs, and the next puzzle unlocks at midnight Melbourne time.',
-        'Streaks count consecutive days played and scored; miss a day and the streak resets to zero. Each card also shows the last 28 days as a grid, filled by how each day scored, so the streak number has the run behind it in view. Your streaks, your best runs, your play counts and that history (the last 120 days, as a day number and a score, nothing else) are stored in this browser\'s local storage under versioned keys, and never sent anywhere. Clear your browser data and they are gone, which is the trade for keeping all of it on your device.',
+        'Streaks count consecutive days played and scored; miss a day and the streak resets to zero. Each card also shows the last 28 days as a grid, filled by how each day scored, so the streak number has the run behind it in view. Your streaks, your best runs, your play counts and that history (the last 120 days, as a day number and a score, nothing else) are kept on this device and never sent anywhere. Clear your browser data and they are gone, which is the trade for keeping all of it on your device.',
       ],
     },
   ],

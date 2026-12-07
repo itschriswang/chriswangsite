@@ -323,7 +323,7 @@ export function runModel(scn) {
     head: 'These levers land FY30 at ',
     value: Math.round(net30 / 1000) + 'k tCO₂-e',
     tail: ', ' + rel + ', avoiding ' + avoided + 'k t against business-as-usual, ' + verdict,
-    note: 'Headline recalculates from your lever settings · FY30 interim target year · illustrative figures',
+    note: 'FY30 interim target year · illustrative figures',
   };
 
   // Contribution bars at FY30 (the interim target year).

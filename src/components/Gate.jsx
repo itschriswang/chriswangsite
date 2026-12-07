@@ -40,7 +40,6 @@ export default function Gate({ children, tool, home = '../' }) {
     <main className="gate">
       <div className="gate-card">
         <a href={home} className="gate-mark" aria-label={GATE.homeAria}><Wordmark /></a>
-        <div className="gate-eyebrow">{GATE.eyebrow}</div>
         <h1 className="display gate-title">{name || GATE.title}</h1>
         <p className="gate-body">{GATE.body}</p>
         <form className="gate-form" onSubmit={onSubmit}>
