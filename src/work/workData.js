@@ -7,7 +7,7 @@
 export const WORK_INTRO = {
   tag: 'Work samples',
   title: ['Methods', 'in practice'],
-  sub: 'Three methods I use, each shown as an interactive example on illustrative data. Select a tab to open one. The delivered work, with its outcomes, is on the profile page.',
+  sub: 'Three methods I use, each shown as an interactive example on illustrative data. The delivered work, with its outcomes, is on the profile page.',
   back: 'Back to profile',
 };
 

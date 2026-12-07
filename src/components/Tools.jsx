@@ -25,21 +25,11 @@ export default function Tools() {
           </div>
         </div>
 
-        <ul className="tools-rules">
-          {TOOLS_INTRO.rules.map((r) => (
-            <li className="tools-rule" key={r.head}>
-              <div className="tools-rule-head">{r.head}</div>
-              <p className="tools-rule-body">{r.body}</p>
-            </li>
-          ))}
-        </ul>
-
         <div className="tools-grid">
           {TOOLS.map((t, i) => <ToolCard tool={t} index={i} key={t.href} />)}
         </div>
 
-        <p className="tools-note">{TOOLS_INTRO.note}</p>
-        <p className="tools-note tools-bench">{TOOLS_INTRO.bench}</p>
+        <p className="tools-note">{TOOLS_INTRO.bench}</p>
       </div>
     </section>
   );

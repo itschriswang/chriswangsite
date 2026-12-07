@@ -138,7 +138,7 @@ export const SCENARIO_UI = {
   frameGrowth: 'Growth',
   // The three steps, in reading order: controls on the left, result on the right.
   steps: [
-    { num: 'Step 1', title: 'Choose an operating profile', sub: 'Each profile loads a different emissions mix and its own set of abatement levers.' },
+    { num: 'Step 1', title: 'Choose an operating profile', sub: 'Each profile has its own emissions mix and its own set of abatement levers.' },
     { num: 'Step 2', title: 'Set the abatement levers', sub: 'Card colours match the wedges in the chart.' },
     { num: 'Step 3', title: 'Read the result', sub: 'The headline recalculates as you move the levers.' },
   ],
@@ -172,23 +172,7 @@ export const TOOLS_INTRO = {
   title: ['Working', 'tools'],
   paras: [
     'Work samples walks through how I build an emissions baseline and a decarbonisation roadmap, on illustrative data. Year in Carbon works out a person\'s own footprint from what they enter, using cited factors.',
-    'Each card\'s chart uses that tool\'s own data, and says underneath where the data comes from.',
   ],
-  rules: [
-    {
-      icon: 'list', head: 'Every figure sourced or labelled',
-      body: 'A sourced figure carries its source and the date it was read. Estimates and illustrative figures say so, at the number.',
-    },
-    {
-      icon: 'book', head: 'Each tool states its basis',
-      body: 'Method, boundary, exclusions and update cadence sit on the page.',
-    },
-    {
-      icon: 'house', head: 'Your data stays with you',
-      body: 'Year in Carbon runs in your browser, and what you enter stays there.',
-    },
-  ],
-  note: 'The decarbonisation model above follows the same rules.',
   // Work in progress, by role and not by result. The tool itself is not
   // published until its data is verified.
   bench: 'On the bench: a tracker that reads ASX50 net zero claims against reported emissions.',
@@ -251,13 +235,13 @@ export const PRIVATE_TOOLS = [
     what: 'What the big default super options hold and where the sector exposure sits, put next to what each fund says about sustainability in its own marketing.',
     proves: 'Turning a statutory disclosure obligation into something a member can read, with a confidence flag on every field and a last-verified date per fund.',
     tags: ['s1017BB holdings', 'Sector exposure', 'Confidence flags'],
-    scope: '10 funds · MySuper default options · methodology on its own route',
+    scope: '10 funds · MySuper default options · methodology on its own page',
   },
   {
     n: '04', icon: 'bolt', color: 'var(--lime-bright)',
     name: 'Grid Intensity', spec: 'grid', span: 4, href: '../grid/',
     what: 'Reads the live National Electricity Market fuel mix and answers one question: run it now, or wait. Then explains the factor a business would report against.',
-    proves: 'Scope 2 accounting taught properly, location-based against market-based, with GreenPower, PPAs and LGC surrender all in the toggle.',
+    proves: 'Scope 2 accounting taught properly, location-based against market-based, with GreenPower, PPAs and LGC surrender all counted.',
     tags: ['Live AEMO data', 'Scope 2', 'Market vs location'],
     scope: '5 NEM regions live · WA and NT named as out of scope',
   },
@@ -272,10 +256,10 @@ export const PRIVATE_TOOLS = [
   {
     n: '06', icon: 'clock', color: 'var(--amber)',
     name: 'Sustainability Daily', spec: 'daily', span: 3, href: '../daily/',
-    what: 'Two daily puzzles: guess the footprint, and call the greenwash. Both rotate deterministically by date, and streaks stay in your browser.',
+    what: 'Two daily puzzles: guess the footprint, and call the greenwash. A new pair every day, and a streak for each.',
     proves: 'Making a factor set legible to a non-specialist, and applying the ACCC greenwashing principles consistently enough to survive being graded every day.',
-    tags: ['ACCC principles', 'Shared factor set', 'No server'],
-    scope: '33 footprint items · 30 claims · figures derived from the footprint model',
+    tags: ['ACCC principles', 'Shared factor set', 'Daily streaks'],
+    scope: '33 footprint items · 30 claims · figures derived from the Year in Carbon factors',
   },
 ];
 

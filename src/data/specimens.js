@@ -127,7 +127,7 @@ export const SPECIMENS = {
       { label: 'Everything else', pct: 9.5, ink: 'rest' },
     ],
     caption: 'My 2026 in carbon, by source',
-    basis: 'Derived · the page engine over the worked example',
+    basis: 'Derived · my 2026 worked example, on the cited factors',
   },
 
   // From src/progress/data.js → CHAPTERS, id 'emissions'. 24.5% below the
@@ -154,6 +154,6 @@ export const SPECIMENS = {
     benchmarkKg: 2500,
     benchmarkLabel: '2.5 t · a 1.5°C year',
     caption: 'Guess the footprint, then see the factor',
-    basis: 'Derived · the same factor set the footprint model uses',
+    basis: 'Derived · the same factor set Year in Carbon uses',
   },
 };
