@@ -266,7 +266,6 @@ export const PRIVATE_TOOLS = [
 // The passphrase screen in front of the drafts, shared by /lab/ and by each
 // draft's own page (see src/components/Gate.jsx).
 export const GATE = {
-  eyebrow: 'Not published',
   title: 'Still on the bench',
   body: 'This one is not finished enough to show. If you have the passphrase, it opens from here and stays open on this browser for thirty days.',
   label: 'Passphrase',
