@@ -1054,6 +1054,36 @@ section { position:relative; }
   max-width:11ch;
 }
 
+/* MISREGISTRATION (December 2026). Two colour plates slip out from under a
+   figure and settle back into register, like a print run lining up. A
+   transition, never a resting state: it always ends in register, so it never
+   reads as data. Two places only: the footer wordmark, when a pointer or the
+   keyboard enters the footer, and the Year in Carbon total as it lands
+   (.st-total-num in story.css). Drawn as text-shadow under the full-ink glyph,
+   so the DOM and the notch's measured text range are untouched, and the
+   box-shadow ban below does not reach it. --mr-d is the starting offset,
+   --mr-a and --mr-b the two plates. */
+/* Run linear: the stops already trace a settle that overshoots once and
+   damps out, and an easing curve would apply to each segment on its own. */
+@keyframes misregister{
+  0%{ text-shadow:calc(-1 * var(--mr-d)) calc(-0.2 * var(--mr-d)) 0 var(--mr-a), var(--mr-d) calc(0.2 * var(--mr-d)) 0 var(--mr-b); }
+  18%{ text-shadow:calc(-0.6 * var(--mr-d)) calc(-0.12 * var(--mr-d)) 0 var(--mr-a), calc(0.6 * var(--mr-d)) calc(0.12 * var(--mr-d)) 0 var(--mr-b); }
+  36%{ text-shadow:calc(-0.22 * var(--mr-d)) calc(-0.04 * var(--mr-d)) 0 var(--mr-a), calc(0.22 * var(--mr-d)) calc(0.04 * var(--mr-d)) 0 var(--mr-b); }
+  54%{ text-shadow:calc(0.1 * var(--mr-d)) 0 0 var(--mr-a), calc(-0.1 * var(--mr-d)) 0 0 var(--mr-b); }
+  72%{ text-shadow:calc(-0.03 * var(--mr-d)) 0 0 var(--mr-a), calc(0.03 * var(--mr-d)) 0 0 var(--mr-b); }
+  100%{ text-shadow:0 0 0 transparent, 0 0 0 transparent; }
+}
+.footer-wordmark{ --mr-d:0.06em; --mr-a:var(--indigo); --mr-b:var(--berry); }
+/* The home page is still at rest, so this answers input rather than scroll:
+   a cursor entering the footer, or keyboard focus landing in it. Touch gets
+   nothing, because a tap on a footer link is already leaving the page. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .footer-card:hover .footer-wordmark{ animation:misregister 0.9s linear both; }
+}
+@media (prefers-reduced-motion:no-preference){
+  .footer-card:has(:focus-visible) .footer-wordmark{ animation:misregister 0.9s linear both; }
+}
+
 /* Full width, so the button lines up with the card's right edge rather than
    floating mid-card. */
 .footer-cta{ display:flex; align-items:center; justify-content:space-between; gap:1.4rem 2rem; flex-wrap:wrap; }

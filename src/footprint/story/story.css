@@ -336,6 +336,13 @@ html.st-snap { scroll-snap-type: y proximity; }
 }
 .st-total-copy { display: flex; flex-direction: column; align-items: center; }
 .st-total-num { font-size: min(clamp(5rem, 2rem + 17vw, 13rem), 26svh); }
+/* The total settles into register as it lands: two plates slip out from under
+   the figure and close up while it counts (keyframes and the rule in
+   global.css, MISREGISTRATION). Set once, on arrival, by TotalReveal; under
+   reduced motion the class is never set and the figure prints in register. */
+.st-total-num { --mr-d: 0.07em; --mr-a: var(--indigo); --mr-b: var(--berry); }
+.st-total-num.st-mr { animation: misregister 1.4s linear both; }
+@media (prefers-reduced-motion: reduce) { .st-total-num.st-mr { animation: none; } }
 .st-total-stage { display: flex; flex-direction: column; align-items: center; }
 .st-total-fieldbox { position: relative; width: 100%; height: min(24svh, 440px); }
 .st-cat-hint { font-family: var(--sans); font-size: 0.8125rem; font-weight: 600; color: var(--hd); margin: 0.4rem 0 0; min-height: 1.3em; }

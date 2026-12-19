@@ -422,6 +422,9 @@ export function TotalReveal({ d, voice, guess, reduced }) {
   const [hoverCat, setHoverCat] = useState(null);
   const focusCat = pinnedCat ?? hoverCat;
   const focusName = focusCat ? (d.ranked.find((c) => c.id === focusCat) || {}) : null;
+  // Set once, as the figure lands: the colour plates settle into register
+  // while it counts (.st-mr in story.css). Never set under reduced motion.
+  const [landed, setLanded] = useState(false);
 
   return (
     <section className="st-moment st-total" id="st-total" data-tone="lime" aria-label="The total">
@@ -430,10 +433,11 @@ export function TotalReveal({ d, voice, guess, reduced }) {
         <motion.div className="st-total-copy" initial="hidden" whileInView="visible" viewport={inView}>
           <Kicker>{fill(TOTAL.kicker[voice], { fy: d.fy })}</Kicker>
           <motion.div
-            className="st-big st-total-num"
+            className={'st-big st-total-num' + (landed ? ' st-mr' : '')}
             initial={reduced ? false : { scale: 0.7, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true, margin: '-20% 0px' }}
+            onViewportEnter={() => { if (!reduced) setLanded(true); }}
             transition={{ type: 'spring', stiffness: 90, damping: 18, mass: 0.7 }}
           >
             {reduced ? fmtT(d.total, 1) : <CountUp value={d.total} decimals={1} duration={1.4} />}
