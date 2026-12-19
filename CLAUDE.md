@@ -173,16 +173,17 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   other place is the Year in Carbon intro, which carries the same field as a
   pulsing disc of the worked example's year (one dot to 10 kg, or the next round weight up, 20, 25, 50, when a heavy year would pass the dot ceiling). Do not scatter
   either motif onto pages where it would not carry its meaning.
-- **Misregistration is a transition, in two places.** Two colour plates slip
-  out from under a figure and settle back into register, like a print run
-  lining up (asked for in December 2026). It always ends in register, so it
-  never reads as data, and it is never a resting state. It lives in two places
-  only: the footer wordmark, when a cursor enters the footer or keyboard focus
-  lands in it (never on scroll, because the profile and work pages are still at
-  rest), and the Year in Carbon total as it lands, once, while it counts. The
-  keyframes (`misregister`) and the footer rule sit under MISREGISTRATION in
-  `global.css`; the total's rule is `.st-total-num.st-mr` in `story.css`. The
-  plates are `--indigo` and `--berry`, never red and cyan, drawn as
+- **Dispersion is a transition, in two places.** Light through a prism: four
+  bands of the palette, in spectrum order (berry, amber, a pale violet, indigo),
+  fan out from a figure with a soft bloom behind them and fold back under it
+  (asked for in December 2026, from a photographed light leak). It always ends
+  clean, so it never reads as data, and it is never a resting state. It lives
+  in two places only: the footer wordmark, when a cursor enters the footer or
+  keyboard focus lands in it (never on scroll, because the profile and work
+  pages are still at rest), and the Year in Carbon total as it lands, once,
+  while it counts. The keyframes (`disperse`) and the footer rule sit under
+  DISPERSION in `global.css`; the total's rule is `.st-total-num.st-mr` in
+  `story.css`. The bands are palette colours, never a stock rainbow, drawn as
   `text-shadow` under the full-ink glyph, so contrast holds and the footer
   notch's measured text range is untouched. Skipped under reduced motion. Do
   not spread it to headings, other figures, charts or share cards, and do not
@@ -319,7 +320,7 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   `MotionGlobalConfig.skipAnimations`, so no reveals, counters, magnetic pulls
   or drifting canvases; headings no longer split into letters. The one moving
   thing they keep answers input, not scroll: the footer wordmark's
-  misregistration (see above). The footprint
+  dispersion (see above). The footprint
   page keeps motion only in its reveal story, the survey and the pulsing dots
   in its intro (the one ambient element, kept on purpose: it pauses off-screen
   and is a still disc under reduced motion). No decorative

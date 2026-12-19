@@ -422,8 +422,9 @@ export function TotalReveal({ d, voice, guess, reduced }) {
   const [hoverCat, setHoverCat] = useState(null);
   const focusCat = pinnedCat ?? hoverCat;
   const focusName = focusCat ? (d.ranked.find((c) => c.id === focusCat) || {}) : null;
-  // Set once, as the figure lands: the colour plates settle into register
-  // while it counts (.st-mr in story.css). Never set under reduced motion.
+  // Set once, as the figure lands: the palette fans out from it like light
+  // through a prism and folds back while it counts (.st-mr in story.css).
+  // Never set under reduced motion.
   const [landed, setLanded] = useState(false);
 
   return (

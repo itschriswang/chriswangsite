@@ -336,12 +336,15 @@ html.st-snap { scroll-snap-type: y proximity; }
 }
 .st-total-copy { display: flex; flex-direction: column; align-items: center; }
 .st-total-num { font-size: min(clamp(5rem, 2rem + 17vw, 13rem), 26svh); }
-/* The total settles into register as it lands: two plates slip out from under
-   the figure and close up while it counts (keyframes and the rule in
-   global.css, MISREGISTRATION). Set once, on arrival, by TotalReveal; under
-   reduced motion the class is never set and the figure prints in register. */
-.st-total-num { --mr-d: 0.07em; --mr-a: var(--indigo); --mr-b: var(--berry); }
-.st-total-num.st-mr { animation: misregister 1.4s linear both; }
+/* The total lands through a prism: the palette fans out from the figure and
+   folds back under it while it counts (keyframes and the rule in global.css,
+   DISPERSION). Set once, on arrival, by TotalReveal; under reduced motion the
+   class is never set and the figure prints clean. */
+.st-total-num {
+  --sp-d: 0.12em; --sp-1: var(--berry); --sp-2: var(--amber); --sp-3: var(--st-peri); --sp-4: var(--indigo);
+  --sp-glow: rgba(255, 255, 255, 0.5);
+}
+.st-total-num.st-mr { animation: disperse 1.6s linear both; }
 @media (prefers-reduced-motion: reduce) { .st-total-num.st-mr { animation: none; } }
 .st-total-stage { display: flex; flex-direction: column; align-items: center; }
 .st-total-fieldbox { position: relative; width: 100%; height: min(24svh, 440px); }
