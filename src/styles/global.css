@@ -1061,16 +1061,18 @@ section { position:relative; }
    keyboard enters the footer, and the Year in Carbon total as it lands
    (.st-total-num in story.css). Drawn as text-shadow under the full-ink glyph,
    so the DOM and the notch's measured text range are untouched, and the
-   box-shadow ban below does not reach it. --mr-d is the starting offset,
+   box-shadow ban below does not reach it. --mr-d is the widest offset,
    --mr-a and --mr-b the two plates. */
-/* Run linear: the stops already trace a settle that overshoots once and
-   damps out, and an easing curve would apply to each segment on its own. */
+/* Run linear: the stops already trace a split that opens fast, overshoots
+   once on the way back and damps out, and an easing curve would apply to each
+   segment on its own. */
 @keyframes misregister{
-  0%{ text-shadow:calc(-1 * var(--mr-d)) calc(-0.2 * var(--mr-d)) 0 var(--mr-a), var(--mr-d) calc(0.2 * var(--mr-d)) 0 var(--mr-b); }
-  18%{ text-shadow:calc(-0.6 * var(--mr-d)) calc(-0.12 * var(--mr-d)) 0 var(--mr-a), calc(0.6 * var(--mr-d)) calc(0.12 * var(--mr-d)) 0 var(--mr-b); }
-  36%{ text-shadow:calc(-0.22 * var(--mr-d)) calc(-0.04 * var(--mr-d)) 0 var(--mr-a), calc(0.22 * var(--mr-d)) calc(0.04 * var(--mr-d)) 0 var(--mr-b); }
-  54%{ text-shadow:calc(0.1 * var(--mr-d)) 0 0 var(--mr-a), calc(-0.1 * var(--mr-d)) 0 0 var(--mr-b); }
-  72%{ text-shadow:calc(-0.03 * var(--mr-d)) 0 0 var(--mr-a), calc(0.03 * var(--mr-d)) 0 0 var(--mr-b); }
+  0%{ text-shadow:0 0 0 transparent, 0 0 0 transparent; }
+  8%{ text-shadow:calc(-1 * var(--mr-d)) calc(-0.2 * var(--mr-d)) 0 var(--mr-a), var(--mr-d) calc(0.2 * var(--mr-d)) 0 var(--mr-b); }
+  24%{ text-shadow:calc(-0.6 * var(--mr-d)) calc(-0.12 * var(--mr-d)) 0 var(--mr-a), calc(0.6 * var(--mr-d)) calc(0.12 * var(--mr-d)) 0 var(--mr-b); }
+  40%{ text-shadow:calc(-0.22 * var(--mr-d)) calc(-0.04 * var(--mr-d)) 0 var(--mr-a), calc(0.22 * var(--mr-d)) calc(0.04 * var(--mr-d)) 0 var(--mr-b); }
+  56%{ text-shadow:calc(0.1 * var(--mr-d)) 0 0 var(--mr-a), calc(-0.1 * var(--mr-d)) 0 0 var(--mr-b); }
+  74%{ text-shadow:calc(-0.03 * var(--mr-d)) 0 0 var(--mr-a), calc(0.03 * var(--mr-d)) 0 0 var(--mr-b); }
   100%{ text-shadow:0 0 0 transparent, 0 0 0 transparent; }
 }
 .footer-wordmark{ --mr-d:0.06em; --mr-a:var(--indigo); --mr-b:var(--berry); }
