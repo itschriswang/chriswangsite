@@ -276,9 +276,8 @@ export const EXPERIENCE_INTRO = {
 
 export const EXPERIENCE = [
   {
-    // No logo yet: entries without one show a text eyebrow instead.
     mark: 'A', clr: 'assemble',
-    eyebrow: 'Property', eyebrowIcon: 'building',
+    logo: 'assemble-logo.png', logoClass: 'logo-assemble', logoAlt: 'Assemble logo', logoW: 606, logoH: 132,
     org: 'Assemble', dept: 'Build-to-rent housing',
     roles: [{ title: 'ESG Manager', date: 'Jan 2027 to present' }],
   },
