@@ -968,7 +968,8 @@ section { position:relative; }
 .exp-hd{ display:grid; gap:1rem; }
 @media(min-width:640px){ .exp-hd{ grid-template-columns:1fr auto; align-items:start; } }
 .exp-logo{ display:block; width:auto; object-fit:contain; object-position:left center; margin-bottom:0.75rem; height:26px; }
-.exp-logo.logo-assemble{ height:22px; } .exp-logo.logo-downer{ height:30px; } .exp-logo.logo-wsp{ height:20px; } .exp-logo.logo-defence{ height:56px; margin-left:-6px; }
+/* The logo stands in for the company name, so each is sized to carry the entry. */
+.exp-logo.logo-assemble{ height:28px; } .exp-logo.logo-downer{ height:38px; } .exp-logo.logo-wsp{ height:26px; } .exp-logo.logo-defence{ height:56px; margin-left:-6px; }
 .exp-org-name{ font-family:var(--sans); font-size:1.35rem; font-weight:700; color:var(--slate); line-height:1.1; margin-bottom:0.1rem; }
 .exp-dept{ font-size:0.8rem; color:var(--mid); font-weight:400; margin-bottom:0.6rem; }
 /* A credential held in the role (e.g. Green Star AP at WSP): a quiet mono line under the team. */
