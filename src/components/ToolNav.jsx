@@ -1,5 +1,5 @@
 // Shared chrome for the standalone tool pages, all of them drafts now:
-// /grid/, /super/, /targets/, /fashion/, /progress/ and /daily/ keep the site's
+// /grid/, /super/, /targets/, /progress/ and /daily/ keep the site's
 // chrome behind their gate so they read as part of the portfolio. Same pattern
 // as the footprint pages' Nav: the site-wide
 // NAV_LINKS with hrefs prefixed back to the site root, plus the compact

@@ -10,8 +10,8 @@ import { rmSync } from 'fs';
 // /year-in-carbon/method/). The old /footprint/ addresses are forwarding
 // pages in public/footprint/, so links already shared keep working.
 //
-// The drafts (the /lab/ index and the six tools it gates: /targets/,
-// /fashion/, /super/ with /super/method/, /grid/, /progress/ and /daily/) are
+// The drafts (the /lab/ index and the five tools it gates: /targets/,
+// /super/ with /super/method/, /grid/, /progress/ and /daily/) are
 // NOT in the production build. They hold unfinished claims about named
 // companies and funds, and the passphrase in front of them is a curtain in a
 // static site, not a lock (src/lib/gate.js), so the only way to keep them off
@@ -26,7 +26,6 @@ const PUBLIC_PAGES = {
   footprintMethod: 'year-in-carbon/method/index.html',
 };
 const DRAFT_PAGES = {
-  fashion: 'fashion/index.html',
   grid: 'grid/index.html',
   daily: 'daily/index.html',
   superHoldings: 'super/index.html',
@@ -37,13 +36,12 @@ const DRAFT_PAGES = {
 };
 const pages = { ...PUBLIC_PAGES, ...(DRAFTS ? DRAFT_PAGES : {}) };
 
-// public/ is copied into the build whole, so the drafts' own static files
-// (their share cards, and Cost Per Wear's brand CSV) would ship even with the
-// pages left out. Without the drafts, they are removed from dist/ once the
+// public/ is copied into the build whole, so the drafts' share cards
+// would ship even with the pages left out. Without the drafts, they are removed from dist/ once the
 // bundle is written.
 const DRAFT_STATIC = [
-  'og-fashion.png', 'og-grid.png', 'og-daily.png', 'og-super.png',
-  'og-progress.png', 'og-targets.png', 'data',
+  'og-grid.png', 'og-daily.png', 'og-super.png',
+  'og-progress.png', 'og-targets.png',
 ];
 const dropDraftStatic = {
   name: 'drop-draft-static',

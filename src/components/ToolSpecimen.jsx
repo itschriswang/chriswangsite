@@ -179,38 +179,6 @@ function Scopes({ d, w, h, still }) {
 }
 
 // ---------------------------------------------------------------------------
-// 03 · Cost Per Wear: the shape of fashion disclosure. The bars fall off a
-// cliff, which is the finding: most brands publish very little.
-// ---------------------------------------------------------------------------
-function Histogram({ d, w, h, still }) {
-  const X0 = 2, GW = w - 4, BASE = h - 18, TOP = 40, GAP = Math.max(4, GW * 0.03);
-  const BW = (GW - GAP * (d.bins.length - 1)) / d.bins.length;
-  const max = Math.max(...d.bins.map((b) => b.n));
-  return (
-    <>
-      <line x1={X0} y1={BASE} x2={X0 + GW} y2={BASE} stroke={RULE} strokeWidth="1" />
-      {d.bins.map((b, i) => {
-        const bh = Math.max(2, (b.n / max) * (BASE - TOP));
-        return (
-          <g key={b.label}>
-            <motion.rect
-              x={X0 + i * (BW + GAP)} width={BW} rx="2" fill="var(--tc)" fillOpacity={i === 0 ? 1 : 0.32}
-              initial={still ? false : { height: 0, y: BASE }}
-              whileInView={still ? false : { height: bh, y: BASE - bh }}
-              viewport={VIEW} transition={{ duration: 0.5, ease: EASE, delay: i * 0.07 }}
-              height={still ? bh : undefined} y={still ? BASE - bh : undefined}
-            />
-            <T x={X0 + i * (BW + GAP) + BW / 2} y={BASE + 14} size={10} anchor="middle" fill={INK_TEXT}>{b.label}</T>
-          </g>
-        );
-      })}
-      <Figure x={X0} y={17} size={15} value={`${d.bins[0].n} of ${d.scored}`} label="score under 20 out of 100" />
-      <T x={X0 + GW} y={16} size={10} anchor="end" fill={INK_TEXT}>median {d.median}</T>
-    </>
-  );
-}
-
-// ---------------------------------------------------------------------------
 // 04 · Super Fund Holdings: one column per default option, one dot per
 // flagged holding. Every column lights up, which is the whole point.
 // ---------------------------------------------------------------------------
@@ -445,7 +413,6 @@ function Scale({ d, w, h, still }) {
 const KINDS = {
   trajectory: Trajectory,
   scopes: Scopes,
-  histogram: Histogram,
   matrix: Matrix,
   factors: Factors,
   wrapped: Wrapped,

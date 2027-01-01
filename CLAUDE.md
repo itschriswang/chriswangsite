@@ -6,7 +6,7 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
 ## Stack
 
 - React 18 + Vite 5, `framer-motion` for motion, `chart.js` for the scenario
-  model, `ogl` for the hero aurora (WebGL), plus a hand-written canvas renderer
+  model, `ogl` for the Year in Carbon field (WebGL), plus a hand-written canvas renderer
   (contour field).
 - Two typefaces. IBM Plex Sans, self-hosted from `@fontsource` and imported once
   in `src/styles/fonts.css` with a metric-matched Arial fallback, is everything:
@@ -44,7 +44,7 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   addresses are forwarding pages in `public/footprint/` (outside the build,
   like `404.html`), so links shared before December 2026 still land.
 - Drafts, not deployed (see **The drafts** below): Target
-  Tracker at `/targets/`, Cost Per Wear at `/fashion/`, Super Fund Holdings at
+  Tracker at `/targets/`, Super Fund Holdings at
   `/super/` (methodology at `/super/method/`), Grid Intensity at `/grid/`,
   Australia's Climate Progress at `/progress/` and Sustainability Daily at
   `/daily/`, indexed only by `/lab/`. They run under `npm run dev` and are left
@@ -56,17 +56,16 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
 
 | Path | What lives here |
 |---|---|
-| `src/components/` | Main-page sections (Hero, Bio, Scenario, Tools + its `ToolSpecimen` charts, Experience, Contact) plus the shared SiteFooter (big lime card with signup + link columns, used by the home and work pages), shared Chrome (nav, skip link), the shared hand-drawn `Icons` set (round line art, one matcha accent shape per glyph, used beside sec-tags on every page), `TreeRings` (a seeded, generated vector cross-section drawn under the home hero's year tiles and cropped into the band's bottom-right corner, lime line-work on the dark hero ground, decoration only; the hero opens the home page on the `--night` ground in `:root`, the one dark the site uses, shared with the tools band and the work page's intro), and the hero backdrops: `ContourField` (canvas) on the home, work, footprint and fashion intros, `Aurora` (WebGL) on the footprint and fashion intros only. `ToolNav.jsx` carries the shared nav + compact footer for the standalone tool pages, all of them drafts now (`/grid/`, `/super/`, `/targets/`, `/fashion/`, `/progress/`, `/daily/`). `ToolCard.jsx` is the one tool tile, used by the home page's Tools band and by the drafts index. `Gate.jsx` is the passphrase screen in front of the drafts. Two shared controls sit alongside them: `Range.jsx` (every slider on the site, see the convention below) and `CopyButton.jsx` (every copy-to-clipboard action). |
+| `src/components/` | Main-page sections (Hero, Bio, Scenario, Tools + its `ToolSpecimen` charts, Experience, Contact) plus the shared SiteFooter (big lime card with signup + link columns, used by the home and work pages), shared Chrome (nav, skip link), the shared hand-drawn `Icons` set (round line art, one matcha accent shape per glyph, used beside sec-tags on every page), `TreeRings` (a seeded, generated vector cross-section drawn under the home hero's year tiles and cropped into the band's bottom-right corner, lime line-work on the dark hero ground, decoration only; the hero opens the home page on the `--night` ground in `:root`, the one dark the site uses, shared with the tools band and the work page's intro), and the hero backdrop: `ContourField` (canvas) on the home, work and footprint intros. `ToolNav.jsx` carries the shared nav + compact footer for the standalone tool pages, all of them drafts now (`/grid/`, `/super/`, `/targets/`, `/progress/`, `/daily/`). `ToolCard.jsx` is the one tool tile, used by the home page's Tools band and by the drafts index. `Gate.jsx` is the passphrase screen in front of the drafts. Two shared controls sit alongside them: `Range.jsx` (every slider on the site, see the convention below) and `CopyButton.jsx` (every copy-to-clipboard action). |
 | `src/work/` | Work-samples page: `WorkApp`, `Baseline`, `CaseStudy`, data in `workData.js`, styles in `work.css`. Its intro is the same dark `--night` opening as the home hero (contour field only; the tree rings stay on the home page). |
 | `src/footprint/` | Year in Carbon page (called Life Footprint until December 2026; still `footprint` in code, but its address is `/year-in-carbon/`, with `/footprint/` forwarding). Never call the page or the tool a footprint in copy the visitor reads ("carbon footprint" as the thing being measured is fine): calculation engine and factor data in `lib/` and `data/` (keep rigorous; every factor cites its source), the reveal in `story/`, a deliberate, tongue-in-cheek parody of Spotify Wrapped ("2026 Carbon Wrapped", trading cards, a "carbon status"): every moment is one dark `--night` screen with its own colour wash, the page snaps screen to screen while the story is in view, a segmented progress bar runs across the top, and a round Next and a "Share this story" pill run along the bottom. Keep it short: one statement and one number per screen, supporting detail in the dashboard and on the method page, no tease-then-reveal screen pairs. It has its own type and button rules, set out under Stack (WebGL carbon field, carbon characters, share cards). The characters stay made of carbon dots: each emblem is a bold filled silhouette (bolt, doughnut, aeroplane, trophy) traced onto a 26-cell stencil in `data/characters.js`, filled densely by the particle field, blended between the character's colour and its partner (`emblemPartner()` in `lib/emblem.js`) with a foil sweep in the field. The category shapes the total screen gathers into (`data/shapes.js`) are filled outlines, laid out as an even halftone of dots by `lib/halftone.js`; a category with too few dots to fill its shape traces its outline instead. The outro also builds a landscape post (`SpreadSheet.jsx`, `drawSpread()` in `lib/shareCard.js`): up to three of the visitor's cards, each shown full screen on a drawn phone, dealt beside a headline, the total phone first and on top, the last running off the edge, 1200 × 900 (4:3, so the feed shows it large on a phone), with a headline the visitor picks from the ones true for their year (`lib/spreadCopy.js`, options in `SHARE_ST.spread.headlines`, tested in `tests/spread-copy.test.js`), with one line under it saying what the tool is and the address. A visitor with no audit of their own lands on a front door (the cover with `gated`): it starts their own audit, and my worked example plays only if they press "Or see mine first"; the dashboard below stays hidden until one or the other. Guided audit in `Onboarding.jsx`, which wears the reveal's look through `survey.css` (the dark ground, a colour wash per step, the wide face for questions, white pills) by re-pointing the site tokens inside the dialog rather than restyling each control, dashboard sections alongside. Copy lives in `data/copy.js` and `data/storyCopy.js`. |
 | `src/footprint/method/` | The basis of preparation page (`/year-in-carbon/method/`): the written method plus the live factor tables, rendered from the same factor set the engine prices from. |
-| `src/fashion/` | Cost Per Wear (`/fashion/`): fashion brand transparency lookup. `FashionApp.jsx` holds the page spine: lookup, compare, the personal lens ("what you can't know": user-picked concerns read against a brand's disclosure statuses, never a brand ranking), directory, the ownership-map treemap in the dark spotlight band, the tabbed field guide (materials, certifications, regulation, claim check), the signals explainer, and the backlog with its dated change log. Between the directory and the field guide sits the Garment Studio (`Studio.jsx`: carbon footprint estimator with live CO2e particle streams, fabric comparator, supply chain mapper over the dot-matrix world map, circularity scorecard; all studio factors are indicative published-LCA estimates and the UI says so once, plainly). All brand data, studio factors, lens concerns, changelog and editorial copy in `data.js`, styles in `fashion.css` (layered on `global.css` tokens like the footprint pages), intent in `design-notes.md`. Every company shows its real logo via `BrandLogo` (walked through the keyless `LOGO_SOURCES` provider chain by `BRAND_DOMAIN` in `data.js`), with a generated woven-label monogram (`deriveMonogram`/`SEGMENT_STYLE`) as the automatic fallback. |
 | `src/grid/` | Grid Intensity (`/grid/`): live NEM emissions-intensity view ("run it now or wait") plus the Scope 2 explorer (location-based vs market-based factors with GreenPower/PPA and LGC toggles). Copy and factors in `data.js`, styles in `grid.css` (`gi-` prefix). |
-| `src/daily/` | Sustainability Daily (`/daily/`): two independent daily games, Guess the Footprint and Greenwash or Not, each with its own streak and share card. Puzzles rotate deterministically by date; results and streaks live in localStorage only. Item and claim pools with sources in `data.js`; the claim reasoning stays consistent with the Cost Per Wear claim checker. Styles in `daily.css` (`dy-` prefix). |
+| `src/daily/` | Sustainability Daily (`/daily/`): two independent daily games, Guess the Footprint and Greenwash or Not, each with its own streak and share card. Puzzles rotate deterministically by date; results and streaks live in localStorage only. Item and claim pools with sources in `data.js`. Styles in `daily.css` (`dy-` prefix). |
 | `src/super/` | Super Fund Holdings (`/super/`): default (MySuper) option holdings and sector exposure next to each fund's own sustainability marketing, with flagged holdings named under stated criteria and a per-fund "last verified" date. Methodology on its own route (`/super/method/`, from the same data). All fund data and copy in `data.js`, styles in `super.css` (`sf-` prefix). |
 | `src/progress/` | Australia's Climate Progress (`/progress/`): scroll-driven reveal of national numbers (grid mix, EV sales, capacity additions, emissions vs target), each with a reference point, ending on a progress-and-shortfall summary. Reviewed quarterly; the last-updated date renders from one field in `data.js`. Styles in `progress.css` (`pr-` prefix). |
 | `src/targets/` | Target Tracker (`/targets/`): ASX50 net zero commitments plotted against reported Scope 1 and 2 emissions. Each company card draws the claimed path (baseline through absolute interim targets to the net zero year) as an SVG chart with the reported series overlaid, and carries a verification status (`sourced`/`partial`/`unverified`), flags (offsets, intensity, weakened, alliance exits) and per-company sources. Trajectory maths in `lib.js`; all company data and copy in `data.js`; in-page basis of preparation; last-updated date from one field in `data.js`. Styles in `targets.css` (`tt-` prefix). |
-| `src/lab/` | The drafts index (`/lab/`): the six unpublished tools as the same `ToolCard` tiles the home page uses, behind `Gate`. Copy in `data.js`, page frame in `lab.css`; the tools themselves are `PRIVATE_TOOLS` in `src/data/content.js`. Unlisted, and nothing public links to it. |
+| `src/lab/` | The drafts index (`/lab/`): the five unpublished tools as the same `ToolCard` tiles the home page uses, behind `Gate`. Copy in `data.js`, page frame in `lab.css`; the tools themselves are `PRIVATE_TOOLS` in `src/data/content.js`. Unlisted, and nothing public links to it. |
 | `src/lib/` | `opennem.js` — the one shared OpenNEM/AEMO client both `/grid/` and `/progress/` read (live NEM data with honest `{ live: false }` failure; callers must label fallbacks as estimates). `gate.js` — the passphrase check behind `/lab/` and the drafts, and the written record of what that gate is and is not. |
 | `src/data/` | Content and model inputs: `content.js` (all editorial copy, including footer links, the public `TOOLS` index, the unlisted `PRIVATE_TOOLS` index and the gate's copy), `scenario.js` (decarbonisation model), `specimens.js` (the small slices of each tool's real data that the tool-card charts are drawn from). |
 | `src/hooks/` | `useMagnetic` — cursor-follow interaction. |
@@ -94,7 +93,7 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   purple near its complement (315), all at chroma close to the lime's so none
   outshouts it. Each has an `-ink` twin for text, 4.6:1 or better on white and
   both lime washes. Change a companion by moving it on that scheme, and keep
-  the hand-written copies (Aurora stops, chart rgba fills, Life Footprint's
+  the hand-written copies (chart rgba fills, Life Footprint's
   category hexes in `footprint.css` and `factors.js`) in step.
 - **All editorial copy is data**, not JSX. Add or edit words in `src/data/`,
   never inline in components.
@@ -104,23 +103,6 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   to the footprint engine, factors, abatement options, pathway or forecasting
   logic, boundary or exclusions must update the basis of preparation page in
   the same change. Titles across the site never end in a full stop.
-- **Every fashion brand carries a logo.** In Cost Per Wear each company shows its
-  real logo through the `BrandLogo` component (`src/fashion/FashionApp.jsx`),
-  loaded at runtime by walking the ordered keyless provider chain
-  `LOGO_SOURCES` in `src/fashion/data.js` (Google s2 favicons; the earlier
-  DuckDuckGo provider was dropped because corporate web filters commonly block
-  `icons.duckduckgo.com` as a proxy/anonymiser, which flagged the whole page),
-  keyed by the brand's `BRAND_DOMAIN` entry. A load error moves to the next
-  provider, and a tiny placeholder response (Google's generic globe) is
-  detected by rendered size and treated as a miss. When a domain is missing
-  or every provider misses, it falls back to a generated "woven-label" monogram
-  (`deriveMonogram()` + `SEGMENT_STYLE`), so every brand always has a mark.
-  When adding a brand: add its domain to `BRAND_DOMAIN` (and, for a new
-  corporate parent, `GROUP_DOMAIN`) so the real logo resolves, and set its
-  `segment` so the monogram fallback reads correctly; add a `MONO_OVERRIDES`
-  entry only for a house whose established lettermark differs from the plain
-  initials (e.g. Gucci `GG`, Saint Laurent `YSL`). `LOGO_SOURCES` is the single
-  swap-point for the logo providers.
 - **Every tool states its basis.** Each tool page, public or draft, carries its own
   methodology section (Super Fund Holdings has a whole route,
   `/super/method/`) in the footprint-method pattern: sources with URLs and
@@ -136,10 +118,10 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   use `ToolCard.jsx`, and an entry in either carries what the tool does, the
   capability it demonstrates, a `scope` line, a `spec` (its chart) and a `span`
   (its width in the bento grid). Those scope figures are hand-typed counts of the
-  real data (50 ASX50 companies, 258 fashion brands, 10 super funds, and so on),
+  real data (50 ASX50 companies, 10 super funds, and so on),
   so adding a subpage means adding a card, and growing a tool's data set means
   updating its count in the same change. Each list's spans are written to fill
-  its rows across the six-column grid (3-3 for the public pair; 4-2, 2-4, 3-3
+  its rows across the six-column grid (3-3 for the public pair; 3-3, 2-2-2
   for the drafts), so moving a tool between the lists means renumbering `n` and
   repicking `span` in both. The footer's link columns follow the same rule from
   the other side: `FOOTER.columns.length` drives the grid through
@@ -147,13 +129,12 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   up rather than leaving a hole. The accent
   colours are chosen to clear contrast on the dark `--night` band, which is why
   `--indigo` is absent there.
-- **The drafts are not deployed.** Target Tracker, Cost Per Wear, Super Fund
+- **The drafts are not deployed.** Target Tracker, Super Fund
   Holdings, Grid Intensity, Australia's Climate Progress and Sustainability Daily
   are not finished enough to show, and several make unverified claims about
   named companies and funds, so they are left out of the production build:
   `vite.config.js` builds only `PUBLIC_PAGES` unless `BUILD_DRAFTS=1`, and its
-  `dropDraftStatic` step removes the drafts' share cards and Cost Per Wear's
-  `public/data/` CSV from `dist/`. `npm run dev` still serves every draft. They
+  `dropDraftStatic` step removes the drafts' share cards from `dist/`. `npm run dev` still serves every draft. They
   also stay out of `public/sitemap.xml` and `public/404.html`, carry
   `<meta name="robots" content="noindex, nofollow">`, are absent from `NAV_LINKS`
   and `FOOTER`, and wrap their app in `Gate` in `src/<tool>/main.jsx` (which now
@@ -278,8 +259,7 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   link, decorative canvases `aria-hidden`, and purely visual motion (e.g. the
   cycling role text) hidden from assistive tech with a static `.sr-only` label.
   A tab strip is the full WAI-ARIA contract or it is not a tab strip: roving
-  `tabIndex`, arrow keys, `aria-controls` and a matching `role="tabpanel"` (see
-  `FieldGuide` in `src/fashion/FashionApp.jsx` for the reference shape). Roles
+  `tabIndex`, arrow keys, `aria-controls` and a matching `role="tabpanel"`. Roles
   without the keyboard behaviour behind them are worse than plain buttons.
   Prefer explicit transition property lists over `transition:all`, which
   animates layout properties by accident.

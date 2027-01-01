@@ -184,7 +184,7 @@ export const TOOLS_INTRO = {
 // a span (its width in the bento grid). Spans are chosen so the rows fill:
 // 3-3 across the six-column grid.
 //
-// Most of the tools are not here. Target Tracker, Cost Per Wear, Super Fund
+// Most of the tools are not here. Target Tracker, Super Fund
 // Holdings, Grid Intensity, Australia's Climate Progress and Sustainability
 // Daily are drafts rather than finished work, so they sit behind the passphrase
 // at /lab/ in PRIVATE_TOOLS below and nothing public links to them. Moving one
@@ -210,52 +210,44 @@ export const TOOLS = [
 ];
 
 // The drafts. Same shape as TOOLS, indexed only by /lab/, which is why the
-// hrefs climb out of that directory first. Spans run 4-2, 2-4, 3-3 so the three
+// hrefs climb out of that directory first. Spans run 3-3, 2-2-2 so the two
 // rows fill.
 export const PRIVATE_TOOLS = [
   {
     n: '01', icon: 'target', color: 'var(--berry)',
-    name: 'Target Tracker', spec: 'targets', span: 4, href: '../targets/',
+    name: 'Target Tracker', spec: 'targets', span: 3, href: '../targets/',
     what: 'Every ASX50 net zero claim drawn as the trajectory the company itself stated, from base year through interim targets, with its reported Scope 1 and 2 emissions plotted on top.',
     proves: 'Reading corporate disclosure at scale, then holding a claimed pathway against reported data with no adjective attached.',
     tags: ['Corporate disclosure', 'Trajectory maths', 'Verification status'],
     scope: '50 companies · each flagged sourced, partial or unverified',
   },
   {
-    n: '02', icon: 'shirt', color: 'var(--amber)',
-    name: 'Cost Per Wear', spec: 'fashion', span: 2, href: '../fashion/',
-    what: 'A transparency lookup across 258 fashion brands: who owns them, what they disclose, and what you still cannot find out. A garment studio sits alongside it for footprint, fabric and supply chain.',
-    proves: 'Supply chain transparency work in the sector I am aiming at, built on a disclosure vocabulary that reports status and never grades a brand good or bad.',
-    tags: ['Supply chain', 'Fashion Transparency Index', 'Ownership mapping'],
-    scope: '258 brands · disclosure status, field by field',
-  },
-  {
-    n: '03', icon: 'coins', color: 'var(--sage-2)',
-    name: 'Super Fund Holdings', spec: 'super', span: 2, href: '../super/',
+    n: '02', icon: 'coins', color: 'var(--sage-2)',
+    name: 'Super Fund Holdings', spec: 'super', span: 3, href: '../super/',
     what: 'What the big default super options hold and where the sector exposure sits, put next to what each fund says about sustainability in its own marketing.',
     proves: 'Turning a statutory disclosure obligation into something a member can read, with a confidence flag on every field and a last-verified date per fund.',
     tags: ['s1017BB holdings', 'Sector exposure', 'Confidence flags'],
     scope: '10 funds · MySuper default options · methodology on its own page',
   },
   {
-    n: '04', icon: 'bolt', color: 'var(--lime-bright)',
-    name: 'Grid Intensity', spec: 'grid', span: 4, href: '../grid/',
+    n: '03', icon: 'bolt', color: 'var(--lime-bright)',
+    name: 'Grid Intensity', spec: 'grid', span: 2, href: '../grid/',
     what: 'Reads the live National Electricity Market fuel mix and answers one question: run it now, or wait. Then explains the factor a business would report against.',
     proves: 'Scope 2 accounting taught properly, location-based against market-based, with GreenPower, PPAs and LGC surrender all counted.',
     tags: ['Live AEMO data', 'Scope 2', 'Market vs location'],
     scope: '5 NEM regions live · WA and NT named as out of scope',
   },
   {
-    n: '05', icon: 'globe', color: 'var(--lime)',
-    name: "Australia's Climate Progress", spec: 'progress', span: 3, href: '../progress/',
+    n: '04', icon: 'globe', color: 'var(--lime)',
+    name: "Australia's Climate Progress", spec: 'progress', span: 2, href: '../progress/',
     what: 'Six national numbers on the energy transition. Each is drawn against its own reference point and the 2030 target, with the shortfall named wherever there is one.',
     proves: 'Keeping sourced, derived and estimated figures apart, and refusing to blend a live grid snapshot into an annual inventory because the two are different quantities.',
     tags: ['NGER and AEMO data', 'Live NEM feed', 'Target gap'],
     scope: '6 indicators · reviewed quarterly, date on the page',
   },
   {
-    n: '06', icon: 'clock', color: 'var(--amber)',
-    name: 'Sustainability Daily', spec: 'daily', span: 3, href: '../daily/',
+    n: '05', icon: 'clock', color: 'var(--amber)',
+    name: 'Sustainability Daily', spec: 'daily', span: 2, href: '../daily/',
     what: 'Two daily puzzles: guess the footprint, and call the greenwash. A new pair every day, and a streak for each.',
     proves: 'Making a factor set legible to a non-specialist, and applying the ACCC greenwashing principles consistently enough to survive being graded every day.',
     tags: ['ACCC principles', 'Shared factor set', 'Daily streaks'],

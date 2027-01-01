@@ -36,12 +36,6 @@ export const CARDS = [
     meshSeed: 20260722,
   },
   {
-    out: 'og-fashion.png',
-    headline: ["What's behind", 'the label?'],
-    chips: ['Disclosure', 'Materials', 'Owners', 'Claims', 'Carbon'],
-    meshSeed: 4210,
-  },
-  {
     out: 'og-grid.png',
     headline: ['Run it now,', 'or wait?'],
     chips: ['NSW', 'VIC', 'QLD', 'SA', 'TAS'],
