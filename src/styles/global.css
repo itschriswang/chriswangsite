@@ -136,6 +136,7 @@ html { scroll-behavior: smooth; overflow-x: clip; color-scheme: light; }
   --hand:'CW Chisel','IBM Plex Sans','IBM Plex Sans Fallback',system-ui,sans-serif;
   --ease:cubic-bezier(0.25,1,0.5,1);
   /* Employer brand colours — timeline rail + nodes match each logo */
+  --assemble:#0053E9;
   --downer:#8DC63F;
   --wsp:#F9423A;
   --defence:#1B1B1B;
@@ -424,6 +425,9 @@ section { position:relative; }
   font-family:var(--sans); font-size:clamp(1.35rem,3.4vw,2.5rem); font-weight:700;
   letter-spacing:-0.02em; color:rgba(255,255,255,0.62); line-height:1.02; display:inline-block;
   text-align:left; max-width:100%;
+  /* The box clips the swap animation, so it needs room for a descender (the g
+     in Manager). The margin takes the same amount back, so nothing moves. */
+  padding-bottom:0.2em; margin-bottom:-0.2em;
 }
 @media(max-width:680px){
   .role-cycle{ font-size:1.2rem; color:rgba(255,255,255,0.72); }

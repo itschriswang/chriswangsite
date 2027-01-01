@@ -1,6 +1,6 @@
 # CLAUDE.md — Christopher Wang Portfolio
 
-Editorial portfolio for Christopher Wang (Senior Sustainability Advisor),
+Editorial portfolio for Christopher Wang (ESG Manager),
 built as a React + Vite multi-page app and deployed to GitHub Pages.
 
 ## Stack
