@@ -277,19 +277,19 @@ export const EXPERIENCE_INTRO = {
 export const EXPERIENCE = [
   {
     mark: 'A', clr: 'assemble',
-    logo: 'assemble-logo.png', logoClass: 'logo-assemble', logoAlt: 'Assemble logo', logoW: 606, logoH: 132,
+    logo: 'assemble-logo.png', logoClass: 'logo-assemble', logoW: 606, logoH: 132,
     org: 'Assemble', dept: 'Build-to-rent housing',
     roles: [{ title: 'ESG Manager', date: 'Jan 2027 to present' }],
   },
   {
     mark: 'DG', clr: 'downer',
-    logo: 'Downer_Group_logo.svg.png', logoClass: 'logo-downer', logoAlt: 'Downer Group logo', logoW: 252, logoH: 90,
+    logo: 'Downer_Group_logo.svg.png', logoClass: 'logo-downer', logoW: 252, logoH: 90,
     org: 'Downer Group', dept: 'Group Environment, Sustainability and Reporting',
     roles: [{ title: 'Senior Sustainability Advisor', date: 'Mar 2026 to Jan 2027' }],
   },
   {
     mark: 'WSP', clr: 'wsp',
-    logo: 'img-png-wsp-red.png', logoClass: 'logo-wsp', logoAlt: 'WSP logo', logoW: 126, logoH: 60,
+    logo: 'img-png-wsp-red.png', logoClass: 'logo-wsp', logoW: 126, logoH: 60,
     org: 'WSP in Australia', dept: 'Sustainability and Climate Change Advisory',
     // A credential held in the role, not an outcome. Not current, so it reads
     // as held while at WSP (career record: achieved by June 2023).

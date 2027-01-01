@@ -94,9 +94,11 @@ export default function Experience() {
               <div className="exp-hd">
                 <div>
                   {exp.logo
-                    ? <img className={'exp-logo ' + exp.logoClass} src={exp.logo} alt={exp.logoAlt} width={exp.logoW} height={exp.logoH} loading="lazy" decoding="async" />
+                    ? <img className={'exp-logo ' + exp.logoClass} src={exp.logo} alt={exp.org} width={exp.logoW} height={exp.logoH} loading="lazy" decoding="async" />
                     : <div className="exp-eyebrow">{exp.eyebrow}</div>}
-                  <div className="exp-org-name">{exp.org}</div>
+                  {/* A logo already reads as the name, so the name is set in text only
+                      where there is no logo. Screen readers get it from the alt. */}
+                  {!exp.logo && <div className="exp-org-name">{exp.org}</div>}
                   <div className="exp-dept">{exp.dept}</div>
                   {exp.note && <div className="exp-note">{exp.note}</div>}
                 </div>
