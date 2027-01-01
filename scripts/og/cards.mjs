@@ -19,7 +19,7 @@ export const CARDS = [
     out: 'og-image.png',
     kind: 'profile',
     name: 'Chris Wang',
-    role: 'Senior Sustainability Advisor',
+    role: 'ESG Manager',
     chips: ['GHG reporting', 'Climate disclosure', 'Decarbonisation'],
     meshSeed: 20261202,
   },

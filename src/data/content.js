@@ -29,12 +29,12 @@ const PROFESSIONAL_START = '2020-03-01';
 export const HERO = {
   name: ['Chris', 'Wang'],
   // One title, not a rotating set: a cycling headline reads as a template.
-  roles: ['Senior Sustainability Advisor'],
+  roles: ['ESG Manager'],
   location: 'Melbourne, Australia',
   // The hero says what I do now; the profile below carries the history, so
-  // WSP is named there once rather than twice a scroll apart. The hyphen in
-  // ASX\u2011listed is non-breaking so a phone never splits it across lines.
-  prop: 'I work on greenhouse gas reporting and net zero modelling at Downer Group, an ASX\u2011listed company.',
+  // Downer and WSP are named there once rather than twice a scroll apart. The
+  // hyphens in build\u2011to\u2011rent are non-breaking so a phone never splits it.
+  prop: 'I lead ESG at Assemble, which develops, owns and operates build\u2011to\u2011rent homes.',
   ctas: [
     { label: 'Get in touch', href: '#contact', primary: true },
   ],
@@ -53,8 +53,8 @@ export const HERO = {
 export const BIO_TAG = { tag: 'Profile' };
 
 export const BIO_PARAS = [
-  'At Downer Group I help prepare the greenhouse gas figures Downer reports to the government and investors, check them against the source data, and build the models the business uses to plan its path to net zero.',
-  'Before Downer I spent four years as a sustainability consultant at WSP, working with property, water, energy and government clients. I started my career at the Department of Defence, administering $1.3 billion of capital works contracts.',
+  'At Assemble I lead ESG across the business and its projects. In build\u2011to\u2011rent, the choices made in design stay with the owner and its residents for decades.',
+  'Before Assemble I was a Senior Sustainability Advisor at Downer Group, an ASX\u2011listed company, where I helped prepare the greenhouse gas figures it reports to the government and investors, and built the model it uses to plan its path to net zero. Before that I spent four years as a sustainability consultant at WSP, working with property, water, energy and government clients. I started my career at the Department of Defence, administering $1.3 billion of capital works contracts.',
 ];
 
 // The subhead inside the profile section.
@@ -109,7 +109,7 @@ export const PIPELINE = [
     step: 'comms', n: '05', label: 'Communication', icon: 'people', color: 'var(--comms-light)',
     desc: 'Papers for Board committees and management, explainers for the business units, a climate eLearn and public disclosure.',
     examples: [
-      { title: 'Climate change eLearn', body: 'Took Downer\'s all-employee climate eLearn from concept to a staged rollout plan, co-developing it with an external learning designer. It covers mitigation and adaptation, GHG emissions, decarbonisation and what each role can do.', outcome: 'First cohort from November 2026, Downer Group' },
+      { title: 'Climate change eLearn', body: 'Took Downer\'s all-employee climate eLearn from concept to a staged rollout plan, co-developing it with an external learning designer. It covers mitigation and adaptation, GHG emissions, decarbonisation and what each role can do.', outcome: 'Climate training for all employees, Downer Group' },
       { title: 'CDP Supply Chain supplier programme', body: 'Designed the selection method for Downer\'s FY26 CDP Supply Chain list, narrowing 13,391 suppliers in the spend data to 153, with a written reason for each exclusion, and ran the climate disclosure webinar for the suppliers invited.', outcome: 'FY26 supplier programme, Downer Group' },
     ],
   },
@@ -284,10 +284,17 @@ export const EXPERIENCE_INTRO = {
 
 export const EXPERIENCE = [
   {
+    // No logo yet: entries without one show a text eyebrow instead.
+    mark: 'A', clr: 'assemble',
+    eyebrow: 'Property', eyebrowIcon: 'building',
+    org: 'Assemble', dept: 'Build-to-rent housing',
+    roles: [{ title: 'ESG Manager', date: 'Jan 2027 to present' }],
+  },
+  {
     mark: 'DG', clr: 'downer',
     logo: 'Downer_Group_logo.svg.png', logoClass: 'logo-downer', logoAlt: 'Downer Group logo', logoW: 252, logoH: 90,
     org: 'Downer Group', dept: 'Group Environment, Sustainability and Reporting',
-    roles: [{ title: 'Senior Sustainability Advisor', date: 'Mar 2026 to present' }],
+    roles: [{ title: 'Senior Sustainability Advisor', date: 'Mar 2026 to Jan 2027' }],
   },
   {
     mark: 'WSP', clr: 'wsp',
@@ -333,8 +340,8 @@ export const FOOTER = {
   ctaLabel: 'Connect on LinkedIn',
   ctaHref: 'https://linkedin.com/in/itschriswang',
   ctaHandle: 'linkedin.com/in/itschriswang',
-  rights: 'All rights reserved © 2026 · Chris Wang',
-  tagline: 'Senior Sustainability Advisor · Melbourne, Australia',
+  rights: 'All rights reserved © 2027 · Chris Wang',
+  tagline: 'ESG Manager · Melbourne, Australia',
   // Link columns. hrefs beginning with '#' or a sub-path are prefixed with the
   // page base at render time so the footer works from the root and /work/.
   // How many there are drives the grid (see --footer-col-n in SiteFooter.jsx),
