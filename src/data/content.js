@@ -297,7 +297,7 @@ export const EXPERIENCE = [
   },
   {
     mark: 'WSP', clr: 'wsp',
-    logo: 'img-png-wsp-red.png', logoClass: 'logo-wsp', logoW: 126, logoH: 60,
+    logo: 'img-png-wsp-red.png', logoClass: 'logo-wsp', logoW: 504, logoH: 240,
     org: 'WSP in Australia', dept: 'Sustainability and Climate Change Advisory',
     // A credential held in the role, not an outcome. Not current, so it reads
     // as held while at WSP (career record: achieved by June 2023).
