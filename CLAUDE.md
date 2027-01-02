@@ -95,6 +95,9 @@ built as a React + Vite multi-page app and deployed to GitHub Pages.
   both lime washes. Change a companion by moving it on that scheme, and keep
   the hand-written copies (chart rgba fills, Life Footprint's
   category hexes in `footprint.css` and `factors.js`) in step.
+- **Nothing on a page is set below 14px** (`--small` in `global.css`). Tell a
+  label from a sentence by weight and colour, not by size. Lettering inside a
+  chart or a drawing can go down to 12px.
 - **All editorial copy is data**, not JSX. Add or edit words in `src/data/`,
   never inline in components.
 - **The basis of preparation stays in sync.** The footprint's method page
