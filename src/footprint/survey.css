@@ -55,7 +55,7 @@
 }
 .ob-dark .ob-pane > div > p { color: var(--mid); font-size: 1rem; }
 .ob-dark .ob-intro { color: var(--mid); }
-.ob-dark .ob-label, .ob-dark .ob-fl-field > span { color: #F4F6EE; font-size: 0.875rem; }
+.ob-dark .ob-label, .ob-dark .ob-fl-field > span { color: #F4F6EE; font-size: var(--small); }
 
 /* ---- Choices: chips and the path chooser ---- */
 .ob-dark .ob-chip {
@@ -107,7 +107,7 @@
    browser's own box. */
 .ob-dark .btn, .ob-dark .fp-linkbtn, .ob-dark .ob-remove {
   border-radius: 999px; padding: 0.7rem 1.2rem; font-family: var(--sans); font-weight: 700;
-  font-size: 0.875rem; letter-spacing: 0; text-decoration: none;
+  font-size: var(--small); letter-spacing: 0; text-decoration: none;
 }
 .ob-dark .btn-primary { background: #F4F6EE; border: 1px solid #F4F6EE; color: var(--night); }
 .ob-dark .btn-secondary, .ob-dark .fp-linkbtn, .ob-dark .ob-remove {
@@ -158,4 +158,4 @@
 
 /* The small card actions (duplicate, remove a flight or a stop) keep the
    pill, at a smaller size. */
-.ob-dark .ob-remove { padding: 0.4rem 0.85rem; font-size: 0.8125rem; color: #FF9CC8; }
+.ob-dark .ob-remove { padding: 0.4rem 0.85rem; font-size: var(--small); color: #FF9CC8; }

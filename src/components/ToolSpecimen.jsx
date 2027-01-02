@@ -155,7 +155,7 @@ function Scopes({ d, w, h, still }) {
   const big = segs[2];
   return (
     <>
-      <T x={X0} y={BY - 10} size={9}>{d.parts[2].label} · value chain</T>
+      <T x={X0} y={BY - 10} size={12}>{d.parts[2].label} · value chain</T>
       {segs.map((s) => (
         <motion.rect
           key={s.label} x={s.x} y={BY} height={BH} rx="3"
@@ -170,7 +170,7 @@ function Scopes({ d, w, h, still }) {
       {/* The two operational scopes are only a sliver of the bar, so they share
           one label at the left rather than each pointing at a segment too
           narrow to sit under. */}
-      <T x={X0} y={BY + BH + 15} size={10} fill={INK_TEXT}>
+      <T x={X0} y={BY + BH + 18} size={12} fill={INK_TEXT}>
         {d.parts[0].label} {d.parts[0].pct}% · {d.parts[1].label} {d.parts[1].pct}%
       </T>
 
@@ -278,9 +278,9 @@ const WIDE = "'Special Gothic Expanded One','Arial Black','Helvetica Neue',Arial
 function Wrapped({ d, w, h, still }) {
   const X0 = 1, W = w - 2;
   const tall = h >= 130;
-  // Badge: Plex bold at 10px advances about 0.6em a glyph, plus padding.
-  const BADGE_H = tall ? 18 : 16;
-  const badgeW = d.badge.length * 10 * 0.6 + 14;
+  // Badge: Plex bold at 12px advances about 0.6em a glyph, plus padding.
+  const BADGE_H = tall ? 21 : 18;
+  const badgeW = d.badge.length * 12 * 0.56 + 14;
   const figSize = tall ? 40 : 30;
   const figY = BADGE_H + 8 + figSize * 0.8;
   const BH = tall ? 14 : 11, BY = figY + (tall ? 14 : 11);
@@ -300,7 +300,7 @@ function Wrapped({ d, w, h, still }) {
 
   // Legend chips laid left to right, dropping any that would not fit whole.
   const LY = BY + BH + (tall ? 24 : 20);
-  const chipW = (p) => 12 + (p.label.length + String(p.pct).length + 2) * 9.5 * 0.56 + 12;
+  const chipW = (p) => 12 + (p.label.length + String(p.pct).length + 2) * 12 * 0.53 + (W > 400 ? 14 : 8);
   let lx = X0;
   const chips = [];
   for (const p of d.parts.slice(0, 4)) {
@@ -316,11 +316,11 @@ function Wrapped({ d, w, h, still }) {
   return (
     <g transform={`translate(0 ${top})`}>
       <rect x={X0} y={0} width={badgeW} height={BADGE_H} rx="3" fill={WRAP_INK.lime} />
-      <T x={X0 + 7} y={BADGE_H / 2 + 3.6} size={10} fill={FOREST} weight={700}>{d.badge}</T>
+      <T x={X0 + 7} y={BADGE_H / 2 + 4.3} size={12} fill={FOREST} weight={700}>{d.badge}</T>
 
       <text x={X0} y={figY} fontFamily={WIDE} fontSize={figSize} fill={WRAP_INK.lime} letterSpacing="-0.01em">
         {d.totalT}
-        <tspan dx="8" fontFamily={SANS} fontSize="11" fill={LBL} fontWeight={600} letterSpacing="0">{d.unit}</tspan>
+        <tspan dx="8" fontFamily={SANS} fontSize="12" fill={LBL} fontWeight={600} letterSpacing="0">{d.unit}</tspan>
       </text>
 
       {segs.map((s) => (
@@ -336,8 +336,8 @@ function Wrapped({ d, w, h, still }) {
 
       {chips.map((c) => (
         <g key={c.label}>
-          <circle cx={c.x + 4} cy={LY - 3.5} r="3.5" fill={WRAP_INK[c.ink]} />
-          <T x={c.x + 12} y={LY} size={9.5} fill={LBL} weight={600}>
+          <circle cx={c.x + 4} cy={LY - 4.2} r="3.5" fill={WRAP_INK[c.ink]} />
+          <T x={c.x + 12} y={LY} size={12} fill={LBL} weight={600}>
             {c.label}
             <tspan dx="4" fill={INK_TEXT} fontWeight={500}>{c.pct}%</tspan>
           </T>
