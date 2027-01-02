@@ -139,6 +139,7 @@ html { scroll-behavior: smooth; overflow-x: clip; color-scheme: light; }
   --small:0.875rem;
   --ease:cubic-bezier(0.25,1,0.5,1);
   /* Employer brand colours — timeline rail + nodes match each logo */
+  --assemble:#0053E9;
   --downer:#8DC63F;
   --wsp:#F9423A;
   --defence:#1B1B1B;
@@ -427,6 +428,9 @@ section { position:relative; }
   font-family:var(--sans); font-size:clamp(1.35rem,3.4vw,2.5rem); font-weight:700;
   letter-spacing:-0.02em; color:rgba(255,255,255,0.62); line-height:1.02; display:inline-block;
   text-align:left; max-width:100%;
+  /* The box clips the swap animation, so it needs room for a descender (the g
+     in Manager). The margin takes the same amount back, so nothing moves. */
+  padding-bottom:0.2em; margin-bottom:-0.2em;
 }
 @media(max-width:680px){
   .role-cycle{ font-size:1.2rem; color:rgba(255,255,255,0.72); }
@@ -967,7 +971,10 @@ section { position:relative; }
 .exp-hd{ display:grid; gap:1rem; }
 @media(min-width:640px){ .exp-hd{ grid-template-columns:1fr auto; align-items:start; } }
 .exp-logo{ display:block; width:auto; object-fit:contain; object-position:left center; margin-bottom:0.75rem; height:26px; }
-.exp-logo.logo-downer{ height:30px; } .exp-logo.logo-wsp{ height:20px; } .exp-logo.logo-defence{ height:56px; margin-left:-6px; }
+/* The logo stands in for the company name. Heights are set by eye so the three
+   carry equal weight: Downer's includes its tagline and corner mark, and WSP's
+   strokes are thin, so both stand taller than Assemble's solid wordmark. */
+.exp-logo.logo-assemble{ height:28px; } .exp-logo.logo-downer{ height:44px; } .exp-logo.logo-wsp{ height:40px; } .exp-logo.logo-defence{ height:56px; margin-left:-6px; }
 .exp-org-name{ font-family:var(--sans); font-size:1.35rem; font-weight:700; color:var(--slate); line-height:1.1; margin-bottom:0.1rem; }
 .exp-dept{ font-size:var(--small); color:var(--mid); font-weight:400; margin-bottom:0.6rem; }
 /* A credential held in the role (e.g. Green Star AP at WSP): a quiet mono line under the team. */

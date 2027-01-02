@@ -1,6 +1,6 @@
 # itschriswang.com
 
-Source for the portfolio of Chris Wang, Senior Sustainability Advisor in Melbourne: greenhouse gas reporting, assurance, climate disclosure and decarbonisation modelling.
+Source for the portfolio of Chris Wang, ESG Manager in Melbourne: greenhouse gas reporting, assurance, climate disclosure and decarbonisation modelling.
 
 Live at https://itschriswang.com
 
