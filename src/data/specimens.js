@@ -3,7 +3,7 @@
 // (src/components/ToolSpecimen.jsx, rendered by src/components/Tools.jsx).
 //
 // WHY THE NUMBERS ARE COPIED HERE, NOT IMPORTED.
-//   Each tool's data module is large: targets is ~128 kB, fashion ~170 kB,
+//   Each tool's data module is large: targets is ~128 kB,
 //   footprint ~168 kB. Importing any of them would pull the whole file into
 //   the home page bundle for the sake of a handful of numbers, because the
 //   exports are single large arrays and there is nothing for the bundler to
@@ -55,25 +55,6 @@ export const SPECIMENS = {
     ],
     caption: 'Infrastructure services: where the emissions sit',
     basis: 'Illustrative, not client data · composite scaled to listed sector peers',
-  },
-
-  // From src/fashion/data.js → BRANDS, counting the Fashion Transparency Index
-  // score on each. 248 of 258 brands carry a score; the other 10 are marked
-  // needs-research and are left out of the count rather than binned at zero.
-  fashion: {
-    kind: 'histogram',
-    scored: 248,
-    total: 258,
-    bins: [
-      { label: '0-20', n: 110 },
-      { label: '21-40', n: 72 },
-      { label: '41-60', n: 50 },
-      { label: '61-80', n: 14 },
-      { label: '81-100', n: 2 },
-    ],
-    median: 24,
-    caption: 'How much 248 brands disclose',
-    basis: 'Fashion Transparency Index 2023 · a disclosure score',
   },
 
   // From src/super/data.js → FUNDS, counting entries in each fund's `flagged`

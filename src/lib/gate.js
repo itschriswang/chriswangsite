@@ -1,5 +1,5 @@
 // The passphrase gate on the drafts at /lab/ and on the four tool pages it
-// indexes (/targets/, /fashion/, /super/ with /super/method/, and /grid/).
+// indexes (/targets/, /super/ with /super/method/, and /grid/).
 //
 // Since November 2026 the drafts are not in the production build at all
 // (vite.config.js), so on the live site there is nothing behind this gate. It

@@ -314,8 +314,7 @@ export const GUESS_POOL = [
 // claim is a GENERIC COMPOSITE ("a fashion label says...", "an airline's site
 // reads..."): no invented claim is ever attributed to a real named company.
 // The reasoning states the actual rule being exploited, grounded in the ACCC's
-// eight principles (reused verbatim from the Cost Per Wear claim-check research
-// in src/fashion/data.js), the Australian Consumer Law, and ASIC for financial
+// eight principles (quoted verbatim), the Australian Consumer Law, and ASIC for financial
 // claims. `verdict` is 'greenwash' or 'legit'. A legitimate claim is specific,
 // substantiated and qualified.
 //
@@ -338,8 +337,7 @@ export const RULE = {
   },
 };
 
-// The eight ACCC principles, reused verbatim from the Cost Per Wear research so
-// the two tools apply the same standard. Rendered in the method section.
+// The eight ACCC principles, quoted verbatim. Rendered in the method section.
 export const ACCC_PRINCIPLES = [
   'Make accurate and truthful claims',
   'Have evidence to back up your claims',

@@ -296,65 +296,6 @@ const book = (
   </>
 );
 
-// --- Fashion / Cost Per Wear glyphs -----------------------------------------------
-
-// A swing tag on its string, with a matcha punched hole.
-const tag = (
-  <>
-    <path d="M13.2 10.6 L19.6 5.4 Q20.4 4.8 21.3 5.3 L26 8 Q26.9 8.5 26.8 9.5 L26 15 L15.4 27.2 Q14.7 28 13.9 27.3 L7.4 21.7 Q6.6 21 7.3 20.2 Z" transform="rotate(-8 16 16)" />
-    <circle className="fpi-fill" cx="21.6" cy="10.2" r="1.9" />
-    <path d="M21.6 10.2 Q24 5.5 20.5 3.4" />
-  </>
-);
-
-// A tee with a matcha pocket square.
-const shirt = (
-  <>
-    <path d="M11.3 6.6 Q13 9 16 9 Q19 9 20.7 6.6 L26.4 9.4 Q27.3 9.8 27 10.8 L25.3 15.2 Q25 16 24.1 15.8 L21.8 15.2 V25.4 Q21.8 26.4 20.8 26.4 H11.2 Q10.2 26.4 10.2 25.4 V15.2 L7.9 15.8 Q7 16 6.7 15.2 L5 10.8 Q4.7 9.8 5.6 9.4 Z" />
-    <rect className="fpi-fill" x="16.8" y="17.6" width="3.4" height="3.9" rx="0.8" stroke="none" />
-  </>
-);
-
-// Tailor's scissors, one matcha handle ring.
-const scissors = (
-  <>
-    <path d="M13.1 15.1 L26 6.4" />
-    <path d="M13.1 16.9 L26 25.6" />
-    <circle cx="9.4" cy="11.5" r="3.4" />
-    <circle className="fpi-fill" cx="9.4" cy="20.5" r="3.4" />
-    <circle cx="14.6" cy="16" r="1.1" />
-  </>
-);
-
-// A water drop with a matcha catchlight.
-const drop = (
-  <>
-    <path d="M16 4.5 Q23.5 14 23.5 19.5 Q23.5 26.5 16 26.5 Q8.5 26.5 8.5 19.5 Q8.5 14 16 4.5 Z" />
-    <path className="fpi-fill" d="M12.4 18.2 Q12 22.4 15 23.4 Q11.6 24.4 10.6 21 Q10.2 19.4 11 18.2 Z" stroke="none" />
-  </>
-);
-
-// A front-loading washer; the matcha water sits in the bottom of the door.
-const wash = (
-  <>
-    <path d="M8.6 5.2 H23.4 Q25.6 5.2 25.6 7.4 V24.6 Q25.6 26.8 23.4 26.8 H8.6 Q6.4 26.8 6.4 24.6 V7.4 Q6.4 5.2 8.6 5.2 Z" />
-    <path d="M6.6 10.4 H25.4" />
-    <circle cx="10" cy="7.8" r="0.6" />
-    <circle cx="16" cy="18.4" r="5.6" />
-    <path className="fpi-fill" d="M11.2 19.6 Q13.6 18.4 16 19.6 Q18.4 20.8 20.8 19.6 Q20.2 23.4 16 23.6 Q11.8 23.4 11.2 19.6 Z" stroke="none" />
-  </>
-);
-
-// Two arrows closing a loop; one matcha arrowhead.
-const loop = (
-  <>
-    <path d="M9.5 12.5 Q11 7.5 16 7.5 Q21.5 7.5 23.5 12.5" />
-    <path d="M22.5 19.5 Q21 24.5 16 24.5 Q10.5 24.5 8.5 19.5" />
-    <path d="M23.5 12.5 L26 8.5 M23.5 12.5 L19.5 11" />
-    <path className="fpi-fill" d="M8.5 19.5 L5.6 23.2 L12.4 21.4 Z" stroke="none" />
-  </>
-);
-
 // Two stacked sheets, the front one with a matcha dog-ear.
 const copy = (
   <>
@@ -388,7 +329,6 @@ const GLYPHS = {
   pin, people, building, flame, leaf, fuel, phone, bus, fork, box, globe, clock,
   bag, bed, coins, bin,
   chart, target, list, book,
-  tag, shirt, scissors, drop, loop, wash,
   copy, check,
   calc,
 };

@@ -41,7 +41,7 @@ applied. Nothing here needs sourcing again until a new edition publishes.
 | **Clean Energy Regulator** scope 2 guideline | Corrected `/grid/`: the residual mix factor is the 2025-26 year, and the state-level expectation the page carried is not supported by the source |
 | **AEMO** QED Q4 2025 and final 2026 ISP, **AER** State of the Energy Market, **CER** quarterly report, **CEC** rooftop report, **DCCEEW** NGGI, **CCA** Annual Progress Report | `/progress/`, including a substantive correction: the final ISP has the optimal path reaching the 82% target by 2030, where the page had said 75% and short |
 | **Carbon Trust** streaming study, **Pedrinelli et al. 2022** | `/daily/`, including a wrong author attribution that had been on the page |
-| **SBTi** export (6 Aug 2026) | `/targets/` status corrections including several expired commitments, and 20 further `/fashion/` brands qualifying under the existing rule |
+| **SBTi** export (6 Aug 2026) | `/targets/` status corrections including several expired commitments |
 | Company sustainability reports | `/targets/` emissions series for Aristocrat, James Hardie, Brambles, Evolution Mining, NAB, APA and Santos |
 | **AER** Annual Retail Markets Report 2024-25 | Sanity-checked the Australian energy presets against published average consumption (Table A2.1) |
 
@@ -108,28 +108,6 @@ backwards, so they were left as they stand and the method page says so.
 - **Lands in:** `ELECTRICITY`, `GAS`, `ROAD_FUELS` in
   `src/footprint/data/factors.js`, and `LOCATION_FACTORS` in `src/grid/data.js`,
   which must move together.
-
----
-
-## 4. Fashion Transparency Index (`/fashion/`)
-
-Every brand's transparency score still comes from the **2023** edition. This is
-the core number on the page and it is now three editions old.
-
-- **Fashion Revolution:** https://www.fashionrevolution.org/about/transparency/
-- **What Fuels Fashion** (the climate-specific companion):
-  https://www.fashionrevolution.org/what-fuels-fashion/
-- **Read:** the Final Scores table for the current edition, and note which
-  edition and page.
-- **Lands in:** the per-brand score and its `accessed` date in
-  `src/fashion/data.js`, plus the `CHANGELOG` and the scope count on the home
-  page tool card if the brand count moves.
-- **Note:** copyrighted, so do not commit the PDF; the values are used with
-  attribution, which is the existing policy for this tool.
-
-Also worth refreshing while there: Baptist World Aid's Ethical Fashion Report
-(https://baptistworldaid.org.au/resources/ethical-fashion-report/) and the
-Fashion Pact signatory list (https://www.thefashionpact.org/).
 
 ---
 

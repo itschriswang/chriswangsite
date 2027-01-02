@@ -5,7 +5,7 @@ audit-first, motion-aware improvement pass that leans on the taste, emildesign,
 and impeccable skills now installed under `.claude/skills/`.
 
 Before running it, decide **one target** — the whole site, or a single page
-(`/`, `/work/`, `/footprint/`, `/footprint/method/`, `/fashion/`). A scoped pass
+(`/`, `/work/`, `/footprint/`, `/footprint/method/`). A scoped pass
 produces sharper work than "improve everything".
 
 ---
