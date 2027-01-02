@@ -134,6 +134,9 @@ html { scroll-behavior: smooth; overflow-x: clip; color-scheme: light; }
      nothing else. There is no monospace face and no third sans. */
   --sans:'IBM Plex Sans','IBM Plex Sans Fallback',system-ui,sans-serif;
   --hand:'CW Chisel','IBM Plex Sans','IBM Plex Sans Fallback',system-ui,sans-serif;
+  /* 14px: the smallest anything on a page is set, other than the lettering
+     inside a chart or a drawing. Labels are told apart by weight and colour. */
+  --small:0.875rem;
   --ease:cubic-bezier(0.25,1,0.5,1);
   /* Employer brand colours — timeline rail + nodes match each logo */
   --downer:#8DC63F;
@@ -240,7 +243,7 @@ a[target="_blank"]::after{
   position:fixed; top:0; left:0; z-index:calc(var(--z-nav) + 10);
   transform:translateY(-120%); transition:transform 0.2s var(--ease);
   background:var(--slate); color:var(--bg); font-family:var(--sans);
-  font-size:11px; letter-spacing:0;
+  font-size:var(--small); letter-spacing:0;
   text-decoration:none; padding:0.7rem 1.1rem; border-bottom-right-radius:3px;
 }
 .skip-link:focus{ transform:translateY(0); outline:2px solid var(--matcha); outline-offset:2px; }
@@ -283,7 +286,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible{
 
 /* Oversized section index marks + micro labels */
 .sec-tag {
-  font-family:var(--sans); font-size:0.8125rem; letter-spacing:0;
+  font-family:var(--sans); font-size:var(--small); letter-spacing:0;
   color:var(--mid); font-weight:500;
   display:inline-flex; align-items:center; gap:0.6rem;
 }
@@ -301,7 +304,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible{
 .sec-title{ font-size:clamp(2.2rem,6.4vw,4.6rem); letter-spacing:-0.04em; }
 .sec-tag + .sec-title{ margin-top:1.2rem; }
 .kicker {
-  font-family:var(--sans); font-size:0.8125rem; letter-spacing:0;
+  font-family:var(--sans); font-size:var(--small); letter-spacing:0;
   color:var(--mid); font-weight:500;
 }
 
@@ -317,13 +320,13 @@ section { position:relative; }
 .nav{ position:sticky; top:0; z-index:var(--z-nav); background:rgba(249,250,246,0.82); backdrop-filter:blur(10px); border-bottom:1px solid var(--rule-dk); }
 .nav-inner{ display:flex; justify-content:space-between; align-items:center; min-height:52px; gap:0.5rem; padding-top:0.3rem; padding-bottom:0.3rem; flex-wrap:wrap; }
 .nav-logo{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:1rem; font-weight:500; color:var(--accent-ink); text-decoration:none; letter-spacing:-0.02em; flex-shrink:0; transition:opacity 0.25s; order:1; display:inline-flex; align-items:center; padding:2px; margin:-2px; }
-.nav-logo:hover{ opacity:0.55; }
+.nav-logo:hover{ opacity:0.7; }
 .nav-wordmark{ font-family:var(--sans); font-weight:700; font-size:1.05rem; letter-spacing:-0.02em; color:var(--slate); white-space:nowrap; }
 /* The site mark ("The Segmented Split"): a square ring cut into two hemispheres.
    Sized in em so it tracks each host link's font-size; colour via currentColor. */
 .nav-logo svg, .footer-mark svg, .fp-footer-home svg, .st-home svg{ width:1.3em; height:1.3em; display:block; }
 .nav-links{ display:flex; flex-wrap:wrap; justify-content:flex-end; gap:0.1rem 0.2rem; order:2; }
-.nav-links a{ position:relative; font-family:var(--sans); font-size:0.8125rem; line-height:1.55; letter-spacing:0; color:var(--mid); text-decoration:none; padding:0.45rem 0.7rem; transition:color 0.18s var(--ease); white-space:nowrap; }
+.nav-links a{ position:relative; font-family:var(--sans); font-size:var(--small); line-height:1.55; letter-spacing:0; color:var(--mid); text-decoration:none; padding:0.45rem 0.7rem; transition:color 0.18s var(--ease); white-space:nowrap; }
 .nav-links a:hover, .nav-links a.active{ color:var(--accent-ink); }
 /* Editorial underline: wipes in from the left on hover, holds on the active link. */
 .nav-links a::after{ content:''; position:absolute; left:0.7rem; right:0.7rem; bottom:0.2rem; height:1px; background:var(--matcha); transform:scaleX(0); transform-origin:left; transition:transform 0.3s var(--ease); }
@@ -428,7 +431,7 @@ section { position:relative; }
 @media(max-width:680px){
   .role-cycle{ font-size:1.2rem; color:rgba(255,255,255,0.72); }
 }
-.hero-meta{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:rgba(255,255,255,0.72); margin-top:0.8rem; display:flex; flex-direction:column; gap:0.3rem; }
+.hero-meta{ font-family:var(--sans); font-size:var(--small); letter-spacing:0; color:rgba(255,255,255,0.72); margin-top:0.8rem; display:flex; flex-direction:column; gap:0.3rem; }
 
 .hero-lower{ position:relative; z-index:2; margin-top:clamp(1.5rem,5vw,3rem); align-items:start; }
 .hero-prop{
@@ -463,7 +466,7 @@ section { position:relative; }
 .instr{ position:relative; z-index:1; }
 /* The dark tile is glass over the rings, so the lines read faintly through it. */
 .instr + .instr{ background:rgba(22,23,16,0.66); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:inset 0 0 0 1px var(--hero-line, rgba(255,255,255,0.14)); }
-.instr-lbl{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--forest-2); line-height:1.4; margin-bottom:0.5rem; font-weight:600; }
+.instr-lbl{ font-family:var(--sans); font-size:var(--small); letter-spacing:0; color:var(--forest-2); line-height:1.4; margin-bottom:0.5rem; font-weight:600; }
 .instr + .instr .instr-lbl{ color:var(--lime); }
 .instr-val{ font-family:var(--sans); font-size:clamp(2rem,4vw,2.6rem); font-weight:700; color:var(--forest); line-height:1; letter-spacing:-0.02em; }
 .instr + .instr .instr-val{ color:var(--lime-bright); }
@@ -490,7 +493,7 @@ section { position:relative; }
 /* The subhead inside a section: icon, mono label, hairline to the edge. The
    profile section carries two (Selected outcomes, How the work fits together),
    and they share it so neither reads as a section of its own. */
-.sub-head{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--slate); font-weight:600; line-height:1.4; margin-bottom:1rem; display:flex; align-items:center; gap:0.75rem; }
+.sub-head{ font-family:var(--sans); font-size:var(--small); letter-spacing:0; color:var(--slate); font-weight:600; line-height:1.4; margin-bottom:1rem; display:flex; align-items:center; gap:0.75rem; }
 .sub-head::after{ content:''; flex:1; height:1px; background:var(--rule-lt); }
 /* One outcome told in full, and two more in a sentence each. It used to be
    three big-number tiles, which is the stat-card template every generated
@@ -502,7 +505,7 @@ section { position:relative; }
 }
 .outcome-title{ font-family:var(--sans); font-weight:700; font-size:clamp(1.35rem,2.6vw,1.8rem); line-height:1.2; letter-spacing:-0.02em; color:var(--slate); margin:0 0 0.9rem; text-wrap:balance; }
 .outcome-what{ font-size:1rem; color:var(--ink-2); line-height:1.75; margin:0 0 0.6rem; }
-.outcome-where{ font-size:0.8125rem; color:var(--mid); line-height:1.5; margin:0; }
+.outcome-where{ font-size:var(--small); color:var(--mid); line-height:1.5; margin:0; }
 .outcome-also{ list-style:none; margin:2rem 0 0; padding:0; border-top:1px solid var(--rule-lt); max-width:68ch; }
 .outcome-also li{ padding:1rem 0; border-bottom:1px solid var(--rule-lt); font-size:0.95rem; color:var(--ink-2); line-height:1.65; }
 .outcome-also .outcome-where{ display:block; margin-top:0.25rem; }
@@ -526,7 +529,7 @@ section { position:relative; }
 .pipe-step{ display:flex; flex-wrap:wrap; row-gap:0.25rem; align-items:center; gap:0.9rem; padding:0.95rem 1rem; background:var(--white); cursor:pointer; user-select:none; transition:background 0.25s var(--ease); }
 @media(hover:hover) and (pointer:fine){ .pipe-step:hover{ background:var(--lime-wash); } }
 .pipe-step:focus-visible{ outline:2px solid var(--matcha); outline-offset:-2px; }
-.pipe-n{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0.06em; font-weight:700; color:color-mix(in srgb, var(--pc,var(--matcha)) 50%, var(--slate)); background:color-mix(in srgb, var(--pc,var(--matcha)) 14%, var(--white)); border-radius:var(--r-pill); padding:0.3rem 0.6rem; flex-shrink:0; }
+.pipe-n{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); letter-spacing:0; font-weight:700; color:color-mix(in srgb, var(--pc,var(--matcha)) 50%, var(--slate)); background:color-mix(in srgb, var(--pc,var(--matcha)) 14%, var(--white)); border-radius:var(--r-pill); padding:0.3rem 0.6rem; flex-shrink:0; }
 /* The step hue lives on the numeral chip only. The labels used to take it
    too, mixed half with --slate, which put five tinted uppercase words in a
    column with nothing to say by their colour that the chip beside them had
@@ -534,7 +537,7 @@ section { position:relative; }
 .pipe-label{ font-family:var(--sans); font-size:0.95rem; letter-spacing:0; font-weight:600; color:var(--slate); }
 .pipe-step-right{ display:flex; align-items:center; gap:0.6rem; margin-left:auto; flex-shrink:0; }
 /* The count is quiet meta, so it is plain mono text rather than a pill. */
-.pipe-badge{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0; color:var(--mid); white-space:nowrap; transition:color 0.18s; }
+.pipe-badge{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); letter-spacing:0; color:var(--mid); white-space:nowrap; transition:color 0.18s; }
 /* On a phone the row holds chip, label, count and chevron on one line, as it
    does on desktop: the glyph steps aside (the chip already numbers and colours
    the stage) and the spacing tightens, so "Calculation" and "Communication"
@@ -553,10 +556,10 @@ section { position:relative; }
 .pipe-examples{ display:flex; flex-direction:column; border-top:1px solid var(--rule-dk); }
 .pipe-example{ padding:1rem 0 1.05rem; border-bottom:1px solid var(--rule-lt); }
 .pipe-example:last-child{ border-bottom:0; padding-bottom:0.2rem; }
-.pipe-ex-title{ font-weight:700; font-size:0.86rem; color:var(--slate); margin-bottom:0.3rem; line-height:1.3; }
+.pipe-ex-title{ font-weight:700; font-size:var(--small); color:var(--slate); margin-bottom:0.3rem; line-height:1.3; }
 .pipe-ex-body{ font-size:0.88rem; color:var(--ink-2); line-height:1.65; margin-bottom:0.35rem; }
-.pipe-ex-outcome{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; color:var(--accent-ink); letter-spacing:0.02em; line-height:1.5; }
-.pipe-cta{ display:inline-flex; align-items:center; gap:0.35rem; margin-top:1.25rem; font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--accent-ink); text-decoration:none; font-weight:600; transition:opacity 0.2s; }
+.pipe-ex-outcome{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); color:var(--accent-ink); letter-spacing:0; line-height:1.5; }
+.pipe-cta{ display:inline-flex; align-items:center; gap:0.35rem; margin-top:1.25rem; font-family:var(--sans); font-size:var(--small); letter-spacing:0; color:var(--accent-ink); text-decoration:none; font-weight:600; transition:opacity 0.2s; }
 .pipe-cta:hover{ opacity:0.7; }
 
 /* ============================================================================
@@ -581,18 +584,18 @@ section { position:relative; }
 /* The basis strip stands on the site's night ground with a lime badge, the
    same black-and-lime as the hero and the tools band. */
 .basis-strip{ display:flex; flex-wrap:wrap; align-items:baseline; gap:0.5rem 1.15rem; margin-top:1.35rem; padding:0.95rem 1.2rem; background:var(--night); border:1px solid var(--night); border-radius:var(--r-lg); }
-.basis-badge{ display:inline-flex; align-items:center; gap:0.4rem; flex:0 0 auto; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; font-weight:700; letter-spacing:0; color:var(--lime-bright); }
-.basis-text{ flex:1 1 24rem; font-size:0.85rem; font-weight:400; line-height:1.65; color:rgba(255,255,255,0.82); max-width:74ch; }
-.basis-meta{ flex:0 1 auto; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0.05em; color:rgba(208,240,85,0.8); }
-.sector-desc{ font-size:0.86rem; color:var(--ink-2); margin-top:1.1rem; line-height:1.65; max-width:62ch; }
+.basis-badge{ display:inline-flex; align-items:center; gap:0.4rem; flex:0 0 auto; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); font-weight:700; letter-spacing:0; color:var(--lime-bright); }
+.basis-text{ flex:1 1 24rem; font-size:var(--small); font-weight:400; line-height:1.65; color:rgba(255,255,255,0.82); max-width:74ch; }
+.basis-meta{ flex:0 1 auto; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); letter-spacing:0; color:rgba(208,240,85,0.8); }
+.sector-desc{ font-size:var(--small); color:var(--ink-2); margin-top:1.1rem; line-height:1.65; max-width:62ch; }
 
 .scn-step{ margin-top:clamp(2.5rem,6vw,3.5rem); padding-top:2rem; border-top:1px solid var(--rule-dk); }
-.scn-step-num{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--accent-ink); font-weight:700; display:block; margin-bottom:0.4rem; }
+.scn-step-num{ font-family:var(--sans); font-size:var(--small); letter-spacing:0; color:var(--accent-ink); font-weight:700; display:block; margin-bottom:0.4rem; }
 .scn-step-title{ font-family:var(--sans); font-size:clamp(1.3rem,3vw,1.9rem); font-weight:700; letter-spacing:-0.02em; color:var(--slate); line-height:1.1; margin-bottom:0.4rem; }
 .scn-step-sub{ font-size:0.92rem; font-weight:400; color:var(--mid); line-height:1.6; max-width:60ch; }
 
 .seg-row{ display:flex; flex-wrap:wrap; gap:1px; background:var(--rule-dk); border:1px solid var(--rule-dk); width:fit-content; max-width:100%; margin-top:1.25rem; border-radius:var(--r-md); overflow:hidden; }
-.seg-btn{ font-family:var(--sans); font-size:0.8rem; font-weight:500; border:none; background:var(--white); color:var(--ink-2); cursor:pointer; padding:0.55rem 1.1rem; transition:background 0.18s,color 0.18s,transform 160ms var(--ease); white-space:nowrap; }
+.seg-btn{ font-family:var(--sans); font-size:var(--small); font-weight:500; border:none; background:var(--white); color:var(--ink-2); cursor:pointer; padding:0.55rem 1.1rem; transition:background 0.18s,color 0.18s,transform 160ms var(--ease); white-space:nowrap; }
 @media(hover:hover) and (pointer:fine){ .seg-btn:hover:not(.on){ background:var(--lime-wash); color:var(--forest); } }
 .seg-btn:focus-visible{ outline:2px solid var(--matcha); outline-offset:-2px; }
 .seg-btn.on{ background:var(--forest); color:var(--lime-bright); font-weight:600; }
@@ -619,7 +622,7 @@ section { position:relative; }
    leave whichever option came last alone on a full-width row, so an arbitrary
    choice ("Slower", "+3.0% / yr") looked like the default. */
 .seg-sm{ margin-top:0; display:grid; grid-template-columns:repeat(var(--seg-alt,2),minmax(0,1fr)); width:100%; }
-.seg-sm .seg-btn{ font-size:0.74rem; padding:0.5rem 0.85rem; width:100%; text-align:center; }
+.seg-sm .seg-btn{ font-size:var(--small); padding:0.5rem 0.85rem; width:100%; text-align:center; }
 .seg-sm .seg-btn:first-child{ grid-column:1 / -1; }
 /* Each lever keeps its own colour when active — the same hue as its dot and
    its wedge in the chart, so the toggle you just pressed is easy to find
@@ -635,7 +638,7 @@ section { position:relative; }
 .lever-top{ display:flex; align-items:center; gap:0.55rem; margin-bottom:0.25rem; }
 .lever-dot{ width:9px; height:9px; border-radius:50%; background:var(--lc,var(--matcha)); flex-shrink:0; }
 .lever-name{ font-size:0.9rem; font-weight:700; color:var(--slate); line-height:1.35; }
-.lever-src{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; color:var(--mid); margin-bottom:0.8rem; letter-spacing:0.02em; line-height:1.5; }
+.lever-src{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); color:var(--mid); margin-bottom:0.8rem; letter-spacing:0; line-height:1.5; }
 /* Pin the button row to the card's bottom edge — titles/sources wrap to a
    different number of lines per card, and without this the buttons in
    neighbouring cards land at different heights instead of sharing a row. */
@@ -646,13 +649,13 @@ section { position:relative; }
    rules leave off cards and callouts. */
 .takeaway{ position:relative; background:var(--lime-wash); border:1px solid var(--rule-dk); padding:1.15rem 1.5rem; margin-top:1.25rem; margin-bottom:1.5rem; font-family:var(--sans); font-size:clamp(1.05rem,2.6vw,1.4rem); font-weight:600; line-height:1.45; color:var(--slate); letter-spacing:-0.01em; border-radius:var(--r-md); box-shadow:0 6px 20px rgba(39,46,9,0.10),0 1px 2px rgba(23,25,13,0.04); }
 .takeaway em{ font-style:normal; color:var(--accent-ink); }
-.takeaway .tk-note{ display:block; font-family:var(--sans); font-size:11px; font-weight:400; color:var(--mid); margin-top:0.35rem; letter-spacing:0; line-height:1.5; }
+.takeaway .tk-note{ display:block; font-family:var(--sans); font-size:var(--small); font-weight:400; color:var(--mid); margin-top:0.35rem; letter-spacing:0; line-height:1.5; }
 
 /* RUN SUMMARY — the settings the panel's figures came out of, so a screenshot
    of the result still says what it is a result of. */
 .scn-frame{ display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem; margin-bottom:0.9rem; }
-.scn-frame-lead{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; font-weight:700; letter-spacing:0; color:var(--mid); margin-right:0.15rem; }
-.scn-frame-chip{ display:inline-flex; align-items:baseline; gap:0.3rem; padding:0.2rem 0.6rem; font-size:11.5px; line-height:1.45; color:var(--mid); background:var(--white); border:1px solid var(--rule-dk); border-radius:var(--r-pill); }
+.scn-frame-lead{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); font-weight:700; letter-spacing:0; color:var(--mid); margin-right:0.15rem; }
+.scn-frame-chip{ display:inline-flex; align-items:baseline; gap:0.3rem; padding:0.2rem 0.6rem; font-size:var(--small); line-height:1.45; color:var(--mid); background:var(--white); border:1px solid var(--rule-dk); border-radius:var(--r-pill); }
 .scn-frame-chip b{ font-weight:700; color:var(--slate); }
 .scn-frame-profile{ font-weight:700; color:var(--accent-ink); background:var(--lime-wash); border-color:var(--lime); }
 
@@ -663,7 +666,7 @@ section { position:relative; }
    static baselines on white. The tint alone carries it: a 2px rule across
    their top edge said the same thing twice. */
 .kpi.live{ background:var(--lime-wash); }
-.kpi-l{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0; color:var(--mid); margin-bottom:0.35rem; font-weight:600; }
+.kpi-l{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); line-height:1.4; letter-spacing:0; color:var(--mid); margin-bottom:0.35rem; font-weight:600; }
 /* Four across, a label that wraps would drop its value below its neighbours',
    so every label holds two lines and the values share one baseline. */
 @media(min-width:580px){ .kpi-l{ min-height:2.8em; } }
@@ -674,9 +677,9 @@ section { position:relative; }
    look up, so every tile that moved carries what it moved from and by how
    much, absolute and relative both. The change is signed, so direction reads
    without the colour and the colour is reinforcement rather than the cue. */
-.kpi-base{ font-size:11.5px; color:var(--mid); line-height:1.45; margin-top:0.5rem; }
-.kpi-note{ font-size:11.5px; color:var(--mid); line-height:1.45; margin-top:0.5rem; }
-.kpi-chg{ display:flex; flex-wrap:wrap; gap:0.3rem 0.45rem; margin-top:0.35rem; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; font-weight:700; letter-spacing:0.01em; }
+.kpi-base{ font-size:var(--small); color:var(--mid); line-height:1.45; margin-top:0.5rem; }
+.kpi-note{ font-size:var(--small); color:var(--mid); line-height:1.45; margin-top:0.5rem; }
+.kpi-chg{ display:flex; flex-wrap:wrap; gap:0.3rem 0.45rem; margin-top:0.35rem; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); font-weight:700; letter-spacing:0; }
 .kpi-chg-down{ color:var(--accent-ink); }
 .kpi-chg-up{ color:var(--berry-ink); }
 .kpi-chg-flat{ color:var(--mid); }
@@ -685,11 +688,11 @@ section { position:relative; }
 .chart-card{ background:var(--white); border:1px solid var(--rule-dk); padding:1.4rem 1.4rem 1.1rem; margin-bottom:1.5rem; border-radius:var(--r-xl); box-shadow:var(--shadow-soft); }
 .chart-head{ display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:0.4rem; }
 .chart-title{ font-family:var(--sans); font-size:1.1rem; font-weight:700; color:var(--slate); letter-spacing:-0.01em; }
-.chart-sub{ font-size:11px; color:var(--mid); line-height:1.55; margin-bottom:1rem; }
+.chart-sub{ font-size:var(--small); color:var(--mid); line-height:1.55; margin-bottom:1rem; }
 .chart-wrap{ position:relative; height:260px; }
 @media(min-width:600px){ .chart-wrap{ height:340px; } }
 .chart-legend{ display:flex; flex-wrap:wrap; gap:0.4rem 1.4rem; margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--rule-lt); }
-.cl-item{ display:flex; align-items:center; gap:0.5rem; font-size:0.76rem; font-weight:500; color:var(--ink-2); }
+.cl-item{ display:flex; align-items:center; gap:0.5rem; font-size:var(--small); font-weight:500; color:var(--ink-2); }
 .cl-swatch{ width:14px; height:10px; flex-shrink:0; border-radius:1px; }
 .cl-swatch.line{ height:0; border-top:2px solid currentColor; width:16px; }
 .cl-swatch.dash{ height:0; border-top:2px dashed currentColor; width:16px; }
@@ -703,11 +706,11 @@ section { position:relative; }
 .cbar-list{ display:grid; grid-template-columns:max-content minmax(0,1fr) max-content; gap:0.7rem 0.75rem; align-items:center; }
 @media(max-width:559px){ .cbar-list{ column-gap:0.5rem; } }
 .cbar{ display:contents; }
-.cbar-name{ font-size:0.78rem; font-weight:600; }
+.cbar-name{ font-size:var(--small); font-weight:600; }
 .cbar-name.grid{ color:var(--indigo-ink); } .cbar-name.lv{ color:var(--accent-ink); } .cbar-name.hv{ color:var(--amber-ink); } .cbar-name.plant{ color:var(--berry-ink); }
 .cbar-track{ height:6px; background:var(--rule-lt); overflow:hidden; border-radius:var(--r-pill); }
 .cbar-fill{ height:100%; width:100%; transform-origin:left; transition:transform 0.35s var(--ease); }
-.cbar-val{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:0.7rem; font-variant-numeric:tabular-nums; color:var(--ink-2); text-align:right; }
+.cbar-val{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); font-variant-numeric:tabular-nums; color:var(--ink-2); text-align:right; }
 
 /* Desktop: controls + results side by side so the whole model fits one viewport. */
 @media(min-width:1024px){
@@ -751,12 +754,12 @@ section { position:relative; }
 }
 
 .scn-foot{ margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--rule-dk); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
-.scn-foot p{ font-size:0.82rem; color:var(--mid); max-width:520px; line-height:1.6; }
+.scn-foot p{ font-size:var(--small); color:var(--mid); max-width:520px; line-height:1.6; }
 
 /* Buttons — base is shared with the footprint pages, so its look is left as the
    original. The soft-pill treatment is scoped to the home + work pages at the
    bottom of this file (see PAGE-SCOPED ELEVATION). */
-.btn{ display:inline-flex; padding:0.75rem 1.75rem; font-family:var(--sans); font-size:0.85rem; font-weight:600; text-decoration:none; cursor:pointer; transition:background 0.18s var(--ease),border-color 0.18s var(--ease),color 0.18s var(--ease),transform 160ms var(--ease); min-height:44px; align-items:center; gap:0.55rem; }
+.btn{ display:inline-flex; padding:0.75rem 1.75rem; font-family:var(--sans); font-size:var(--small); font-weight:600; text-decoration:none; cursor:pointer; transition:background 0.18s var(--ease),border-color 0.18s var(--ease),color 0.18s var(--ease),transform 160ms var(--ease); min-height:44px; align-items:center; gap:0.55rem; }
 .btn-primary{ background:var(--matcha); color:var(--slate); border:1px solid var(--matcha); }
 .btn-primary:hover{ background:color-mix(in oklch, var(--matcha) 82%, var(--forest)); border-color:color-mix(in oklch, var(--matcha) 82%, var(--forest)); }
 .btn-secondary{ background:transparent; color:var(--slate); border:1px solid var(--rule-dk); }
@@ -891,26 +894,26 @@ section { position:relative; }
 .tool-spec-cap{
   display:block; margin-top:0.55rem; padding-top:0.5rem;
   border-top:1px solid rgba(216,221,202,0.1);
-  font-size:0.76rem; line-height:1.5; color:var(--sage);
+  font-size:var(--small); line-height:1.5; color:var(--sage);
 }
 .tool-spec-basis{
   display:block; margin-top:0.2rem;
-  font-family:var(--sans); font-size:0.8125rem; letter-spacing:0;
+  font-family:var(--sans); font-size:var(--small); letter-spacing:0;
   color:var(--sage-2);
 }
 
-.tool-what{ font-size:0.85rem; font-weight:400; line-height:1.7; color:var(--sage); }
+.tool-what{ font-size:var(--small); font-weight:400; line-height:1.7; color:var(--sage); }
 .tool-proves{
-  font-size:0.82rem; font-weight:400; line-height:1.7; color:var(--sage-2);
+  font-size:var(--small); font-weight:400; line-height:1.7; color:var(--sage-2);
   margin-top:0.8rem; padding-top:0.8rem; border-top:1px solid rgba(216,221,202,0.14);
 }
 .tool-proves-lbl{
-  display:block; font-family:var(--sans); font-size:0.8125rem; letter-spacing:0;
+  display:block; font-family:var(--sans); font-size:var(--small); letter-spacing:0;
   font-weight:700; color:var(--lime); margin-bottom:0.3rem;
 }
 .tool-tags{ list-style:none; display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.95rem; }
 .tool-tags li{
-  font-family:var(--sans); font-size:0.8125rem; letter-spacing:0;
+  font-family:var(--sans); font-size:var(--small); letter-spacing:0;
   color:var(--sage-2); border:1px solid rgba(216,221,202,0.22); border-radius:var(--r-pill);
   padding:0.28rem 0.7rem; white-space:nowrap;
 }
@@ -918,7 +921,7 @@ section { position:relative; }
    whose cards carry different amounts of copy. */
 .tool-scope{
   margin-top:auto; padding-top:1.1rem;
-  font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0.02em; line-height:1.6;
+  font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); letter-spacing:0; line-height:1.6;
   color:var(--sage-2);
 }
 
@@ -927,7 +930,7 @@ section { position:relative; }
 .tools-note{
   margin-top:clamp(1.6rem,3.5vw,2.4rem); padding-top:1.2rem;
   border-top:1px solid rgba(216,221,202,0.16);
-  font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:12px; letter-spacing:0.01em; line-height:1.7;
+  font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); letter-spacing:0; line-height:1.7;
   color:var(--sage-2);
 }
 
@@ -966,17 +969,17 @@ section { position:relative; }
 .exp-logo{ display:block; width:auto; object-fit:contain; object-position:left center; margin-bottom:0.75rem; height:26px; }
 .exp-logo.logo-downer{ height:30px; } .exp-logo.logo-wsp{ height:20px; } .exp-logo.logo-defence{ height:56px; margin-left:-6px; }
 .exp-org-name{ font-family:var(--sans); font-size:1.35rem; font-weight:700; color:var(--slate); line-height:1.1; margin-bottom:0.1rem; }
-.exp-dept{ font-size:0.8rem; color:var(--mid); font-weight:400; margin-bottom:0.6rem; }
+.exp-dept{ font-size:var(--small); color:var(--mid); font-weight:400; margin-bottom:0.6rem; }
 /* A credential held in the role (e.g. Green Star AP at WSP): a quiet mono line under the team. */
-.exp-note{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0.04em; color:var(--accent-ink); margin:-0.25rem 0 0.6rem; }
+.exp-note{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); letter-spacing:0; color:var(--accent-ink); margin:-0.25rem 0 0.6rem; }
 .exp-meta{ display:flex; flex-direction:column; gap:0.2rem; }
 .exp-meta-row{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; }
-.exp-role-title{ font-weight:700; font-size:0.85rem; color:var(--slate); }
-.exp-date{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; color:var(--mid); white-space:nowrap; }
+.exp-role-title{ font-weight:700; font-size:var(--small); color:var(--slate); }
+.exp-date{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); color:var(--mid); white-space:nowrap; }
 
 /* Education entry: same layout as the roles above. An eyebrow label stands in
    for the employer logo so the header aligns. */
-.exp-eyebrow{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--accent-ink); font-weight:600; margin-bottom:0.6rem; }
+.exp-eyebrow{ font-family:var(--sans); font-size:var(--small); letter-spacing:0; color:var(--accent-ink); font-weight:600; margin-bottom:0.6rem; }
 
 /* ============================================================================
    SITE FOOTER — big lime card with a folder-tab silhouette, signup, and links.
@@ -1059,7 +1062,7 @@ section { position:relative; }
 .footer-cta{ display:flex; align-items:center; justify-content:space-between; gap:1.4rem 2rem; flex-wrap:wrap; }
 .footer-cta-copy{ display:flex; flex-direction:column; gap:0.5rem; }
 .footer-cta-line{ font-family:var(--sans); font-weight:600; font-size:clamp(1.15rem,2.4vw,1.6rem); letter-spacing:-0.02em; line-height:1.2; color:var(--forest); max-width:22ch; }
-.footer-cta-loc{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--forest-2); }
+.footer-cta-loc{ font-family:var(--sans); font-size:var(--small); letter-spacing:0; color:var(--forest-2); }
 .footer-cta-btn{
   flex:0 0 auto; display:inline-flex; align-items:center; gap:0.55rem; font-family:var(--sans); font-weight:600; font-size:0.9rem;
   letter-spacing:-0.01em; text-decoration:none; cursor:pointer; background:var(--forest); color:var(--lime-bright);
@@ -1071,7 +1074,7 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
 .footer-cta-btn .li-icon{ width:18px; height:18px; }
 .li-icon{ display:block; flex-shrink:0; }
 
-.footer-legal{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0.05em; color:var(--forest-2); }
+.footer-legal{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); letter-spacing:0; color:var(--forest-2); }
 
 /* Two columns on narrow screens whatever the data holds; above 620px one
    column per entry in FOOTER.columns, published as --footer-col-n by
@@ -1085,10 +1088,10 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
     max-width:calc(var(--footer-col-n,3) * 240px);
   }
 }
-.footer-col-head{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; font-weight:700; color:var(--forest); margin-bottom:0.9rem; }
+.footer-col-head{ font-family:var(--sans); font-size:var(--small); letter-spacing:0; font-weight:700; color:var(--forest); margin-bottom:0.9rem; }
 .footer-col-list{ list-style:none; display:flex; flex-direction:column; gap:0.55rem; }
 .footer-col-list a{
-  font-family:var(--sans); font-size:0.875rem; letter-spacing:0; text-decoration:none;
+  font-family:var(--sans); font-size:var(--small); letter-spacing:0; text-decoration:none;
   color:var(--forest-2); position:relative; transition:color 0.2s var(--ease); display:inline-block;
   padding-block:0.25rem;
 }
@@ -1100,7 +1103,7 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
 }
 .footer-mark{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:1.1rem; font-weight:600; color:var(--forest); text-decoration:none; transition:opacity 0.2s; margin-right:auto; display:inline-flex; align-items:center; min-width:24px; min-height:24px; }
 .footer-mark:hover{ opacity:0.6; }
-.footer-tagline{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--forest-2); }
+.footer-tagline{ font-family:var(--sans); font-size:var(--small); letter-spacing:0; color:var(--forest-2); }
 @media(max-width:559px){ .footer-tagline{ display:none; } }
 
 /* ============================================================================
@@ -1111,10 +1114,10 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
    ============================================================================ */
 .fp-footer{ border-top:1px solid var(--rule-dk); background:var(--bg); padding:1.6rem 0; }
 .fp-footer-inner{ display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
-.fp-footer-home{ color:var(--matcha); font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:0.9rem; text-decoration:none; opacity:0.85; display:inline-flex; align-items:center; min-width:24px; min-height:24px; }
-.fp-footer-name{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:0.06em; color:var(--mid); }
-.fp-footer-back{ font-family:var(--sans); font-size:0.8125rem; letter-spacing:0; color:var(--mid); text-decoration:none; font-weight:600; display:inline-flex; align-items:center; min-height:24px; }
-.fp-footer-back:hover{ color:var(--matcha); }
+.fp-footer-home{ color:var(--accent-ink); font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:0.9rem; text-decoration:none; display:inline-flex; align-items:center; min-width:24px; min-height:24px; }
+.fp-footer-name{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); letter-spacing:0; color:var(--mid); }
+.fp-footer-back{ font-family:var(--sans); font-size:var(--small); letter-spacing:0; color:var(--mid); text-decoration:none; font-weight:600; display:inline-flex; align-items:center; min-height:24px; }
+.fp-footer-back:hover{ color:var(--accent-ink); }
 
 /* ============================================================================
    RANGE — the shared slider (src/components/Range.jsx)
@@ -1209,7 +1212,7 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
 .copybtn-label{ display:inline-flex; align-items:center; }
 
 .copybtn-skin{
-  font-family:var(--sans); font-size:0.8125rem; font-weight:600;
+  font-family:var(--sans); font-size:var(--small); font-weight:600;
   letter-spacing:0;
   color:var(--slate); background:var(--white);
   border:1px solid var(--rule-dk); border-radius:var(--r-pill);
@@ -1275,15 +1278,15 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
 .gate-mark .nav-wordmark{ color:var(--lime); }
 .gate-mark svg{ width:100%; height:100%; }
 .gate-title{ font-size:clamp(1.8rem,5vw,2.5rem); letter-spacing:-0.04em; color:var(--lime-soft); margin:1.1rem 0 0.9rem; }
-.gate-body{ font-size:0.85rem; line-height:1.75; color:var(--sage); }
+.gate-body{ font-size:var(--small); line-height:1.75; color:var(--sage); }
 .gate-form{ margin-top:1.5rem; }
 .gate-label{
-  display:block; font-family:var(--sans); font-size:0.8125rem; letter-spacing:0;
+  display:block; font-family:var(--sans); font-size:var(--small); letter-spacing:0;
   font-weight:700; color:var(--sage-2); margin-bottom:0.45rem;
 }
 .gate-row{ display:flex; gap:0.5rem; flex-wrap:wrap; }
 .gate-input{
-  flex:1 1 12ch; min-width:0; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:13px; color:var(--sage);
+  flex:1 1 12ch; min-width:0; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); color:var(--sage);
   background:rgba(0,0,0,0.25); border:1px solid rgba(216,221,202,0.28);
   border-radius:var(--r-lg); padding:0.7rem 0.85rem; min-height:44px;
   transition:border-color 0.2s var(--ease);
@@ -1293,10 +1296,10 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
 .gate-btn:disabled{ opacity:0.5; cursor:not-allowed; }
 /* Reserved whether or not it has anything to say, so submitting a wrong
    passphrase does not shift the button out from under the cursor. */
-.gate-error{ min-height:1.4em; margin-top:0.6rem; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px; line-height:1.4; color:#FFB3C2; }
+.gate-error{ min-height:1.4em; margin-top:0.6rem; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); line-height:1.4; color:#FFB3C2; }
 .gate-back{
-  display:inline-block; margin-top:1.4rem; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:11px;
-  letter-spacing:0.06em; color:var(--sage-2); text-decoration:none;
+  display:inline-block; margin-top:1.4rem; font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small);
+  letter-spacing:0; color:var(--sage-2); text-decoration:none;
 }
 .gate-back:hover{ color:var(--lime-bright); }
 
@@ -1428,7 +1431,7 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
 /* The stage numbers are the one bright moment in the list: each sits on a
    full-strength chip of its stage colour, dark figures on top (4.5:1 or
    better on every one), so the five stages read as a set at a glance. */
-.pipe-n{ font-family:var(--sans); font-size:0.875rem; font-weight:700; letter-spacing:0; color:var(--night); background:var(--pc,var(--lime)); border-radius:var(--r-sm); padding:0.3rem 0.5rem; min-width:2.5rem; text-align:center; font-variant-numeric:tabular-nums; }
+.pipe-n{ font-family:var(--sans); font-size:var(--small); font-weight:700; letter-spacing:0; color:var(--night); background:var(--pc,var(--lime)); border-radius:var(--r-sm); padding:0.3rem 0.5rem; min-width:2.5rem; text-align:center; font-variant-numeric:tabular-nums; }
 .pipe-panel-inner{ background:transparent; padding:0.25rem 0.25rem 1.6rem; }
 .bio-text, .pipe-sub, .pipe-desc, .pipe-ex-body, .tool-sub, .tools-lead-p, .hero-prop,
 .tool-what, .tool-proves, .scn-step-sub, .sector-desc, .basis-text, .panel-intro, .wn-para, .wi-sub,
@@ -1461,9 +1464,9 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
     background:var(--bg); border-bottom:1px solid var(--rule-dk);
   }
   .scn-readout-item{ display:flex; flex-direction:column; gap:0.1rem; min-width:0; }
-  .scn-readout-l{ font-size:0.8125rem; color:var(--mid); }
+  .scn-readout-l{ font-size:var(--small); color:var(--mid); }
   .scn-readout-v{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:1.15rem; font-weight:700; color:var(--slate); }
-  .scn-readout-c{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:0.8125rem; }
+  .scn-readout-c{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-size:var(--small); }
 }
 @media (max-width:680px){
   /* One rhythm for the light sections. */
@@ -1472,12 +1475,12 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
 
   /* Profiles: a two-column grid that wraps, so every profile is on screen.
      A sideways-scrolling row hid three of the five past the edge. */
-  .seg-profiles .seg-btn{ font-size:0.875rem; padding:0.6rem 0.6rem; }
+  .seg-profiles .seg-btn{ padding:0.6rem 0.6rem; }
 
   /* Each lever's options on one row. */
   .seg-sm{ grid-template-columns:repeat(calc(var(--seg-alt, 2) + 1), minmax(0,1fr)); }
   .seg-sm .seg-btn:first-child{ grid-column:auto; }
-  .seg-sm .seg-btn{ font-size:0.8125rem; padding-inline:0.3rem; }
+  .seg-sm .seg-btn{ padding-inline:0.3rem; }
   .lever-card{ padding:1rem 1.1rem; }
 
   /* The result once, not three times: the takeaway, then the two live figures. */
@@ -1495,11 +1498,7 @@ a.footer-cta-btn[target="_blank"]::after{ content:none; }
   .tool-tags{ display:none; }
   .tool-card{ padding:1.25rem; }
 
-  /* Nothing a reader needs below 12px in the mono or 13px in the sans. */
-  .pipe-badge, .lever-src, .kpi-l, .kpi-chg, .chart-sub, .basis-meta, .basis-badge,
-  .exp-date, .tool-scope, .footer-legal{ font-size:12px; }
   .footer-legal{ letter-spacing:0; }
-  .takeaway .tk-note, .kpi-base, .kpi-note, .cl-item, .cbar-name, .scn-frame-chip{ font-size:0.8125rem; }
   .pipe-step{ min-height:48px; }
 
   /* The footer ends where the card ends. */

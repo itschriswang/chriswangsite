@@ -11,10 +11,10 @@ Chart.register(BarController, BarElement, LinearScale, CategoryScale, Tooltip);
 const SANS = "'IBM Plex Sans',system-ui,sans-serif";
 const TOOLTIP_STYLE = {
   backgroundColor: 'rgba(18,18,14,0.96)', titleColor: '#F4F6EE', bodyColor: 'rgba(244,246,238,0.85)',
-  titleFont: { family: SANS, size: 11 }, bodyFont: { family: SANS, size: 11 },
+  titleFont: { family: SANS, size: 12 }, bodyFont: { family: SANS, size: 12 },
   borderColor: 'rgba(181,196,43,0.5)', borderWidth: 1,
 };
-const AXIS_TICKS = { font: { family: SANS, size: 11 }, color: '#65695B' };
+const AXIS_TICKS = { font: { family: SANS, size: 12 }, color: '#65695B' };
 const GRID = { color: 'rgba(39,46,9,0.06)' };
 
 // The one month list the footprint charts and dashboard both read from.
@@ -51,14 +51,14 @@ export function TrendChart({ agg }) {
               label: (c) => ' ' + c.dataset.label + ': ' + (Math.round(c.raw * 100) / 100).toFixed(2) + ' t',
               footer: (items) => fill(CHART_UI.monthTotal, { t: (Math.round(items.reduce((s, i) => s + i.raw, 0) * 100) / 100).toFixed(2) }),
             },
-            footerFont: { family: SANS, size: 11 },
+            footerFont: { family: SANS, size: 12 },
           },
         },
         scales: {
           // Horizontal month labels with auto-skip: on a phone the twelve
           // labels would otherwise rotate and collide.
           x: { stacked: true, grid: { display: false }, ticks: { ...AXIS_TICKS, maxRotation: 0, autoSkip: true, autoSkipPadding: 10 } },
-          y: { stacked: true, grid: GRID, ticks: AXIS_TICKS, title: { display: true, text: 'tCO₂-e / month', font: { size: 11 }, color: '#65695B' } },
+          y: { stacked: true, grid: GRID, ticks: AXIS_TICKS, title: { display: true, text: 'tCO₂-e / month', font: { size: 12 }, color: '#65695B' } },
         },
       },
     });
